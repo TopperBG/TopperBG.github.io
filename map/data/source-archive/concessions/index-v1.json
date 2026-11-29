@@ -21,7 +21,7 @@
       ],
       "latestSha256": "698c07419198ca49824d7bc78c3addceb391c677d79cd0e8aefcc60282d6933f",
       "latestBytes": 243200,
-      "lastCheckedAt": "2026-11-22T12:35:54Z"
+      "lastCheckedAt": "2026-11-29T13:24:25Z"
     },
     "ME-CONCESSIONS-PAGE": {
       "id": "ME-CONCESSIONS-PAGE",
@@ -141,11 +141,17 @@
           "bytes": 45844,
           "firstSeenAt": "2026-11-22T12:35:56Z",
           "path": "snapshots/me-concessions-page/0d11140dbe810bc337d714d7460c88eaf52cd2a4ed642df0bf2122644a5bd2d6.html"
+        },
+        {
+          "sha256": "6b18c7139ed8fa2133748cc9603889fc9fe25f4e619f791d34f907a034cd6d62",
+          "bytes": 45986,
+          "firstSeenAt": "2026-11-29T13:24:27Z",
+          "path": "snapshots/me-concessions-page/6b18c7139ed8fa2133748cc9603889fc9fe25f4e619f791d34f907a034cd6d62.html"
         }
       ],
-      "latestSha256": "0d11140dbe810bc337d714d7460c88eaf52cd2a4ed642df0bf2122644a5bd2d6",
-      "latestBytes": 45844,
-      "lastCheckedAt": "2026-11-22T12:35:56Z"
+      "latestSha256": "6b18c7139ed8fa2133748cc9603889fc9fe25f4e619f791d34f907a034cd6d62",
+      "latestBytes": 45986,
+      "lastCheckedAt": "2026-11-29T13:24:27Z"
     },
     "ME-ABANDONED-MINING-WASTE": {
       "id": "ME-ABANDONED-MINING-WASTE",
@@ -265,11 +271,17 @@
           "bytes": 51428,
           "firstSeenAt": "2026-11-22T12:35:57Z",
           "path": "snapshots/me-abandoned-mining-waste/50974ec455b36b68b46be1499a178dd776c678d6119b834a7810a1e928543db1.html"
+        },
+        {
+          "sha256": "d89d34da895b0b11ce0bf65ee55545ef8f43f0a2cfe7d00c9167a87ae5b39f6e",
+          "bytes": 51570,
+          "firstSeenAt": "2026-11-29T13:24:29Z",
+          "path": "snapshots/me-abandoned-mining-waste/d89d34da895b0b11ce0bf65ee55545ef8f43f0a2cfe7d00c9167a87ae5b39f6e.html"
         }
       ],
-      "latestSha256": "50974ec455b36b68b46be1499a178dd776c678d6119b834a7810a1e928543db1",
-      "latestBytes": 51428,
-      "lastCheckedAt": "2026-11-22T12:35:57Z"
+      "latestSha256": "d89d34da895b0b11ce0bf65ee55545ef8f43f0a2cfe7d00c9167a87ae5b39f6e",
+      "latestBytes": 51570,
+      "lastCheckedAt": "2026-11-29T13:24:29Z"
     },
     "ME-ABANDONED-MINING-WASTE-XLS": {
       "id": "ME-ABANDONED-MINING-WASTE-XLS",
@@ -285,8 +297,8 @@
       ],
       "latestSha256": "15594736e28641152b24295411c31ef77cb83569bc9b420cdc5eb8eadc8a13a7",
       "latestBytes": 126464,
-      "lastCheckedAt": "2026-11-22T12:35:58Z"
+      "lastCheckedAt": "2026-11-29T13:24:30Z"
     }
   },
-  "generatedAt": "2026-11-22T12:35:58Z"
+  "generatedAt": "2026-11-29T13:24:30Z"
 }

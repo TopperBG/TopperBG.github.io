@@ -1,12 +1,12 @@
 {
   "schema": "bgwf-nkr-party-documents-v1",
-  "generatedAt": "2026-11-22T12:37:27Z",
+  "generatedAt": "2026-11-29T13:27:04Z",
   "mode": "refresh-oldest",
   "runtimeDependency": false,
   "pendingWithNkrParty": 506,
   "partyCount": 515,
   "archivedOkCount": 515,
-  "totalFileLinks": 456,
+  "totalFileLinks": 457,
   "coordinateCandidateLinkCount": 0,
   "batchSelected": 40,
   "errors": [],
@@ -26,7 +26,7 @@
       ],
       "priority": 1,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:29:56Z",
+      "checkedAt": "2026-11-29T13:27:41Z",
       "sha256": "7e77bf346542b359b5905e86ee8529ddc4665ebd2a21a05a40d8838ab753f3ad",
       "bytes": 13254,
       "archivePath": "source-archive/concessions/nkr-parties/7869ab1d-867a-4d1f-99e6-7c19cfabcd4b/partida.html",
@@ -66,6 +66,7 @@
           "publishedAt": "26.03.2025 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "7869ab1d-867a-4d1f-99e6-7c19cfabcd4b",
         "concessionId": "D-000074",
@@ -86,8 +87,7 @@
           "D-000074"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "912f6df6-44b6-4bcc-be6a-1479cd2bee19": {
       "guid": "912f6df6-44b6-4bcc-be6a-1479cd2bee19",
@@ -103,7 +103,7 @@
       ],
       "priority": 2,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:29:58Z",
+      "checkedAt": "2026-11-29T13:27:43Z",
       "sha256": "5f621d8dc7542111e70af90795ff8d6c3d0c2a155c1a4e569da295b5d5f3b332",
       "bytes": 11397,
       "archivePath": "source-archive/concessions/nkr-parties/912f6df6-44b6-4bcc-be6a-1479cd2bee19/partida.html",
@@ -128,6 +128,7 @@
         }
       ],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "912f6df6-44b6-4bcc-be6a-1479cd2bee19",
         "concessionId": "D-000034",
@@ -148,8 +149,7 @@
           "D-000034"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "92d07c5f-5352-4cb5-a374-54060c7f349e": {
       "guid": "92d07c5f-5352-4cb5-a374-54060c7f349e",
@@ -163,7 +163,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:29:59Z",
+      "checkedAt": "2026-11-29T13:27:44Z",
       "sha256": "58c2561b1cfcfdf677db189dbc2b28452c2aec2f8c5ea7aeb3c32288fc9551f3",
       "bytes": 14065,
       "archivePath": "source-archive/concessions/nkr-parties/92d07c5f-5352-4cb5-a374-54060c7f349e/partida.html",
@@ -196,6 +196,7 @@
           "publishedAt": "17.01.2025 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "92d07c5f-5352-4cb5-a374-54060c7f349e",
         "concessionId": "216-343",
@@ -216,8 +217,7 @@
           "216-343"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "d084830e-20d1-4186-9861-a1642ee33e7f": {
       "guid": "d084830e-20d1-4186-9861-a1642ee33e7f",
@@ -231,7 +231,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:00Z",
+      "checkedAt": "2026-11-29T13:27:45Z",
       "sha256": "1e0dd3790e2046db13fc19718ffc9ec294d3aa3d4c59d9ef016788800451b915",
       "bytes": 9323,
       "archivePath": "source-archive/concessions/nkr-parties/d084830e-20d1-4186-9861-a1642ee33e7f/partida.html",
@@ -239,6 +239,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "d084830e-20d1-4186-9861-a1642ee33e7f",
         "concessionId": "D-000380",
@@ -259,8 +260,7 @@
           "D-000380"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "c96050fd-665b-4b8e-b29d-75939c4d052f": {
       "guid": "c96050fd-665b-4b8e-b29d-75939c4d052f",
@@ -274,7 +274,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:01Z",
+      "checkedAt": "2026-11-29T13:27:46Z",
       "sha256": "ae107511c865e6e98d01756ca5bc84ccb025363cb29e24eb615ed36efec30e02",
       "bytes": 15054,
       "archivePath": "source-archive/concessions/nkr-parties/c96050fd-665b-4b8e-b29d-75939c4d052f/partida.html",
@@ -314,6 +314,7 @@
           "publishedAt": "19.02.2026 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "c96050fd-665b-4b8e-b29d-75939c4d052f",
         "concessionId": "D-000606",
@@ -334,8 +335,7 @@
           "D-000606"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "fcb5f74e-5f6f-4b08-aa94-cbcef3c1b6a2": {
       "guid": "fcb5f74e-5f6f-4b08-aa94-cbcef3c1b6a2",
@@ -349,7 +349,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:03Z",
+      "checkedAt": "2026-11-29T13:27:48Z",
       "sha256": "1efba9c799f4f4f822a74242417e11b4cfebb3a97d4ef3534aaab87f91906494",
       "bytes": 13972,
       "archivePath": "source-archive/concessions/nkr-parties/fcb5f74e-5f6f-4b08-aa94-cbcef3c1b6a2/partida.html",
@@ -382,6 +382,7 @@
           "publishedAt": "21.10.2021 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "fcb5f74e-5f6f-4b08-aa94-cbcef3c1b6a2",
         "concessionId": "216-129",
@@ -402,8 +403,7 @@
           "216-129"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "d56645a4-7d1f-4218-b463-54355fecf2d4": {
       "guid": "d56645a4-7d1f-4218-b463-54355fecf2d4",
@@ -417,7 +417,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:04Z",
+      "checkedAt": "2026-11-29T13:27:49Z",
       "sha256": "879dfa2c6c6824fe25be7aa03f449a15e4490fff3cd82d163a59c327a74116d3",
       "bytes": 18012,
       "archivePath": "source-archive/concessions/nkr-parties/d56645a4-7d1f-4218-b463-54355fecf2d4/partida.html",
@@ -481,6 +481,7 @@
           "publishedAt": "26.01.2022 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "d56645a4-7d1f-4218-b463-54355fecf2d4",
         "concessionId": "D-000357",
@@ -501,8 +502,7 @@
           "D-000357"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "5818d14f-35b9-4e9a-9e06-8a7f9ab8a6fb": {
       "guid": "5818d14f-35b9-4e9a-9e06-8a7f9ab8a6fb",
@@ -516,7 +516,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:05Z",
+      "checkedAt": "2026-11-29T13:27:50Z",
       "sha256": "b9d3b5d8830b97882f621af8ccc0ccd18959ccfa742517574b0d57c5c8612ec0",
       "bytes": 15221,
       "archivePath": "source-archive/concessions/nkr-parties/5818d14f-35b9-4e9a-9e06-8a7f9ab8a6fb/partida.html",
@@ -557,6 +557,7 @@
           "publishedAt": "09.09.2024 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "5818d14f-35b9-4e9a-9e06-8a7f9ab8a6fb",
         "concessionId": "216-328",
@@ -577,8 +578,7 @@
           "216-328"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "ac566967-4dc4-42e6-84e2-654ffe1d113a": {
       "guid": "ac566967-4dc4-42e6-84e2-654ffe1d113a",
@@ -592,7 +592,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:06Z",
+      "checkedAt": "2026-11-29T13:27:51Z",
       "sha256": "df854e9afeb139b1ca915e681b801ade1267cc1a177ea4730295c733d560f221",
       "bytes": 9281,
       "archivePath": "source-archive/concessions/nkr-parties/ac566967-4dc4-42e6-84e2-654ffe1d113a/partida.html",
@@ -600,6 +600,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "ac566967-4dc4-42e6-84e2-654ffe1d113a",
         "concessionId": "D-000707",
@@ -620,8 +621,7 @@
           "D-000707"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "e11e0ef8-c287-40d9-9137-0002d280a79a": {
       "guid": "e11e0ef8-c287-40d9-9137-0002d280a79a",
@@ -635,7 +635,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:07Z",
+      "checkedAt": "2026-11-29T13:27:53Z",
       "sha256": "950ba1a6fb0a4e6da78315f36a8eea5690c1e0c6f2787d2a7420a36a17181141",
       "bytes": 9261,
       "archivePath": "source-archive/concessions/nkr-parties/e11e0ef8-c287-40d9-9137-0002d280a79a/partida.html",
@@ -643,6 +643,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "e11e0ef8-c287-40d9-9137-0002d280a79a",
         "concessionId": "D-000567",
@@ -663,8 +664,7 @@
           "D-000567"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "6e0fba08-02fb-4701-a8ed-db4c9dd000a4": {
       "guid": "6e0fba08-02fb-4701-a8ed-db4c9dd000a4",
@@ -678,7 +678,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:09Z",
+      "checkedAt": "2026-11-29T13:27:54Z",
       "sha256": "b083b2c1bce6370c2dc09bddddc75121e1ae56c14e86e2fc69c6f5069acd6cc2",
       "bytes": 9279,
       "archivePath": "source-archive/concessions/nkr-parties/6e0fba08-02fb-4701-a8ed-db4c9dd000a4/partida.html",
@@ -686,6 +686,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "6e0fba08-02fb-4701-a8ed-db4c9dd000a4",
         "concessionId": "D-000678",
@@ -706,8 +707,7 @@
           "D-000678"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "0c404b31-dcd8-45c8-a71b-a2d5cc47f0eb": {
       "guid": "0c404b31-dcd8-45c8-a71b-a2d5cc47f0eb",
@@ -721,7 +721,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:10Z",
+      "checkedAt": "2026-11-29T13:27:55Z",
       "sha256": "36555f6ea4a7398bc3c728fe1bd644a6e192203721f19068992a2f4e90711fd2",
       "bytes": 9283,
       "archivePath": "source-archive/concessions/nkr-parties/0c404b31-dcd8-45c8-a71b-a2d5cc47f0eb/partida.html",
@@ -729,6 +729,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "0c404b31-dcd8-45c8-a71b-a2d5cc47f0eb",
         "concessionId": "D-000541",
@@ -749,8 +750,7 @@
           "D-000541"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "9e51381a-8af3-4b4a-af66-c5969891bf9d": {
       "guid": "9e51381a-8af3-4b4a-af66-c5969891bf9d",
@@ -764,7 +764,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:30:11Z",
+      "checkedAt": "2026-11-29T13:27:56Z",
       "sha256": "f07af9889d9919ed61780517b8d55d890b3af33df2623882698c8038b5e9d196",
       "bytes": 9284,
       "archivePath": "source-archive/concessions/nkr-parties/9e51381a-8af3-4b4a-af66-c5969891bf9d/partida.html",
@@ -772,6 +772,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "9e51381a-8af3-4b4a-af66-c5969891bf9d",
         "concessionId": "D-000733",
@@ -792,8 +793,7 @@
           "D-000733"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "b81f970b-d18d-4371-981e-0cf233815e4c": {
       "guid": "b81f970b-d18d-4371-981e-0cf233815e4c",
@@ -27214,7 +27214,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:38Z",
+      "checkedAt": "2026-11-29T13:27:07Z",
       "sha256": "43dd89802e102d9ad4252350de13372aeff015877e03acd1e61de643f1310c5f",
       "bytes": 9283,
       "archivePath": "source-archive/concessions/nkr-parties/28b5f5f1-ac7d-4ae9-a876-d70968506756/partida.html",
@@ -27222,6 +27222,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "28b5f5f1-ac7d-4ae9-a876-d70968506756",
         "concessionId": "D-000427",
@@ -27242,8 +27243,7 @@
           "D-000427"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "da0dd5bf-ab17-49b6-b556-60a97fb5735b": {
       "guid": "da0dd5bf-ab17-49b6-b556-60a97fb5735b",
@@ -27257,7 +27257,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:39Z",
+      "checkedAt": "2026-11-29T13:27:08Z",
       "sha256": "5dc9cadd9438881597da53f87f2ea3ae4e88b3c4623b773849133f3ff9c83a7c",
       "bytes": 9277,
       "archivePath": "source-archive/concessions/nkr-parties/da0dd5bf-ab17-49b6-b556-60a97fb5735b/partida.html",
@@ -27265,6 +27265,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "da0dd5bf-ab17-49b6-b556-60a97fb5735b",
         "concessionId": "D-000315",
@@ -27285,8 +27286,7 @@
           "D-000315"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "e4fb8020-6673-454e-bbd3-8c3da02c6543": {
       "guid": "e4fb8020-6673-454e-bbd3-8c3da02c6543",
@@ -27300,7 +27300,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:40Z",
+      "checkedAt": "2026-11-29T13:27:09Z",
       "sha256": "4717dd365a2e73b32e5843ddc1e84bd201b3127ebacd08614667421feccc6cef",
       "bytes": 9281,
       "archivePath": "source-archive/concessions/nkr-parties/e4fb8020-6673-454e-bbd3-8c3da02c6543/partida.html",
@@ -27308,6 +27308,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "e4fb8020-6673-454e-bbd3-8c3da02c6543",
         "concessionId": "O-000689",
@@ -27328,8 +27329,7 @@
           "O-000689"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "f45b3321-caf1-46e6-b6b6-42f30e8cb8df": {
       "guid": "f45b3321-caf1-46e6-b6b6-42f30e8cb8df",
@@ -27343,14 +27343,39 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:42Z",
-      "sha256": "f91f7ca7572f0664493d2bdf1218dad943735d5a888e5bd86a743483f02e28de",
-      "bytes": 9276,
+      "checkedAt": "2026-11-29T13:27:10Z",
+      "sha256": "6d075958aa0adacbc580102393e354b99fdc2267abea36d2ba038c79154ab158",
+      "bytes": 13250,
       "archivePath": "source-archive/concessions/nkr-parties/f45b3321-caf1-46e6-b6b6-42f30e8cb8df/partida.html",
-      "fileLinkCount": 0,
-      "previewLinkCount": 0,
-      "fileLinks": [],
-      "previewLinks": [],
+      "fileLinkCount": 1,
+      "previewLinkCount": 2,
+      "fileLinks": [
+        {
+          "href": "/File/Download/41dee234-0ed7-441a-9e64-4601a6bddcc9",
+          "url": "https://nkr.government.bg/File/Download/41dee234-0ed7-441a-9e64-4601a6bddcc9",
+          "title": "Свали",
+          "documentType": "Електронен образ на допълнително споразумение към концесионния договор",
+          "description": "Допълнително споразумение № 1 от 19 ноември 2026 г. към Договора за предоставяне на концесия за добив на подземни богатства по чл. 2, ал. 1, т. 5 от Закона за подземните богатства – строителни материали – андезитобазалти, от находище „Чешлия“, разположено в землищата на с. Груево и гр. Момчилград, община Момчилград, област Кърджали, сключен на 24 април 2017 г. между Министерския съвет на Република България, представляван от министъра на енергетиката и „ВИА 2000“ ООД, гр. София",
+          "publishedAt": "20.11.2026 г."
+        }
+      ],
+      "previewLinks": [
+        {
+          "href": "/Preview/AssignedConcession/4bf9acce-946a-49b6-8739-5722e6fae7d4",
+          "url": "https://nkr.government.bg/Preview/AssignedConcession/4bf9acce-946a-49b6-8739-5722e6fae7d4",
+          "title": "Отвори актуална информация за концесията",
+          "documentType": "Формуляр за изменение на вписани данни",
+          "publishedAt": "20.11.2026 г."
+        },
+        {
+          "href": "/Preview/AssignedConcessionCorrection/4bf9acce-946a-49b6-8739-5722e6fae7d4",
+          "url": "https://nkr.government.bg/Preview/AssignedConcessionCorrection/4bf9acce-946a-49b6-8739-5722e6fae7d4",
+          "title": "Отвори Формуляр за изменение на вписани данни",
+          "documentType": "Формуляр за изменение на вписани данни",
+          "publishedAt": "20.11.2026 г."
+        }
+      ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "f45b3321-caf1-46e6-b6b6-42f30e8cb8df",
         "concessionId": "D-000742",
@@ -27371,8 +27396,7 @@
           "D-000742"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "c9bc4ccb-53c0-4107-9d2f-8d9bf1e632af": {
       "guid": "c9bc4ccb-53c0-4107-9d2f-8d9bf1e632af",
@@ -27386,7 +27410,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:43Z",
+      "checkedAt": "2026-11-29T13:27:12Z",
       "sha256": "3e8d294a522494d3932ffccf1cba35e72c85fc00fe7af85b20a09b70b12d9e49",
       "bytes": 11620,
       "archivePath": "source-archive/concessions/nkr-parties/c9bc4ccb-53c0-4107-9d2f-8d9bf1e632af/partida.html",
@@ -27403,6 +27427,7 @@
         }
       ],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "c9bc4ccb-53c0-4107-9d2f-8d9bf1e632af",
         "concessionId": "D-000592",
@@ -27423,8 +27448,7 @@
           "D-000592"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "65948c6f-fc73-43ad-989b-5dbb70c919de": {
       "guid": "65948c6f-fc73-43ad-989b-5dbb70c919de",
@@ -27438,7 +27462,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:44Z",
+      "checkedAt": "2026-11-29T13:27:13Z",
       "sha256": "3a47d730b1fe9dcd66088b7b5156b9881a52aab9c57751434a918b4a340c5176",
       "bytes": 9275,
       "archivePath": "source-archive/concessions/nkr-parties/65948c6f-fc73-43ad-989b-5dbb70c919de/partida.html",
@@ -27446,6 +27470,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "65948c6f-fc73-43ad-989b-5dbb70c919de",
         "concessionId": "D-000706",
@@ -27466,8 +27491,7 @@
           "D-000706"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "0c58f09b-e7dc-4e96-a5b5-1bc84915c407": {
       "guid": "0c58f09b-e7dc-4e96-a5b5-1bc84915c407",
@@ -27481,7 +27505,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:45Z",
+      "checkedAt": "2026-11-29T13:27:14Z",
       "sha256": "55ff108d343b11ecf45f433e3345dc99e9f247575eef639ec4ab8b2c8cf14b81",
       "bytes": 9530,
       "archivePath": "source-archive/concessions/nkr-parties/0c58f09b-e7dc-4e96-a5b5-1bc84915c407/partida.html",
@@ -27489,6 +27513,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "0c58f09b-e7dc-4e96-a5b5-1bc84915c407",
         "concessionId": "D-000842",
@@ -27509,8 +27534,7 @@
           "D-000842"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "69dc25e4-0390-47e6-9bd2-009b59673f6f": {
       "guid": "69dc25e4-0390-47e6-9bd2-009b59673f6f",
@@ -27524,7 +27548,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:46Z",
+      "checkedAt": "2026-11-29T13:27:15Z",
       "sha256": "359d1bcf57e99c3226ba4b1325c2396c38643a45329cdd3fe0368c2310976382",
       "bytes": 17467,
       "archivePath": "source-archive/concessions/nkr-parties/69dc25e4-0390-47e6-9bd2-009b59673f6f/partida.html",
@@ -27586,6 +27610,7 @@
           "publishedAt": "01.09.2025 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "69dc25e4-0390-47e6-9bd2-009b59673f6f",
         "concessionId": "D-000264",
@@ -27606,8 +27631,7 @@
           "D-000264"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "780a5847-df81-47f0-8a6a-38595f89516a": {
       "guid": "780a5847-df81-47f0-8a6a-38595f89516a",
@@ -27621,7 +27645,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:48Z",
+      "checkedAt": "2026-11-29T13:27:17Z",
       "sha256": "87bd5ea2f68ab0fae058c2c589c0125502945e0dd1b045c670eab6e8fe8966b9",
       "bytes": 15041,
       "archivePath": "source-archive/concessions/nkr-parties/780a5847-df81-47f0-8a6a-38595f89516a/partida.html",
@@ -27661,6 +27685,7 @@
           "publishedAt": "22.10.2021 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "780a5847-df81-47f0-8a6a-38595f89516a",
         "concessionId": "D-000423",
@@ -27681,8 +27706,7 @@
           "D-000423"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "031b84f6-1ff2-40b9-8a0f-a919bc545067": {
       "guid": "031b84f6-1ff2-40b9-8a0f-a919bc545067",
@@ -27696,7 +27720,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:49Z",
+      "checkedAt": "2026-11-29T13:27:18Z",
       "sha256": "86285cc6eaef0d59ffdcf687bb42a0cde02f15ff594da6221e66337dfe1227fd",
       "bytes": 9283,
       "archivePath": "source-archive/concessions/nkr-parties/031b84f6-1ff2-40b9-8a0f-a919bc545067/partida.html",
@@ -27704,6 +27728,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "031b84f6-1ff2-40b9-8a0f-a919bc545067",
         "concessionId": "D-000393",
@@ -27724,8 +27749,7 @@
           "D-000393"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "3581d0d0-21e4-4eef-88e2-a6ed29adc956": {
       "guid": "3581d0d0-21e4-4eef-88e2-a6ed29adc956",
@@ -27739,7 +27763,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:50Z",
+      "checkedAt": "2026-11-29T13:27:19Z",
       "sha256": "9c88d201adced9917c23575fa0e8efa8e85531e7e19b84864f26240045d8d1fd",
       "bytes": 13908,
       "archivePath": "source-archive/concessions/nkr-parties/3581d0d0-21e4-4eef-88e2-a6ed29adc956/partida.html",
@@ -27779,6 +27803,7 @@
           "publishedAt": "27.10.2021 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "3581d0d0-21e4-4eef-88e2-a6ed29adc956",
         "concessionId": "D-000152",
@@ -27799,8 +27824,7 @@
           "D-000152"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "6de743e1-5faa-4502-a14e-8360da9875d8": {
       "guid": "6de743e1-5faa-4502-a14e-8360da9875d8",
@@ -27814,7 +27838,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:51Z",
+      "checkedAt": "2026-11-29T13:27:20Z",
       "sha256": "c4f4fd899210c98455a495a9fd018a597b4e99454e397a5726c932c907cd428c",
       "bytes": 12717,
       "archivePath": "source-archive/concessions/nkr-parties/6de743e1-5faa-4502-a14e-8360da9875d8/partida.html",
@@ -27846,6 +27870,7 @@
           "publishedAt": "28.10.2021 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "6de743e1-5faa-4502-a14e-8360da9875d8",
         "concessionId": "D-000173",
@@ -27866,8 +27891,7 @@
           "D-000173"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "94777abb-2c2f-4f42-8fbb-94c6e46cdb41": {
       "guid": "94777abb-2c2f-4f42-8fbb-94c6e46cdb41",
@@ -27881,7 +27905,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:52Z",
+      "checkedAt": "2026-11-29T13:27:22Z",
       "sha256": "d54a2ff02569f9564b93c754922b796fdb27478c984674c5d29e8b86010c2a97",
       "bytes": 9267,
       "archivePath": "source-archive/concessions/nkr-parties/94777abb-2c2f-4f42-8fbb-94c6e46cdb41/partida.html",
@@ -27889,6 +27913,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "94777abb-2c2f-4f42-8fbb-94c6e46cdb41",
         "concessionId": "D-000795",
@@ -27909,8 +27934,7 @@
           "D-000795"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "eec73b0d-b3a8-45a1-a7a0-f592bf7e8829": {
       "guid": "eec73b0d-b3a8-45a1-a7a0-f592bf7e8829",
@@ -27924,7 +27948,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:54Z",
+      "checkedAt": "2026-11-29T13:27:23Z",
       "sha256": "9e085d0da28016fa8e166cae16d3f8dde1d6332821928791737e76074e4b5ade",
       "bytes": 9378,
       "archivePath": "source-archive/concessions/nkr-parties/eec73b0d-b3a8-45a1-a7a0-f592bf7e8829/partida.html",
@@ -27932,6 +27956,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "eec73b0d-b3a8-45a1-a7a0-f592bf7e8829",
         "concessionId": "D-000204",
@@ -27952,8 +27977,7 @@
           "D-000204"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "619091c6-4481-47a1-ae44-1c905bb09258": {
       "guid": "619091c6-4481-47a1-ae44-1c905bb09258",
@@ -28064,7 +28088,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:56Z",
+      "checkedAt": "2026-11-29T13:27:24Z",
       "sha256": "5ce79d4aa6b44f28bc1b01efb8764157ae4fe310800f6f800977de2ff26a3f9f",
       "bytes": 9296,
       "archivePath": "source-archive/concessions/nkr-parties/51fd456e-4800-4e22-a6cf-f5e1ab3cedf2/partida.html",
@@ -28072,6 +28096,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "51fd456e-4800-4e22-a6cf-f5e1ab3cedf2",
         "concessionId": "D-000600",
@@ -28092,8 +28117,7 @@
           "D-000600"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "ba3a7f55-ce7b-4b26-969d-3ff4d602422b": {
       "guid": "ba3a7f55-ce7b-4b26-969d-3ff4d602422b",
@@ -28107,7 +28131,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:57Z",
+      "checkedAt": "2026-11-29T13:27:25Z",
       "sha256": "08320b181c3de30be375ce5279203d4dc524565de562560b4d7b1f6618450cc8",
       "bytes": 9343,
       "archivePath": "source-archive/concessions/nkr-parties/ba3a7f55-ce7b-4b26-969d-3ff4d602422b/partida.html",
@@ -28115,6 +28139,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "ba3a7f55-ce7b-4b26-969d-3ff4d602422b",
         "concessionId": "D-000572",
@@ -28135,8 +28160,7 @@
           "D-000572"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "ed317212-78fc-48a0-a22b-f30b8b9b1675": {
       "guid": "ed317212-78fc-48a0-a22b-f30b8b9b1675",
@@ -28150,7 +28174,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:21:59Z",
+      "checkedAt": "2026-11-29T13:27:27Z",
       "sha256": "8e2b3025ff1818f51548e4fb241376638716d25bafa92032bb4ef39619f8bf62",
       "bytes": 9348,
       "archivePath": "source-archive/concessions/nkr-parties/ed317212-78fc-48a0-a22b-f30b8b9b1675/partida.html",
@@ -28158,6 +28182,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "ed317212-78fc-48a0-a22b-f30b8b9b1675",
         "concessionId": "D-000280",
@@ -28178,8 +28203,7 @@
           "D-000280"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "8b2967f4-a6f0-4ec8-a1a6-4f39ce272850": {
       "guid": "8b2967f4-a6f0-4ec8-a1a6-4f39ce272850",
@@ -28193,7 +28217,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:00Z",
+      "checkedAt": "2026-11-29T13:27:28Z",
       "sha256": "acaae90806c828c43e931bd5a949a9943f0f2550ac7ec94c932ef02114e397ad",
       "bytes": 9270,
       "archivePath": "source-archive/concessions/nkr-parties/8b2967f4-a6f0-4ec8-a1a6-4f39ce272850/partida.html",
@@ -28201,6 +28225,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "8b2967f4-a6f0-4ec8-a1a6-4f39ce272850",
         "concessionId": "D-000454",
@@ -28221,8 +28246,7 @@
           "D-000454"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "6bbd123c-00a9-4525-ad58-504ef1daebe8": {
       "guid": "6bbd123c-00a9-4525-ad58-504ef1daebe8",
@@ -28236,7 +28260,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:01Z",
+      "checkedAt": "2026-11-29T13:27:29Z",
       "sha256": "5103e20e651da4757213a4f80b5deb9c762a2916cc004ab68ea022295fff30ee",
       "bytes": 9292,
       "archivePath": "source-archive/concessions/nkr-parties/6bbd123c-00a9-4525-ad58-504ef1daebe8/partida.html",
@@ -28244,6 +28268,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "6bbd123c-00a9-4525-ad58-504ef1daebe8",
         "concessionId": "D-000092",
@@ -28264,8 +28289,7 @@
           "D-000092"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "4a5c25c7-581e-43b3-a3cc-b0d1f817c45f": {
       "guid": "4a5c25c7-581e-43b3-a3cc-b0d1f817c45f",
@@ -28279,7 +28303,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:02Z",
+      "checkedAt": "2026-11-29T13:27:30Z",
       "sha256": "425e6a978b23abfdfd9ceed31c5a07de3deebbe65d47f8d405b98fbce71abc41",
       "bytes": 9334,
       "archivePath": "source-archive/concessions/nkr-parties/4a5c25c7-581e-43b3-a3cc-b0d1f817c45f/partida.html",
@@ -28287,6 +28311,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "4a5c25c7-581e-43b3-a3cc-b0d1f817c45f",
         "concessionId": "D-000679",
@@ -28307,8 +28332,7 @@
           "D-000679"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "793c49a7-09f7-4953-8da2-0a7b60e81345": {
       "guid": "793c49a7-09f7-4953-8da2-0a7b60e81345",
@@ -28322,7 +28346,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:03Z",
+      "checkedAt": "2026-11-29T13:27:32Z",
       "sha256": "1bc37a4f3a5e3fc94e6cc85b48022c7cc14b0ceb582fffaeab09b28560881c4c",
       "bytes": 17722,
       "archivePath": "source-archive/concessions/nkr-parties/793c49a7-09f7-4953-8da2-0a7b60e81345/partida.html",
@@ -28384,6 +28408,7 @@
           "publishedAt": "05.12.2024 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "793c49a7-09f7-4953-8da2-0a7b60e81345",
         "concessionId": "D-000421",
@@ -28404,8 +28429,7 @@
           "D-000421"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "c82434bb-f1fd-45a6-a71f-7378ae93b97c": {
       "guid": "c82434bb-f1fd-45a6-a71f-7378ae93b97c",
@@ -28419,7 +28443,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:05Z",
+      "checkedAt": "2026-11-29T13:27:33Z",
       "sha256": "d4c072f71ee7b72e4247be74973c91338efdea110f32f213a81ad0f8a256847f",
       "bytes": 9314,
       "archivePath": "source-archive/concessions/nkr-parties/c82434bb-f1fd-45a6-a71f-7378ae93b97c/partida.html",
@@ -28427,6 +28451,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "c82434bb-f1fd-45a6-a71f-7378ae93b97c",
         "concessionId": "D-000148",
@@ -28447,8 +28472,7 @@
           "D-000148"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "04f8274f-e87f-4157-ab77-2a49973f3411": {
       "guid": "04f8274f-e87f-4157-ab77-2a49973f3411",
@@ -28462,7 +28486,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:06Z",
+      "checkedAt": "2026-11-29T13:27:34Z",
       "sha256": "322b046d7f8db8ec88bb0d53bab8fd96ee6f375a39e9986652e70c03c57a9401",
       "bytes": 9329,
       "archivePath": "source-archive/concessions/nkr-parties/04f8274f-e87f-4157-ab77-2a49973f3411/partida.html",
@@ -28470,6 +28494,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "04f8274f-e87f-4157-ab77-2a49973f3411",
         "concessionId": "D-000492",
@@ -28490,8 +28515,7 @@
           "D-000492"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "2402274b-fa51-4c65-a702-27afceef0ca9": {
       "guid": "2402274b-fa51-4c65-a702-27afceef0ca9",
@@ -28505,7 +28529,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:07Z",
+      "checkedAt": "2026-11-29T13:27:36Z",
       "sha256": "945114255944a175b58c59377c5624202fef2a8c9ebe2d3744f79b1fd5b7af36",
       "bytes": 9227,
       "archivePath": "source-archive/concessions/nkr-parties/2402274b-fa51-4c65-a702-27afceef0ca9/partida.html",
@@ -28513,6 +28537,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "2402274b-fa51-4c65-a702-27afceef0ca9",
         "concessionId": "D-000334",
@@ -28533,8 +28558,7 @@
           "D-000334"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "86dddcfe-7b4f-4b13-b67b-e2c260ccf17e": {
       "guid": "86dddcfe-7b4f-4b13-b67b-e2c260ccf17e",
@@ -28548,7 +28572,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:08Z",
+      "checkedAt": "2026-11-29T13:27:37Z",
       "sha256": "8d38b183e0ac23619fbe23fac7b121a4ad4df4c336a98cf31d343af35a00c3d6",
       "bytes": 9265,
       "archivePath": "source-archive/concessions/nkr-parties/86dddcfe-7b4f-4b13-b67b-e2c260ccf17e/partida.html",
@@ -28556,6 +28580,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "86dddcfe-7b4f-4b13-b67b-e2c260ccf17e",
         "concessionId": "D-000518",
@@ -28576,8 +28601,7 @@
           "D-000518"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "438f7022-208e-49d9-8e18-caf95c2b4aa8": {
       "guid": "438f7022-208e-49d9-8e18-caf95c2b4aa8",
@@ -28659,7 +28683,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:11Z",
+      "checkedAt": "2026-11-29T13:27:39Z",
       "sha256": "9caeced24e253efcb47efcd3ddef7fff59f30753c63cd263c6f5e75375c5114d",
       "bytes": 13796,
       "archivePath": "source-archive/concessions/nkr-parties/03d5bcd4-1666-45a0-a477-bd46ec85d0fe/partida.html",
@@ -28692,6 +28716,7 @@
           "publishedAt": "20.07.2023 г."
         }
       ],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "03d5bcd4-1666-45a0-a477-bd46ec85d0fe",
         "concessionId": "216-259",
@@ -28712,8 +28737,7 @@
           "216-259"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     },
     "37630b14-63d6-46de-b43b-24351b8773de": {
       "guid": "37630b14-63d6-46de-b43b-24351b8773de",
@@ -28727,7 +28751,7 @@
       ],
       "priority": 4,
       "status": "ok",
-      "checkedAt": "2026-10-05T08:22:12Z",
+      "checkedAt": "2026-11-29T13:27:40Z",
       "sha256": "9be4515cc2226faa76de4e841f96547b12531253158281541e2ff47c7438e52f",
       "bytes": 9292,
       "archivePath": "source-archive/concessions/nkr-parties/37630b14-63d6-46de-b43b-24351b8773de/partida.html",
@@ -28735,6 +28759,7 @@
       "previewLinkCount": 0,
       "fileLinks": [],
       "previewLinks": [],
+      "linkParserVersion": 2,
       "indexRecord": {
         "guid": "37630b14-63d6-46de-b43b-24351b8773de",
         "concessionId": "D-000252",
@@ -28755,8 +28780,7 @@
           "D-000252"
         ],
         "inventoryMatchCount": 1
-      },
-      "linkParserVersion": 2
+      }
     }
   }
 }

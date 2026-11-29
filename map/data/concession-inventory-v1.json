@@ -1,6 +1,6 @@
 {
   "schema": "bgwf-concession-inventory-v1",
-  "generatedAt": "2026-11-22T12:35:58Z",
+  "generatedAt": "2026-11-29T13:24:30Z",
   "mode": "refreshed",
   "scope": "Bulgaria; mining/extraction concessions plus curated historical official records",
   "recordCount": 530,
@@ -90,19 +90,19 @@
       "id": "ME-CONCESSIONS-PAGE",
       "ok": true,
       "url": "https://www.me.government.bg/bg/themes/koncesii-za-dobiv-735-1613.html",
-      "bytes": 45844,
-      "sha256": "0d11140dbe810bc337d714d7460c88eaf52cd2a4ed642df0bf2122644a5bd2d6",
+      "bytes": 45986,
+      "sha256": "6b18c7139ed8fa2133748cc9603889fc9fe25f4e619f791d34f907a034cd6d62",
       "archiveCurrent": "source-archive/concessions/me-concessions-page.html",
-      "archiveSnapshot": "source-archive/concessions/snapshots/me-concessions-page/0d11140dbe810bc337d714d7460c88eaf52cd2a4ed642df0bf2122644a5bd2d6.html"
+      "archiveSnapshot": "source-archive/concessions/snapshots/me-concessions-page/6b18c7139ed8fa2133748cc9603889fc9fe25f4e619f791d34f907a034cd6d62.html"
     },
     {
       "id": "ME-ABANDONED-MINING-WASTE",
       "ok": true,
       "url": "https://www.me.government.bg/bg/themes/spisak-na-zakritite-vklyuchitelno-i-na-izostavenite-saorajeniya-za-minni-otpadaci-2158-1615.html",
-      "bytes": 51428,
-      "sha256": "50974ec455b36b68b46be1499a178dd776c678d6119b834a7810a1e928543db1",
+      "bytes": 51570,
+      "sha256": "d89d34da895b0b11ce0bf65ee55545ef8f43f0a2cfe7d00c9167a87ae5b39f6e",
       "archiveCurrent": "source-archive/concessions/me-abandoned-mining-waste.html",
-      "archiveSnapshot": "source-archive/concessions/snapshots/me-abandoned-mining-waste/50974ec455b36b68b46be1499a178dd776c678d6119b834a7810a1e928543db1.html"
+      "archiveSnapshot": "source-archive/concessions/snapshots/me-abandoned-mining-waste/d89d34da895b0b11ce0bf65ee55545ef8f43f0a2cfe7d00c9167a87ae5b39f6e.html"
     },
     {
       "id": "ME-ABANDONED-MINING-WASTE-XLS",
