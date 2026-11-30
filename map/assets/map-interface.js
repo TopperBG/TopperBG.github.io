@@ -72,10 +72,9 @@ window.setupBgwfInterface=function({root,map,setFilterPanelOpen,refreshFilterLay
   const closeLayers=()=>{setFilterPanelOpen(false);refreshFilterLayout();};
   const closeSearchPanel=()=>{root.classList.remove('is-search-open');q('[data-map-search-results]').hidden=true;searchButton.setAttribute('aria-expanded','false');q('[data-map-search-input]').setAttribute('aria-expanded','false');};
   layers.onclick=()=>{closeSearchPanel();setFilterPanelOpen(!panel.classList.contains('is-filter-open'));refreshFilterLayout();};
-  searchButton.onclick=()=>{const open=!root.classList.contains('is-search-open');closeLayers();root.classList.toggle('is-search-open',open);searchButton.setAttribute('aria-expanded',String(open));if(open)q('[data-map-search-input]').focus();else closeSearchPanel();};
+  searchButton.onclick=()=>{const open=!root.classList.contains('is-search-open');if(panel.classList.contains('is-filter-open'))closeLayers();root.classList.toggle('is-search-open',open);searchButton.setAttribute('aria-expanded',String(open));if(open)q('[data-map-search-input]').focus();else closeSearchPanel();};
   info.addEventListener('click',closeSearchPanel);
   closeSearch.onclick=()=>{closeSearchPanel();searchButton.focus();};
-  search.addEventListener('click',event=>{if(event.target.closest('.bgwf-search-result')){closeSearchPanel();if(mobile())closeLayers();}});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(root.classList.contains('is-search-open')){closeSearchPanel();searchButton.focus();}else if(panel.classList.contains('is-filter-open')&&!dialog.open){closeLayers();layers.focus();}}});
   wrap.addEventListener('pointerdown',event=>{if(event.target.closest('.bgwf-ol-map')){closeSearchPanel();if(mobile()&&panel.classList.contains('is-filter-open'))closeLayers();}});
   const sync=()=>{
@@ -97,4 +96,5 @@ window.setupBgwfInterface=function({root,map,setFilterPanelOpen,refreshFilterLay
     source.setAttributions(frame=>[...new Set([].concat(attributions(frame)||[],osm))]);
   }
   sync();
+  return closeSearchPanel;
 };

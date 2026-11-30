@@ -6,8 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5f7fa">
-<meta name="bgwf-build" content="v0.96.61">
-<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.61</title>
+<meta name="bgwf-build" content="v0.96.62">
+<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.62</title>
 <link rel="canonical" href="https://topperbg.github.io/map/">
 <meta name="description" content="Интерактивен атлас на енергията, територията и природните рискове в България.">
 <meta property="og:type" content="website">
@@ -1626,10 +1626,10 @@ svg {
 <link rel="icon" type="image/svg+xml" href="/energokarta-favicon.svg">
 <link rel="alternate icon" href="/energokarta-favicon.svg">
 <link rel="apple-touch-icon" href="/energokarta-favicon.svg">
-<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.61">
+<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.62">
 <script src="./assets/renewable-freshness.js"></script>
 <script src="./assets/map-notes.js?v=2"></script>
-<script src="./assets/map-interface.js?v=0.96.61"></script>
+<script src="./assets/map-interface.js?v=0.96.62"></script>
 </head>
 <body>
 <div id="bg-wildfires-map" class="is-filter-collapsed" aria-label="ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове">
@@ -1640,7 +1640,7 @@ svg {
   </header>
 <div class="card bgwf-floating-controls" aria-label="Плаващи филтри на картата">
     <div class="bgwf-mobile-filter-head">
-      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.61</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
+      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.62</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
       <button type="button" class="bgwf-info-button bgwf-compact-info-button" data-compact-info title="Методика и източници" aria-label="Отвори Методика и източници">Info</button>
     </div>
     <span class="bgwf-filter-coach" data-filter-coach hidden></span>
@@ -4558,7 +4558,7 @@ const debugStatus = root.querySelector('[data-debug-status]');
 const debugJson = root.querySelector('[data-debug-json]');
 if (debugPanel) debugPanel.hidden = !DEBUG_ENABLED;
 const debugState = {
-  version:'0.96.61', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
+  version:'0.96.62', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
   events:[], errors:[], warnings:[], timings:{}, network:{}, renderCount:0,
   layerCounts:{}, selfTests:[], selfTestSummary:null, homeResolution:null, currentScale:null,
   environment:{
@@ -4603,7 +4603,7 @@ function snapshotDebug() {
 window.bgwfDebugReport = snapshotDebug;
 window.bgwfDebugDownload = function() {
   const blob=new Blob([JSON.stringify(snapshotDebug(),null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.61-debug-report.json';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.62-debug-report.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 root.querySelector('[data-debug-download]')?.addEventListener('click',()=>window.bgwfDebugDownload());
@@ -4881,10 +4881,13 @@ function setFilterPanelOpen(open){
   requestAnimationFrame(()=>renderSourceWarning());
 }
 function refreshFilterLayout(){
-  const currentCenter=map?.getView()?.getCenter()?.slice();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const mapView=map?.getView();
+    const currentCenter=mapView?.getCenter()?.slice();
     map?.updateSize();
-    if(currentCenter)map.getView().setCenter(currentCenter);
+    const resizedCenter=mapView?.getCenter();
+    if(currentCenter&&resizedCenter&&!mapView.getAnimating()&&
+        (currentCenter[0]!==resizedCenter[0]||currentCenter[1]!==resizedCenter[1]))mapView.setCenter(currentCenter);
     updateFloatingUiPosition();
   }));
 }
@@ -5632,7 +5635,6 @@ function enableKkkrLayer(){
 }
 async function findKkkrParcel(ref){
   ref=cadastralIdentifier(ref);if(!ref)return null;
-  enableKkkrLayer();
   let result;
   try{result=await resolveSingleParcel(ref);}catch(e){result={status:'error',reason:e.message};}
   if(!result?.feature)return null;
@@ -5640,8 +5642,6 @@ async function findKkkrParcel(ref){
   feature.setId('kkkr:'+ref);feature.set('kind','kkkr');feature.set('parcelRef',ref);
   feature.set('geometryQuality',result.status);
   feature.set('data',{parcelRef:ref,attributes:result.feature.properties||{},geometryQuality:result.status});
-  const old=kkkrSource.getFeatureById('kkkr:'+ref);if(old)kkkrSource.removeFeature(old);
-  kkkrSource.addFeature(feature);
   return feature;
 }
 async function ensureEpmLines(){
@@ -7603,8 +7603,8 @@ const mapSearch=root.querySelector('[data-map-search]');
 const mapSearchInput=root.querySelector('[data-map-search-input]');
 const mapSearchClear=root.querySelector('[data-map-search-clear]');
 const mapSearchResults=root.querySelector('[data-map-search-results]');
-const mapSearchStrip=mapSearch?.closest('.bgwf-search-strip');
 let currentSearchResults=[];
+let pendingParcelSearch=null;
 
 function normalizeSearchText(value){
   return String(value||'').toLocaleLowerCase('bg-BG').normalize('NFKD').replace(/[„“”'’\-–—_/.,:;()]+/g,' ').replace(/\s+/g,' ').trim();
@@ -7677,7 +7677,6 @@ function collectSearchResults(query){
 }
 function hideSearchResults(){
   if(mapSearchResults)mapSearchResults.hidden=true;
-  mapSearchStrip?.classList.remove('is-search-open');
   mapSearchInput?.setAttribute('aria-expanded','false');
 }
 function renderSearchResults(){
@@ -7693,7 +7692,7 @@ function renderSearchResults(){
     const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.category;
     button.append(strong,small);button.addEventListener('click',()=>void (item.kkkr?focusKkkrSearch(item.parcelRef):focusSearchResult(item)));mapSearchResults.appendChild(button);
   });
-  mapSearchResults.hidden=false;mapSearchStrip?.classList.add('is-search-open');mapSearchInput.setAttribute('aria-expanded','true');
+  mapSearchResults.hidden=false;mapSearchInput.setAttribute('aria-expanded','true');
 }
 function setSearchLayerVisible(kind){
   if(kind==='renewable-cache'){for(const k of ['solar','wind','project'])setSearchLayerVisible(k);renewableCacheLayer.changed();return;}
@@ -7705,16 +7704,30 @@ function setSearchLayerVisible(kind){
   if(key==='foreign'){foreignOsmLayer.setVisible(false);if(foreignCacheLoadState==='idle'||foreignCacheLoadState==='error')void ensureForeignRenewableCache();}
 }
 async function focusKkkrSearch(ref){
-  ref=cadastralIdentifier(ref);if(!ref)return;
+  if(pendingParcelSearch?.ref===ref)return;
+  const request={ref};pendingParcelSearch=request;
   if(mapSearchResults){mapSearchResults.textContent='';const wait=document.createElement('div');wait.className='bgwf-search-empty';wait.textContent=`Търся ПИ ${ref} в АГКК…`;mapSearchResults.appendChild(wait);mapSearchResults.hidden=false;}
-  const feature=await findKkkrParcel(ref);
+  setMapLoadTask('parcel-search',[],'loading',0,true);
+  let feature;
+  try{feature=await findKkkrParcel(ref);}catch(error){dbgWarn('parcel-search',{ref,error:error.message});}
+  if(pendingParcelSearch!==request)return;
+  pendingParcelSearch=null;
+  setMapLoadTask('parcel-search',[],feature?'ready':'warning',100,false);
+  if(!root.classList.contains('is-search-open')||cadastralIdentifier(mapSearchInput.value)!==ref)return;
   if(!feature){
     if(mapSearchResults){mapSearchResults.textContent='';const empty=document.createElement('div');empty.className='bgwf-search-empty';empty.textContent=`ПИ ${ref} не е намерен в текущия АГКК INSPIRE слой`;mapSearchResults.appendChild(empty);mapSearchResults.hidden=false;}
     setDetailHint(`КККР · ПИ ${ref} не е намерен в текущия слой на АГКК`);updateLayerStatus();scheduleUrlSync();return;
   }
-  clearSelection();selectedFeature=feature;feature.set('selected',true);feature.changed();activateDetail();if(detail)detail.textContent=featureLabel(feature);
+  clearSelection();
+  enableKkkrLayer();
+  const previous=kkkrSource.getFeatureById(feature.getId());
+  if(previous)kkkrSource.removeFeature(previous);
+  selectedFeature=feature;feature.set('selected',true);kkkrSource.addFeature(feature);
+  activateDetail();if(detail)detail.textContent=featureLabel(feature);
+  closeSearchPanel();
+  view.cancelAnimations();
   view.fit(feature.getGeometry().getExtent(),{padding:[80,80,80,80],duration:420,maxZoom:16});
-  mapSearchInput.value=ref;mapSearchClear.hidden=false;hideSearchResults();updateLayerStatus();scheduleUrlSync();
+  mapSearchInput.value=ref;mapSearchClear.hidden=false;updateLayerStatus();scheduleUrlSync();
 }
 async function focusSearchResult(item){
   let features=item.features.filter(Boolean);const first=features[0],kind=first?.get('kind');if(!first)return;
@@ -7722,6 +7735,8 @@ async function focusSearchResult(item){
     const fire=first.get('data');activeYears=new Set([fire.year]);updateFiresAndDensity();features=[fireFeaturesById.get(fire.id)].filter(Boolean);
   }else setSearchLayerVisible(kind);
   const target=features[0],geometries=features.map(f=>f.getGeometry?.()).filter(Boolean);
+  closeSearchPanel();
+  view.cancelAnimations();
   if(kind==='place-label'){
     const center=target.getGeometry().getCoordinates();view.animate({center,resolution:homeResolution/70,duration:380});
     setDetailHint(`Населено място · ${item.title}`);
@@ -7732,13 +7747,21 @@ async function focusSearchResult(item){
     if(target.getGeometry()?.getType()==='Point')view.animate({center:target.getGeometry().getCoordinates(),resolution:homeResolution/32,duration:380});
     else view.fit(extent,{padding:[90,90,90,90],duration:420,maxZoom:13});
   }
-  mapSearchInput.value=item.title;mapSearchClear.hidden=false;hideSearchResults();updateLayerStatus();updateTerritoryScaleBars();scheduleUrlSync();
+  mapSearchInput.value=item.title;mapSearchClear.hidden=false;updateLayerStatus();updateTerritoryScaleBars();scheduleUrlSync();
 }
 let searchInputTimer=0;
-mapSearchInput?.addEventListener('input',()=>{clearTimeout(searchInputTimer);searchInputTimer=setTimeout(renderSearchResults,90);});
+mapSearchInput?.addEventListener('input',()=>{
+  clearTimeout(searchInputTimer);
+  searchInputTimer=setTimeout(()=>{searchInputTimer=0;renderSearchResults();},90);
+});
 mapSearchInput?.addEventListener('keydown',event=>{
   if(event.key==='Escape'){hideSearchResults();mapSearchInput.blur();}
-  if(event.key==='Enter'&&currentSearchResults.length){event.preventDefault();const item=currentSearchResults[0];void (item.kkkr?focusKkkrSearch(item.parcelRef):focusSearchResult(item));}
+  if(event.key==='Enter'){
+    event.preventDefault();
+    if(searchInputTimer){clearTimeout(searchInputTimer);searchInputTimer=0;renderSearchResults();}
+    const item=mapSearchResults.hidden?null:currentSearchResults[0];
+    if(item)void (item.kkkr?focusKkkrSearch(item.parcelRef):focusSearchResult(item));
+  }
   if(event.key==='ArrowDown'&&!mapSearchResults.hidden){event.preventDefault();mapSearchResults.querySelector('.bgwf-search-result')?.focus();}
 });
 mapSearchResults?.addEventListener('keydown',event=>{
@@ -7747,9 +7770,12 @@ mapSearchResults?.addEventListener('keydown',event=>{
   if(event.key==='ArrowUp'){event.preventDefault();(button.previousElementSibling||mapSearchInput)?.focus();}
   if(event.key==='Escape'){hideSearchResults();mapSearchInput?.focus();}
 });
-mapSearchClear?.addEventListener('click',()=>{mapSearchInput.value='';mapSearchClear.hidden=true;hideSearchResults();mapSearchInput.focus();});
+mapSearchClear?.addEventListener('click',()=>{clearTimeout(searchInputTimer);searchInputTimer=0;mapSearchInput.value='';mapSearchClear.hidden=true;hideSearchResults();mapSearchInput.focus();});
 document.addEventListener('pointerdown',event=>{if(mapSearch&&!mapSearch.contains(event.target))hideSearchResults();});
-placeLabelsSource.on('change',()=>{if(mapSearchInput?.value.trim().length>=2)renderSearchResults();});
+placeLabelsSource.on('change',()=>{
+  const query=mapSearchInput?.value.trim();
+  if(root.classList.contains('is-search-open')&&query?.length>=2&&!cadastralIdentifier(query))renderSearchResults();
+});
 
 
 window.bgwfGisCacheStatus=async function(){
@@ -8015,7 +8041,6 @@ ensureIndustrialPolygons=trackMapLoader('industry-polygons',['industry'],ensureI
 ensureOfficialConcessionPolygons=trackMapLoader('concessions',['industry'],ensureOfficialConcessionPolygons,()=>officialConcessionLoadState==='ready'&&!officialConcessionLoadError?'ready':'warning');
 loadStaticIndustrialFootprints=trackMapLoader('industry-cache',['industry'],loadStaticIndustrialFootprints,()=>debugState.network.industryStatic?.ok&&!debugState.network.industryStatic?.pending?'ready':'warning');
 showEffisPerimeter=trackMapLoader('effis',[],showEffisPerimeter,result=>result?'ready':'warning');
-findKkkrParcel=trackMapLoader('parcel-search',[],findKkkrParcel,result=>result?'ready':'warning');
 // The cadastre starts on a short timer; count this queued request immediately.
 setMapLoadTask('cadastre',['solar','projects'],'loading',0,true);
 if(layerVisibility.industry)setMapLoadTask('industry-cache',['industry'],'loading',0,true);
@@ -8023,7 +8048,7 @@ setLayerLoadState('wind','ready');setLayerLoadState('future','ready');
 void loadRenewableCache();
 
 // Keep the existing map/data engine and wire the responsive interface once.
-window.setupBgwfInterface({root,map,setFilterPanelOpen,refreshFilterLayout,openAndFocusMethods,
+const closeSearchPanel=window.setupBgwfInterface({root,map,setFilterPanelOpen,refreshFilterLayout,openAndFocusMethods,
   activeLayerCount:()=>Object.entries(layerVisibility).filter(([key,on])=>key!=='live'&&on).length+(fireYearsHidden()?0:1)});
 
 notesController=window.setupBgwfNotes({root,map,
