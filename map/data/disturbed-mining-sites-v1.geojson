@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "schema": "bgwf-disturbed-mining-sites-v1",
-  "generatedAt": "2026-11-29T13:28:09Z",
+  "generatedAt": "2026-12-06T13:30:49Z",
   "runtimeDependency": false,
   "featureCount": 19,
   "semantics": "Physical developed/disturbed mining, quarry, tailings, spoil/waste or related footprints. Not legal concession boundaries. Retained independently of current concession status.",
@@ -19,7 +19,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/relation/18451229",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -27,52 +27,68 @@
         "coordinates": [
           [
             [
-              24.005812,
-              42.7543659
+              24.005202,
+              42.7545539
             ],
             [
-              24.0065639,
-              42.7536265
+              24.0053895,
+              42.7541955
             ],
             [
-              24.0074255,
-              42.7536957
+              24.0057047,
+              42.7539006
             ],
             [
-              24.0078937,
-              42.7538263
+              24.0056283,
+              42.7532186
             ],
             [
-              24.0082399,
-              42.7543031
+              24.0060141,
+              42.7530016
             ],
             [
-              24.0102859,
-              42.7533809
+              24.0074933,
+              42.7528772
             ],
             [
-              24.0106512,
-              42.75231
+              24.0079991,
+              42.7530853
+            ],
+            [
+              24.0087445,
+              42.7535233
+            ],
+            [
+              24.0097813,
+              42.7530601
+            ],
+            [
+              24.0102897,
+              42.7520335
             ],
             [
               24.0114783,
-              42.7519391
+              42.7509713
             ],
             [
-              24.0119479,
-              42.7518359
+              24.012445,
+              42.7505971
             ],
             [
-              24.0123695,
-              42.75151
+              24.0133185,
+              42.7506749
             ],
             [
-              24.0137385,
-              42.752225
+              24.0143485,
+              42.7510968
             ],
             [
-              24.0152943,
-              42.7528576
+              24.0150022,
+              42.7516233
+            ],
+            [
+              24.0152642,
+              42.7519451
             ],
             [
               24.0158676,
@@ -335,28 +351,16 @@
               42.759451
             ],
             [
-              24.051172,
-              42.760109
-            ],
-            [
-              24.050705,
-              42.760297
+              24.0508298,
+              42.7595458
             ],
             [
               24.050089,
               42.760414
             ],
             [
-              24.048582,
-              42.760472
-            ],
-            [
-              24.0483812,
-              42.7605984
-            ],
-            [
-              24.0487932,
-              42.7609632
+              24.0490292,
+              42.7610758
             ],
             [
               24.0487706,
@@ -435,16 +439,16 @@
               42.766555
             ],
             [
-              24.041959,
-              42.766963
+              24.0416914,
+              42.7668635
             ],
             [
-              24.041341,
-              42.76699
+              24.040681,
+              42.7665242
             ],
             [
-              24.040675,
-              42.76695
+              24.0402761,
+              42.7670806
             ],
             [
               24.039666,
@@ -455,8 +459,36 @@
               42.767436
             ],
             [
-              24.037866,
-              42.7683
+              24.0385613,
+              42.767716
+            ],
+            [
+              24.0360075,
+              42.7673064
+            ],
+            [
+              24.0356309,
+              42.7675123
+            ],
+            [
+              24.034047,
+              42.7667088
+            ],
+            [
+              24.0338929,
+              42.7670959
+            ],
+            [
+              24.0350832,
+              42.7680887
+            ],
+            [
+              24.0370852,
+              42.7682835
+            ],
+            [
+              24.0373231,
+              42.7684993
             ],
             [
               24.03692,
@@ -479,24 +511,24 @@
               42.7694896
             ],
             [
-              24.033973,
-              42.768414
+              24.033914,
+              42.7677729
             ],
             [
-              24.03312,
-              42.767577
+              24.0333206,
+              42.7678542
             ],
             [
-              24.032448,
-              42.767244
+              24.0330617,
+              42.7670534
             ],
             [
-              24.031901,
-              42.767053
+              24.0323023,
+              42.7667064
             ],
             [
-              24.031381,
-              42.766988
+              24.0317469,
+              42.7666674
             ],
             [
               24.030938,
@@ -647,8 +679,12 @@
               42.762027
             ],
             [
-              24.028928,
-              42.761566
+              24.0290578,
+              42.7611761
+            ],
+            [
+              24.029638,
+              42.7611405
             ],
             [
               24.030348,
@@ -835,28 +871,28 @@
               42.7568399
             ],
             [
-              24.0101533,
-              42.7569483
+              24.0092735,
+              42.7571928
             ],
             [
-              24.0091455,
-              42.7570711
+              24.0081764,
+              42.7571856
             ],
             [
-              24.0079505,
-              42.7570639
+              24.0066536,
+              42.7568049
             ],
             [
-              24.0066431,
-              42.7563334
+              24.0057318,
+              42.7557417
             ],
             [
-              24.00584,
+              24.0054032,
               42.7549668
             ],
             [
-              24.005812,
-              42.7543659
+              24.005202,
+              42.7545539
             ]
           ]
         ]
@@ -875,7 +911,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/1238912175",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -1003,7 +1039,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105233",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -1515,7 +1551,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105239",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -2115,7 +2151,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105282",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -3115,7 +3151,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105560",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -3475,7 +3511,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105571",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -3671,7 +3707,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105629",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -3777,6 +3813,10 @@
             [
               24.343232,
               42.353941
+            ],
+            [
+              24.343651,
+              42.3545733
             ],
             [
               24.343672,
@@ -3911,7 +3951,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105760",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -4267,7 +4307,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105802",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -4887,7 +4927,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/137246419",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -5559,7 +5599,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/176656977",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -5675,7 +5715,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/200360355",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -5713,6 +5753,10 @@
             [
               24.2892694,
               42.3972524
+            ],
+            [
+              24.2896409,
+              42.3972419
             ],
             [
               24.2910042,
@@ -5799,7 +5843,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/25220328",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -5919,7 +5963,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/25238366",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -6351,7 +6395,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/583515098",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -6795,7 +6839,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/583515099",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -8135,7 +8179,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/583516429",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -8327,7 +8371,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/853545188",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-11-29T13:28:09Z",
+        "snapshot_at": "2026-12-06T13:30:49Z",
         "legacy_or_historical": false
       },
       "geometry": {

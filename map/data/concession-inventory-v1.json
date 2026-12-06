@@ -1,6 +1,6 @@
 {
   "schema": "bgwf-concession-inventory-v1",
-  "generatedAt": "2026-11-29T13:24:30Z",
+  "generatedAt": "2026-12-06T13:29:42Z",
   "mode": "refreshed",
   "scope": "Bulgaria; mining/extraction concessions plus curated historical official records",
   "recordCount": 530,
@@ -84,25 +84,25 @@
       "id": "NKR",
       "ok": false,
       "url": "https://nkr.government.bg/Concessions/Export?file=csv",
-      "error": "HTTP Error 500: Internal Server Error"
+      "error": "HTTP Error 404: Not Found"
     },
     {
       "id": "ME-CONCESSIONS-PAGE",
       "ok": true,
       "url": "https://www.me.government.bg/bg/themes/koncesii-za-dobiv-735-1613.html",
-      "bytes": 45986,
-      "sha256": "6b18c7139ed8fa2133748cc9603889fc9fe25f4e619f791d34f907a034cd6d62",
+      "bytes": 46213,
+      "sha256": "9cd9071d317428689e6d68213c7cb72c380035e59af81840f5531caa0c0658bd",
       "archiveCurrent": "source-archive/concessions/me-concessions-page.html",
-      "archiveSnapshot": "source-archive/concessions/snapshots/me-concessions-page/6b18c7139ed8fa2133748cc9603889fc9fe25f4e619f791d34f907a034cd6d62.html"
+      "archiveSnapshot": "source-archive/concessions/snapshots/me-concessions-page/9cd9071d317428689e6d68213c7cb72c380035e59af81840f5531caa0c0658bd.html"
     },
     {
       "id": "ME-ABANDONED-MINING-WASTE",
       "ok": true,
       "url": "https://www.me.government.bg/bg/themes/spisak-na-zakritite-vklyuchitelno-i-na-izostavenite-saorajeniya-za-minni-otpadaci-2158-1615.html",
-      "bytes": 51570,
-      "sha256": "d89d34da895b0b11ce0bf65ee55545ef8f43f0a2cfe7d00c9167a87ae5b39f6e",
+      "bytes": 51797,
+      "sha256": "5d47bc0bbbda0db18229d456e9ab660de5edbef2a408e3fa61c83f63fef4b647",
       "archiveCurrent": "source-archive/concessions/me-abandoned-mining-waste.html",
-      "archiveSnapshot": "source-archive/concessions/snapshots/me-abandoned-mining-waste/d89d34da895b0b11ce0bf65ee55545ef8f43f0a2cfe7d00c9167a87ae5b39f6e.html"
+      "archiveSnapshot": "source-archive/concessions/snapshots/me-abandoned-mining-waste/5d47bc0bbbda0db18229d456e9ab660de5edbef2a408e3fa61c83f63fef4b647.html"
     },
     {
       "id": "ME-ABANDONED-MINING-WASTE-XLS",

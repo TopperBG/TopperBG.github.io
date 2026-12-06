@@ -16843,34 +16843,31 @@
       "geometry": "repository baseline from official coordinate registers/acts",
       "runtimeRemoteDependency": false,
       "lastKnownGood": true,
-      "activeRegistrySource": "NKR"
+      "activeRegistrySource": "ME-CONCESSIONS"
     },
-    "sourceHealthCheckedAt": "2026-11-29T13:31:02Z",
+    "sourceHealthCheckedAt": "2026-12-06T13:33:49Z",
     "sourceHealth": [
       {
         "id": "DATA-EGOV-BG",
         "role": "primary",
         "ok": false,
-        "checkedAt": "2026-11-29T13:28:09Z",
+        "checkedAt": "2026-12-06T13:30:49Z",
         "url": "https://data.egov.bg/api",
         "error": "https://data.egov.bg/api/listDatasets: HTTP Error 403: Forbidden"
       },
       {
         "id": "NKR",
         "role": "secondary",
-        "ok": true,
-        "checkedAt": "2026-11-29T13:28:21Z",
+        "ok": false,
+        "checkedAt": "2026-12-06T13:31:01Z",
         "url": "https://nkr.government.bg/Concessions",
-        "mode": "html-registry-fallback",
-        "bytes": 19734,
-        "digest": "e19fcf20fa13564333b2180330bd52926c7cfbe2feb88ddd208a3aeadc44c417",
-        "exportError": "https://nkr.government.bg/Concessions/Export?file=csv: HTTP Error 500: Internal Server Error"
+        "error": "export: https://nkr.government.bg/Concessions/Export?file=csv: HTTP Error 404: Not Found; html: https://nkr.government.bg/Concessions: HTTP Error 404: Not Found"
       },
       {
         "id": "MGU-PERNIK-CONCESSIONS",
         "role": "geometry-cross-check",
         "ok": false,
-        "checkedAt": "2026-11-29T13:28:35Z",
+        "checkedAt": "2026-12-06T13:31:22Z",
         "url": "https://maps.mgu.bg/arcgis/rest/services/Hosted/Concessions_Pernik/FeatureServer/0",
         "error": "https://maps.mgu.bg/arcgis/rest/services/Hosted/Concessions_Pernik/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=false&f=json: <urlopen error timed out>"
       },
@@ -16878,19 +16875,19 @@
         "id": "ME-CONCESSIONS",
         "role": "tertiary",
         "ok": true,
-        "checkedAt": "2026-11-29T13:31:00Z",
+        "checkedAt": "2026-12-06T13:33:47Z",
         "url": "https://www.me.government.bg/bg/themes/koncesii-za-dobiv-735-1613.html",
-        "bytes": 45986,
-        "digest": "5cb52eb1e4dc4917d2cd094e71602f164d6f0b0d0d5abe05857a2422bfee0ed4"
+        "bytes": 46213,
+        "digest": "798bf0e71152fc9523623270f1fd83e62bb845ebf6ce687b831d69ac3d919a5c"
       },
       {
         "id": "ME-ABANDONED-MINING-WASTE",
         "role": "historical-disturbed",
         "ok": true,
-        "checkedAt": "2026-11-29T13:31:01Z",
+        "checkedAt": "2026-12-06T13:33:48Z",
         "url": "https://www.me.government.bg/bg/themes/spisak-na-zakritite-vklyuchitelno-i-na-izostavenite-saorajeniya-za-minni-otpadaci-2158-1615.html",
-        "bytes": 51570,
-        "digest": "129b81b00e69f6027718b32588577c3f729092dbd601755df0a3ca46a768c20e"
+        "bytes": 51797,
+        "digest": "f7b4c50bbb35214f1340435a1b25dfcc96160e22b69a5ad3f60d38a9e6ed52fd"
       }
     ],
     "coverage": {
@@ -16919,10 +16916,10 @@
       "id": "ME-ABANDONED-MINING-WASTE",
       "role": "historical-disturbed",
       "ok": true,
-      "checkedAt": "2026-11-29T13:31:01Z",
+      "checkedAt": "2026-12-06T13:33:48Z",
       "url": "https://www.me.government.bg/bg/themes/spisak-na-zakritite-vklyuchitelno-i-na-izostavenite-saorajeniya-za-minni-otpadaci-2158-1615.html",
-      "bytes": 51570,
-      "digest": "129b81b00e69f6027718b32588577c3f729092dbd601755df0a3ca46a768c20e"
+      "bytes": 51797,
+      "digest": "f7b4c50bbb35214f1340435a1b25dfcc96160e22b69a5ad3f60d38a9e6ed52fd"
     },
     "geometryRule": "prefer cadastral/official polygon; otherwise keep verified physical footprint clearly labeled as footprint, never as legal concession boundary"
   },

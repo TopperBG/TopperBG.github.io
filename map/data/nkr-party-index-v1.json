@@ -1,12 +1,12 @@
 {
   "schema": "bgwf-nkr-party-index-v1",
-  "generatedAt": "2026-11-29T13:27:02Z",
-  "mode": "refreshed",
+  "generatedAt": "2026-12-06T13:30:43Z",
+  "mode": "last-known-good-preserved",
   "runtimeDependency": false,
   "source": {
     "url": "https://nkr.government.bg/Concessions",
-    "reportedTotal": 1446,
-    "error": null
+    "reportedTotal": null,
+    "error": "404 Client Error: Not Found for url: https://nkr.government.bg/Concessions"
   },
   "recordCount": 1446,
   "inventoryRecordCount": 530,

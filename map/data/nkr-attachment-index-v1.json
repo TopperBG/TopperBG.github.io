@@ -1,12 +1,17 @@
 {
   "schema": "bgwf-nkr-attachment-index-v1",
-  "generatedAt": "2026-11-29T13:28:06Z",
+  "generatedAt": "2026-12-06T13:30:47Z",
   "runtimeDependency": false,
   "knownLinkCount": 457,
   "archivedOkCount": 455,
-  "downloadedThisRun": 2,
-  "downloadedBytesThisRun": 420080,
-  "errors": [],
+  "downloadedThisRun": 0,
+  "downloadedBytesThisRun": 0,
+  "errors": [
+    {
+      "stage": "session",
+      "error": "404 Client Error: Not Found for url: https://nkr.government.bg/Concessions"
+    }
+  ],
   "files": {
     "7cff2f84-1391-4609-8f60-cc5309647fa9": {
       "fileId": "7cff2f84-1391-4609-8f60-cc5309647fa9",
