@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "schema": "bgwf-foreign-renewables-cache-v1",
-  "generatedAt": "2026-11-30T14:42:21Z",
+  "generatedAt": "2026-12-07T14:32:55Z",
   "scope": {
     "countries": [
       "RO",
@@ -42,14 +42,6 @@
         "curated": 6,
         "published": 34
       },
-      "RO": {
-        "country": "Румъния",
-        "ok": true,
-        "source": "geofabrik",
-        "discovered": 884,
-        "curated": 6,
-        "published": 144
-      },
       "GR": {
         "country": "Гърция",
         "ok": true,
@@ -58,17 +50,25 @@
         "curated": 5,
         "published": 65
       },
+      "RO": {
+        "country": "Румъния",
+        "ok": true,
+        "source": "geofabrik",
+        "discovered": 884,
+        "curated": 6,
+        "published": 144
+      },
       "TR": {
         "country": "Турция",
         "ok": true,
         "source": "geofabrik",
-        "discovered": 1477,
+        "discovered": 1479,
         "curated": 6,
-        "published": 353
+        "published": 354
       }
     }
   },
-  "featureCount": 600,
+  "featureCount": 601,
   "majorCount": 60,
   "features": [
     {
@@ -14834,8 +14834,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          30.400324436363636,
-          37.099334500000005
+          30.400200660000003,
+          37.099693710000004
         ]
       }
     },
@@ -15148,6 +15148,32 @@
         "coordinates": [
           33.51028936,
           37.302623499999996
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-TR-w1587087902",
+        "name": "OVA Hybrid Solar Power Plant Project",
+        "country": "Турция",
+        "countryCode": "TR",
+        "technology": "solar",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 2.0,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/turkey-latest.osm.pbf",
+        "osm_id": "w1587087902",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.190319119999998,
+          40.4767577
         ]
       }
     },
