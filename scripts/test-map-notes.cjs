@@ -53,6 +53,22 @@ for(const mutate of [d=>d.features[0].geometry.coordinates=[200,43],d=>delete d.
 const corrupt=setup('{bad');corrupt.controller.createAt([24,43]);corrupt.input.value='test';corrupt.form.onsubmit({preventDefault(){}});assert.equal(corrupt.value,'{bad');assert.match(corrupt.status.textContent,/не е презаписано/);
 s.events.storage({key:'bgwf-personal-notes-v1'});assert.match(s.status.textContent,/друг раздел/);
 const index=fs.readFileSync('map/index.html','utf8');assert(index.includes('if(notesController?.handleClick(e))'));assert(index.includes('view.setRotation(state.rotation)'));
+const restoreSource=index.match(/  restore:state=>\{([\s\S]*?)\n  \},\n  closePanels:/)[1];
+const layerVisibility={solar:false,protected:true,natura:false,kkkr:false};
+const view={cancelAnimations(){},setCenter(center){this.center=center;},setZoom(zoom){this.zoom=zoom;},setRotation(){}};
+const restoreMap=vm.runInNewContext(`(state)=>{${restoreSource}}`,{
+ configs:[['solar'],['protected'],['natura']],
+ layerVisibility,view,fromLonLat:p=>p,years:[2026],
+ root:{querySelector:selector=>selector==='[data-layer="natura"]'?{click(){layerVisibility.natura=true;}}:null},
+ kkkrLayer:{setVisible(){}},satelliteLayer:{getVisible:()=>true},
+ updateFiresAndDensity(){},updateLayerStatus(){},syncUrlState(){}
+});
+restoreMap(noteView);
+assert.deepEqual(view.center,noteView.center);
+assert.equal(view.zoom,noteView.zoom);
+assert.equal(layerVisibility.protected,true);
+assert.equal(layerVisibility.natura,true);
+console.log('PASS saved note restores location and available layers with missing controls and older layer settings');
 for(const m of index.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)){if(m[1].trim()&&!m[0].includes('application/ld+json'))new vm.Script(m[1]);}
 console.log('PASS notes: creation, reload, state restore, safe text, select/delete, quota failure, import validation/merge, corrupted storage, multi-tab warning, map syntax');
 
