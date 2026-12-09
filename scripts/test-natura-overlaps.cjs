@@ -1,0 +1,80 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const html = fs.readFileSync('map/index.html', 'utf8');
+const overlapCode = html.slice(html.indexOf('const overlapGeoJSON='), html.indexOf('// ---------- Wind ----------'));
+const timers = new Map();
+let nextTimer = 0;
+const context = vm.createContext({
+  console, navigator: {userAgent: ''}, TextEncoder, TextDecoder, URL, URLSearchParams,
+  setTimeout(callback) { timers.set(++nextTimer, callback); return nextTimer; },
+  clearTimeout(id) { timers.delete(id); }
+});
+vm.runInContext(fs.readFileSync(process.argv[2], 'utf8'), context);
+vm.runInContext(fs.readFileSync('map/data/vendor/polygon-clipping-0.15.7.umd.min.js', 'utf8'), context);
+vm.runInContext(`
+  const window={polygonClipping};
+  const GeoJSON=ol.format.GeoJSON;
+  const getGeodesicArea=ol.sphere.getArea;
+  const solarSource=new ol.source.Vector(),windSource=new ol.source.Vector(),naturaSource=new ol.source.Vector();
+  const industryFootprintSource=new ol.source.Vector(),industrialAuxSource=new ol.source.Vector();
+  const naturaRenewablesOverlapSource=new ol.source.Vector(),naturaIndustryOverlapSource=new ol.source.Vector();
+  const naturaRenewablesOverlapLayer=new ol.layer.Vector(),naturaIndustryOverlapLayer=new ol.layer.Vector();
+  const layerVisibility={natura:true,solar:true,wind:true,industry:false};
+  const naturaOverlapIndicator={innerHTML:'',classList:{toggle(){}}};
+  let naturaLoadState='ready',passes=0;
+  function updateDebugLayerCounts(){passes++;}
+  function dbgWarn(key,{error}){throw Error(key+': '+error);}
+  function cloneGeoFeature(raw){
+    return new GeoJSON().readFeature(raw,{featureProjection:'EPSG:3857'});
+  }
+  function polygon(lon,lat){
+    const east=lon+.01,north=lat+.01;
+    return cloneGeoFeature({type:'Feature',properties:{SiteCode:'BG1'},geometry:{type:'Polygon',coordinates:[
+      [[lon,lat],[east,lat],[east,north],[lon,north],[lon,lat]]
+    ]}});
+  }
+  naturaSource.addFeature(polygon(25,42));
+  solarSource.addFeature(polygon(25,42));
+  windSource.addFeature(new ol.Feature(new ol.geom.Point(ol.proj.fromLonLat([25.005,42.005]))));
+  ${overlapCode}
+  watchIndustryOverlapSource(industrialAuxSource);
+`, context);
+
+const run = code => vm.runInContext(code, context);
+function flush() {
+  const queued = [...timers.values()];
+  timers.clear();
+  queued.forEach(callback => callback());
+}
+const summary = () => run('naturaOverlapIndicator.innerHTML');
+run('refreshNaturaOverlapSolarAssets()');
+flush();
+assert.match(summary(), /1 полигонни обекта · 1 зони · 1 ВяЕИ точки/);
+assert.match(summary(), /Пресичането е сигнал/);
+assert.equal(run('passes'), 1);
+
+run('solarSource.clear(); solarSource.addFeatures([polygon(25,42),polygon(25.002,42.002)]); windSource.getFeatures()[0].set("selected",true); industrialAuxSource.addFeature(polygon(25,42))');
+assert.equal(timers.size, 0, 'cadastral redraws, selection and hidden industry must not queue work');
+assert.match(summary(), /1 полигонни обекта/);
+
+run('refreshNaturaOverlapSolarAssets(); refreshNaturaOverlapSolarAssets()');
+assert.equal(timers.size, 1);
+flush();
+assert.match(summary(), /2 полигонни обекта/);
+assert.equal(run('passes'), 2);
+assert.equal(timers.size, 0, 'calculation must settle');
+
+run('layerVisibility.industry=true; scheduleNaturaOverlapUpdate(); industryFootprintSource.addFeature(polygon(25,42))');
+flush();
+assert.match(summary(), /Натура ∩ ТЕЦ\/мини/);
+assert.equal(run('naturaIndustryOverlapSource.getFeatures().length'), 2);
+
+run('layerVisibility.natura=false; scheduleNaturaOverlapUpdate()');
+flush();
+assert.equal(run('naturaOverlapIndicator.textContent'), '');
+assert.equal(run('naturaRenewablesOverlapSource.getFeatures().length'), 0);
+assert.equal(run('naturaIndustryOverlapSource.getFeatures().length'), 0);
+assert.equal(timers.size, 0);
+console.log('PASS Natura overlap: cached and final results, stable through intermediate redraws, no self-rescheduling, layer activation and cleanup');
