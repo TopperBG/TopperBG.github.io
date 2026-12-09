@@ -35,7 +35,15 @@ const s=setup();assert.equal(s.find('Нова точка'),undefined);assert.equ
 s.input.value='Върбешница';s.text.value='<img src=x onerror=alert(1)> 4 кариери';s.form.onsubmit({preventDefault(){}});
 let data=JSON.parse(s.value);assert.equal(data.features.length,1);assert(Math.abs(data.features[0].geometry.coordinates[0]-23.6)<1e-10);assert.equal(data.features[0].geometry.coordinates[1],43.1);assert.deepEqual(data.features[0].properties.view,s.state);
 assert.equal(s.map.layers[0].source.features.length,1);
-const reload=setup(s.value);assert.equal(reload.map.layers[0].source.features.length,1);all(reload.root).find(n=>n.dataset.noteId).click();assert.equal(reload.form.hidden,true);assert.deepEqual(JSON.parse(JSON.stringify(reload.restored)),s.state);
+const reload=setup(s.value);assert.equal(reload.map.layers[0].source.features.length,1);
+all(reload.root).find(n=>Object.hasOwn(n.dataset,'uiNotes')).click();
+assert.equal(reload.panel.hidden,false);
+all(reload.root).find(n=>n.dataset.noteId).click();
+assert.equal(reload.form.hidden,true);
+assert.equal(reload.panel.hidden,true);
+const noteView={...s.state,center:data.features[0].geometry.coordinates};
+assert.deepEqual(JSON.parse(JSON.stringify(reload.restored)),noteView);
+assert.deepEqual(JSON.parse(reload.value),data);
 reload.controller.createAt([24,43]);reload.input.value='Втора бележка';reload.text.value='Променен текст';reload.fail=true;reload.form.onsubmit({preventDefault(){}});assert.equal(reload.text.value,'Променен текст');assert.match(reload.status.textContent,/Неуспешен/);assert.equal(JSON.parse(reload.value).features[0].properties.text,s.text.value);
 reload.fail=false;reload.form.onsubmit({preventDefault(){}});assert.equal(JSON.parse(reload.value).features[1].properties.text,'Променен текст');reload.find('×').click();assert.equal(JSON.parse(reload.value).features.length,1);assert.equal(JSON.parse(reload.value).features[0].properties.title,'Втора бележка');
 const api=s.window.bgwfNotesData;
@@ -45,6 +53,22 @@ for(const mutate of [d=>d.features[0].geometry.coordinates=[200,43],d=>delete d.
 const corrupt=setup('{bad');corrupt.controller.createAt([24,43]);corrupt.input.value='test';corrupt.form.onsubmit({preventDefault(){}});assert.equal(corrupt.value,'{bad');assert.match(corrupt.status.textContent,/не е презаписано/);
 s.events.storage({key:'bgwf-personal-notes-v1'});assert.match(s.status.textContent,/друг раздел/);
 const index=fs.readFileSync('map/index.html','utf8');assert(index.includes('if(notesController?.handleClick(e))'));assert(index.includes('view.setRotation(state.rotation)'));
+const restoreSource=index.match(/  restore:state=>\{([\s\S]*?)\n  \},\n  closePanels:/)[1];
+const layerVisibility={solar:false,protected:true,natura:false,kkkr:false};
+const view={cancelAnimations(){},setCenter(center){this.center=center;},setZoom(zoom){this.zoom=zoom;},setRotation(){}};
+const restoreMap=vm.runInNewContext(`(state)=>{${restoreSource}}`,{
+ configs:[['solar'],['protected'],['natura']],
+ layerVisibility,view,fromLonLat:p=>p,years:[2026],
+ root:{querySelector:selector=>selector==='[data-layer="natura"]'?{click(){layerVisibility.natura=true;}}:null},
+ kkkrLayer:{setVisible(){}},satelliteLayer:{getVisible:()=>true},
+ updateFiresAndDensity(){},updateLayerStatus(){},syncUrlState(){}
+});
+restoreMap(noteView);
+assert.deepEqual(view.center,noteView.center);
+assert.equal(view.zoom,noteView.zoom);
+assert.equal(layerVisibility.protected,true);
+assert.equal(layerVisibility.natura,true);
+console.log('PASS saved note restores location and available layers with missing controls and older layer settings');
 for(const m of index.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)){if(m[1].trim()&&!m[0].includes('application/ld+json'))new vm.Script(m[1]);}
 console.log('PASS notes: creation, reload, state restore, safe text, select/delete, quota failure, import validation/merge, corrupted storage, multi-tab warning, map syntax');
 
@@ -63,7 +87,7 @@ assert(index.includes('data-action="note">Нова бележка'));
 assert(index.includes('notesController?.createAt(mapContextLonLat,mapContextObjectName)'));
 assert(!index.includes('notesController?.isPicking'));
 const selected=all(s.root).find(n=>n.dataset.noteId);selected.click();assert.equal(all(s.root).find(n=>n.dataset.noteId).attrs['aria-pressed'],'true');
-assert(s.controller.handleClick({pixel:{feature:s.map.layers[0].source.features[0]}}));assert.equal(s.form.hidden,true);
+assert(s.controller.handleClick({pixel:{feature:s.map.layers[0].source.features[0]}}));assert.equal(s.form.hidden,true);assert.equal(s.panel.hidden,false);
 console.log('PASS context-menu entry, exact clicked coordinates, list selection, selected state, marker selection and no point-picking mode');
 
 const shareNote=api.normalize({...data.features[0],properties:{...data.features[0].properties,objectName:'ФЕЦ Тест'}});
@@ -78,7 +102,7 @@ console.log('PASS share link roundtrip with Cyrillic, text, coordinates, layers 
  const owner=setup(s.value);let copied='';owner.window.location={href:'https://topperbg.github.io/map/'};owner.window.navigator={clipboard:{writeText:async text=>{copied=text;}}};
  await all(owner.root).find(n=>n.attrs['aria-label']?.startsWith('Споделяне на')).onclick();
  assert(copied.includes('#note='));const recipient=setup();recipient.window.location={hash:new URL(copied).hash};recipient.events.hashchange();
- assert.equal(recipient.form.hidden,false);assert.equal(recipient.input.value,'Върбешница');assert.equal(recipient.value,null);assert.deepEqual(JSON.parse(JSON.stringify(recipient.restored)),s.state);
+ assert.equal(recipient.form.hidden,false);assert.equal(recipient.input.value,'Върбешница');assert.equal(recipient.value,null);assert.deepEqual(JSON.parse(JSON.stringify(recipient.restored)),noteView);
  recipient.form.onsubmit({preventDefault(){}});assert.equal(JSON.parse(recipient.value).features.length,1);assert.equal(recipient.map.layers[0].source.features.length,1);
  console.log('PASS share icon copies link; recipient previews without automatic save; explicit save persists and removes draft marker');
 })().catch(e=>{console.error(e);process.exitCode=1;});

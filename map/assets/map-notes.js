@@ -64,7 +64,16 @@
     function close(){if(!discard())return;draft=null;form.hidden=true;render();panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();}
     function describe(){const v=draft.properties.view;coords.textContent=`LAT ${draft.geometry.coordinates[1].toFixed(6)} / LON ${draft.geometry.coordinates[0].toFixed(6)}`;config.textContent=(v.satellite?'Сателит':'Карта')+' · '+Object.entries(v.layers).filter(([,on])=>on).map(([key])=>({solar:'ФЕЦ',wind:'ВяЕЦ',projects:'Проектни ВЕИ',future:'RED III',foreign:'Чужди ВЕИ',natura:'Natura 2000',epm:'Електропреносна мрежа',industry:'Мини / кариери',kkkr:'Кадастър'})[key]).join(', ');}
     function edit(note){open();draft=JSON.parse(JSON.stringify(note));title.value=draft.properties.title;body.value=draft.properties.text;form.hidden=false;describe();render();title.focus();}
-    function select(note){if(!discard())return;draft=null;form.hidden=true;selectedId=note.id;open();restore(note.properties.view);render();status.textContent='Избрана бележка: '+note.properties.title;}
+    function restoreNoteView(note){
+      restore({...note.properties.view,center:note.geometry.coordinates});
+    }
+    function select(note,showPanel){
+      if(!discard())return;
+      draft=null;form.hidden=true;selectedId=note.id;
+      if(showPanel){open();render();}else close();
+      restoreNoteView(note);
+      status.textContent='Избрана бележка: '+note.properties.title;
+    }
     function persist(next){
       if(storageBlocked){status.textContent='Съхранението не е достъпно или има повредени данни. Нищо не е презаписано.';return false;}
       try{if(global.localStorage.getItem(KEY)!==savedRaw){storageBlocked=true;status.textContent='Бележките са променени в друг раздел. Презаредете страницата преди запис.';return false;}const serialized=JSON.stringify(collection(next));global.localStorage.setItem(KEY,serialized);savedRaw=serialized;rows=next;render();return true;}
@@ -83,7 +92,7 @@
       for(const n of rows){
         const feature=new ol.Feature({geometry:new ol.geom.Point(ol.proj.fromLonLat(n.geometry.coordinates)),noteId:n.id});source.addFeature(feature);
         const item=el('article',undefined,list);
-        const choose=button(undefined,item,()=>select(n));choose.className='bgwf-note-select';choose.dataset.noteId=n.id;choose.setAttribute('aria-pressed',String(selectedId===n.id));
+        const choose=button(undefined,item,()=>select(n,false));choose.className='bgwf-note-select';choose.dataset.noteId=n.id;choose.setAttribute('aria-pressed',String(selectedId===n.id));
         el('strong',n.properties.title,choose);
         if(n.properties.objectName&&n.properties.objectName!==n.properties.title)el('small',n.properties.objectName,choose);
         el('small',`LAT ${n.geometry.coordinates[1].toFixed(6)} / LON ${n.geometry.coordinates[0].toFixed(6)}`,choose);
@@ -108,7 +117,7 @@
     toolbar.addEventListener('click',e=>{if(!toggle.contains(e.target)&&!panel.hidden){panel.hidden=true;toggle.setAttribute('aria-expanded','false');}});
     function openShared(){
       try{const note=sharedNote(global.location?.hash||'');if(!note||!discard())return;
-        note.id=global.crypto.randomUUID();restore(note.properties.view);edit(note);
+        note.id=global.crypto.randomUUID();restoreNoteView(note);edit(note);
         status.textContent='Споделена бележка. Натиснете „Запази бележката“, за да я добавите към своите.';
       }catch{open();status.textContent='Невалиден линк към бележка.';}
     }
@@ -123,7 +132,7 @@
       status.textContent='Добавете заглавие и текст за избраната точка, после запазете.';
     },handleClick(e){
       const feature=map.forEachFeatureAtPixel(e.pixel,f=>f,{layerFilter:l=>l===layer,hitTolerance:7});
-      if(feature){const n=rows.find(r=>r.id===feature.get('noteId'));if(n)select(n);return true;}return false;
+      if(feature){const n=rows.find(r=>r.id===feature.get('noteId'));if(n)select(n,true);return true;}return false;
     }};
   };
 })(window);
