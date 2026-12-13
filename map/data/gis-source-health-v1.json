@@ -1,6 +1,6 @@
 {
   "schema": "bgwf-gis-source-health-v1",
-  "checkedAt": "2026-12-06T13:33:49Z",
+  "checkedAt": "2026-12-13T19:06:21Z",
   "concessions": {
     "activeRegistrySource": "ME-CONCESSIONS",
     "cacheFeatureCount": 11,
@@ -16,7 +16,7 @@
         "id": "DATA-EGOV-BG",
         "role": "primary",
         "ok": false,
-        "checkedAt": "2026-12-06T13:30:49Z",
+        "checkedAt": "2026-12-13T19:05:44Z",
         "url": "https://data.egov.bg/api",
         "error": "https://data.egov.bg/api/listDatasets: HTTP Error 403: Forbidden"
       },
@@ -24,35 +24,36 @@
         "id": "NKR",
         "role": "secondary",
         "ok": false,
-        "checkedAt": "2026-12-06T13:31:01Z",
+        "checkedAt": "2026-12-13T19:05:56Z",
         "url": "https://nkr.government.bg/Concessions",
         "error": "export: https://nkr.government.bg/Concessions/Export?file=csv: HTTP Error 404: Not Found; html: https://nkr.government.bg/Concessions: HTTP Error 404: Not Found"
       },
       {
         "id": "MGU-PERNIK-CONCESSIONS",
         "role": "geometry-cross-check",
-        "ok": false,
-        "checkedAt": "2026-12-06T13:31:22Z",
+        "ok": true,
+        "checkedAt": "2026-12-13T19:06:18Z",
         "url": "https://maps.mgu.bg/arcgis/rest/services/Hosted/Concessions_Pernik/FeatureServer/0",
-        "error": "https://maps.mgu.bg/arcgis/rest/services/Hosted/Concessions_Pernik/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=false&f=json: <urlopen error timed out>"
+        "records": 19,
+        "digest": "1979d07629e47ad96b7f8308da75e9b78b39cf47bd579338fee14fc7f8fffd3f"
       },
       {
         "id": "ME-CONCESSIONS",
         "role": "tertiary",
         "ok": true,
-        "checkedAt": "2026-12-06T13:33:47Z",
+        "checkedAt": "2026-12-13T19:06:19Z",
         "url": "https://www.me.government.bg/bg/themes/koncesii-za-dobiv-735-1613.html",
-        "bytes": 46213,
-        "digest": "798bf0e71152fc9523623270f1fd83e62bb845ebf6ce687b831d69ac3d919a5c"
+        "bytes": 46279,
+        "digest": "8b28a25a057cc6f6f98979fb6aa67d9942589f0898acd0b6e290d75c8086ea47"
       },
       {
         "id": "ME-ABANDONED-MINING-WASTE",
         "role": "historical-disturbed",
         "ok": true,
-        "checkedAt": "2026-12-06T13:33:48Z",
+        "checkedAt": "2026-12-13T19:06:20Z",
         "url": "https://www.me.government.bg/bg/themes/spisak-na-zakritite-vklyuchitelno-i-na-izostavenite-saorajeniya-za-minni-otpadaci-2158-1615.html",
-        "bytes": 51797,
-        "digest": "f7b4c50bbb35214f1340435a1b25dfcc96160e22b69a5ad3f60d38a9e6ed52fd"
+        "bytes": 51863,
+        "digest": "741f62c7f0156d80fe7dd91c223c3b3938bdbcd320db41eafe1e15b5c569e1da"
       }
     ]
   },
