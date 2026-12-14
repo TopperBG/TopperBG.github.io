@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "schema": "bgwf-foreign-renewables-cache-v1",
-  "generatedAt": "2026-12-07T14:32:55Z",
+  "generatedAt": "2026-12-14T20:46:48Z",
   "scope": {
     "countries": [
       "RO",
@@ -54,7 +54,7 @@
         "country": "Румъния",
         "ok": true,
         "source": "geofabrik",
-        "discovered": 884,
+        "discovered": 882,
         "curated": 6,
         "published": 144
       },
@@ -2919,58 +2919,6 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "GEOFABRIK-RO-n13935491371",
-        "name": "OSM n13935491371",
-        "country": "Румъния",
-        "countryCode": "RO",
-        "technology": "wind",
-        "status": "operating",
-        "statusLabel": "действащ",
-        "mw": 7.0,
-        "major": false,
-        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
-        "osm_id": "n13935491371",
-        "operator": null,
-        "start_date": null,
-        "sourceMode": "geofabrik-osm-auto"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.1890155,
-          45.3048562
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "GEOFABRIK-RO-n13935491378",
-        "name": "OSM n13935491378",
-        "country": "Румъния",
-        "countryCode": "RO",
-        "technology": "wind",
-        "status": "operating",
-        "statusLabel": "действащ",
-        "mw": 7.0,
-        "major": false,
-        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
-        "osm_id": "n13935491378",
-        "operator": null,
-        "start_date": null,
-        "sourceMode": "geofabrik-osm-auto"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.2160895,
-          45.3061231
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "id": "GEOFABRIK-RO-n13096377722",
         "name": "Rezolv Energy",
         "country": "Румъния",
@@ -3069,6 +3017,58 @@
         "coordinates": [
           27.0678684,
           45.0029535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-RO-n13935491371",
+        "name": "OSM n13935491371",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "wind",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 6.0,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "n13935491371",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.1880499,
+          45.3063729
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-RO-n13935491374",
+        "name": "OSM n13935491374",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "wind",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 6.0,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "n13935491374",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.2218947,
+          45.2759417
         ]
       }
     },
@@ -6557,8 +6557,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          33.589110651351355,
-          37.797832693243244
+          33.58428777604167,
+          37.79340652916667
         ]
       }
     },
@@ -14635,7 +14635,7 @@
       "type": "Feature",
       "properties": {
         "id": "GEOFABRIK-TR-n4038329884",
-        "name": "Rüzgâr Türbini",
+        "name": "OSM n4038329884",
         "country": "Турция",
         "countryCode": "TR",
         "technology": "wind",
