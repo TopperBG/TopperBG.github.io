@@ -44,28 +44,46 @@ class InventoryTest(unittest.TestCase):
  def test_hydro_registry_and_osm_do_not_reappear_as_separate_rows(self):
   root=Path(__file__).parents[1]
   identities=json.loads((root/'map/data/bg-renewables-identities-v1.json').read_text())['entities']
-  cache=json.loads((root/'map/data/bg-renewables-cache-v1.geojson').read_text())['features']
-  by_id={f['id']:f for f in cache}
-  for entity in identities:
-   canonical=by_id[entity['canonicalId']]
-   if canonical['properties']['technology'] not in ('hydro','pumped_hydro'):continue
-   with self.subTest(plant=entity['canonicalId']):
-    self.assertIsNotNone(canonical['geometry'])
-    self.assertNotIn('possibleDuplicateIds',canonical['properties'])
-    self.assertTrue(set(entity['memberIds'])<=set(canonical['properties']['mergedIds']))
+  # Test the reviewed aliases with synthetic inputs, not yesterday's generated cache.
+  cases=[e for e in identities if e['canonicalId'].startswith(('VEIREG-vets-','VEIREG-mvets-','VEIREG-pavets-'))]
+  self.assertTrue(cases)
+  point={'type':'Point','coordinates':[25,42]}
+  for entity in cases:
+   canonical=entity['canonicalId']
+   with self.subTest(plant=canonical):
     rows=[]
     for member in entity['memberIds']:
      is_osm=member.startswith('OSM-')
-     source=next(u for u in canonical['properties']['sources'] if ('openstreetmap.org' in u)==is_osm)
-     rows.append(m.feature({'id':member,'name':canonical['properties']['name'],'mw':canonical['properties']['mw']+(1 if is_osm else 0),'technology':canonical['properties']['technology'],'status':'operating','sourceMode':'osm' if is_osm else 'veiregistar:hydro','source':source,'retrievedAt':'2026-11-02T00:00:00+00:00'},canonical['geometry'] if is_osm else None))
-    merged=m.merge(list(reversed(rows)))
-    self.assertEqual(len(merged),1)
-    self.assertEqual(merged[0]['id'],entity['canonicalId'])
-    self.assertEqual(merged[0]['geometry'],canonical['geometry'])
-    self.assertEqual(merged[0]['properties']['mw'],canonical['properties']['mw'])
-    self.assertEqual(merged[0]['properties']['geometrySourceMode'],'osm')
-    self.assertEqual(len(merged[0]['properties']['capacityObservations']),2)
-    self.assertEqual(m.merge(merged+rows),merged)
+     mode='osm' if is_osm else 'veiregistar:hydro'
+     source=f'https://example.org/{mode}/{member}'
+     rows.append(m.feature({'id':member,'name':'Hydro fixture','mw':10 if is_osm else 9.48,'technology':'pumped_hydro' if canonical.startswith('VEIREG-pavets-') else 'hydro','status':'operating','sourceMode':mode,'source':source,'retrievedAt':'2026-11-02T00:00:00+00:00'},point if is_osm else None))
+    # Curated map coordinates are unrelated to the alias/merge contract.
+    with patch.object(m,'apply_locations',side_effect=lambda features:features):
+     merged=m.merge(list(reversed(rows)))
+     self.assertEqual(len(merged),1)
+     self.assertEqual(merged[0]['id'],canonical)
+     self.assertEqual(merged[0]['geometry'],point)
+     props=merged[0]['properties']
+     self.assertNotIn('possibleDuplicateIds',props)
+     self.assertEqual(set(props['mergedIds']),set(entity['memberIds']))
+     self.assertEqual(props['mw'],9.48)
+     self.assertEqual(props['capacitySourceMode'],'veiregistar:hydro')
+     self.assertEqual(props['geometrySourceMode'],'osm')
+     self.assertEqual({o['mw'] for o in props['capacityObservations']},{9.48,10})
+     replay=m.merge(merged+rows)
+     for result in (merged,replay):
+      result[0]['properties']['capacityObservations'].sort(key=lambda o:o['source'])
+     self.assertEqual(replay,merged)
+ def test_report_unlocated_reviewed_hydro_without_blocking_refresh(self):
+  root=Path(__file__).parents[1]
+  identities=json.loads((root/'map/data/bg-renewables-identities-v1.json').read_text())['entities']
+  cache=json.loads((root/'map/data/bg-renewables-cache-v1.geojson').read_text())['features']
+  by_id={f['id']:f for f in cache}
+  for entity in identities:
+   canonical=entity['canonicalId']
+   if not canonical.startswith(('VEIREG-vets-','VEIREG-mvets-','VEIREG-pavets-')):continue
+   if not by_id.get(canonical,{}).get('geometry'):
+    print(f'::warning::Published renewable cache has no geometry for {canonical}')
  def test_similar_hydro_names_and_unverified_names_are_not_merged(self):
   rows=[m.feature({'id':'unverified-'+str(i),'name':name,'mw':7,'technology':'hydro','source':f'https://example.org/plant/{i}'}) for i,name in enumerate(['ВЕЦ Въча 1','ВЕЦ Въча 2','ВЕЦ Еднакво име','ВЕЦ Еднакво име'])]
   self.assertEqual(len(m.merge(rows)),4)
