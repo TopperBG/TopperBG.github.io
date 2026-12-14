@@ -6,8 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5f7fa">
-<meta name="bgwf-build" content="v0.96.83">
-<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.83</title>
+<meta name="bgwf-build" content="v0.96.84">
+<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.84</title>
 <link rel="canonical" href="https://topperbg.github.io/map/">
 <meta name="description" content="Интерактивен атлас на енергията, територията и природните рискове в България.">
 <meta property="og:type" content="website">
@@ -1626,10 +1626,10 @@ svg {
 <link rel="icon" type="image/svg+xml" href="/energokarta-favicon.svg">
 <link rel="alternate icon" href="/energokarta-favicon.svg">
 <link rel="apple-touch-icon" href="/energokarta-favicon.svg">
-<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.83">
+<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.84">
 <script src="./assets/renewable-freshness.js"></script>
 <script src="./assets/map-notes.js?v=3"></script>
-<script src="./assets/map-interface.js?v=0.96.83"></script>
+<script src="./assets/map-interface.js?v=0.96.84"></script>
 </head>
 <body>
 <div id="bg-wildfires-map" class="is-filter-collapsed" aria-label="ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове">
@@ -1640,7 +1640,7 @@ svg {
   </header>
 <div class="card bgwf-floating-controls" aria-label="Плаващи филтри на картата">
     <div class="bgwf-mobile-filter-head">
-      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.83</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
+      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.84</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
       <button type="button" class="bgwf-info-button bgwf-compact-info-button" data-compact-info title="Методика и източници" aria-label="Отвори Методика и източници">Info</button>
     </div>
     <span class="bgwf-filter-coach" data-filter-coach hidden></span>
@@ -1710,7 +1710,7 @@ svg {
     </div>
   </div>
   <div class="bgwf-territory-bars" data-territory-scale-bars aria-label="Сравнение на териториалните площи">
-    <div class="bgwf-territory-scale-switch" role="group" aria-label="Мащаб на териториалните барове"><button type="button" data-territory-scale="linear" aria-pressed="false">Лин.</button><button type="button" data-territory-scale="log" aria-pressed="true">Лог.</button></div>
+    <div class="bgwf-territory-scale-switch" role="group" aria-label="Мащаб на териториалните барове"><button type="button" data-territory-scale="linear" aria-pressed="true">Лин.</button><button type="button" data-territory-scale="log" aria-pressed="false">Лог.</button></div>
     <div class="bgwf-territory-bar" data-territory-area="111000"><span class="bgwf-territory-plot"><span class="bgwf-territory-value">111 000 km²</span><i class="bgwf-territory-shaft bgwf-territory-bg"></i></span><span class="bgwf-territory-label">България</span></div>
     <div class="bgwf-territory-bar" data-territory-area="47000"><span class="bgwf-territory-plot"><span class="bgwf-territory-value">≈47 000 km²</span><i class="bgwf-territory-shaft bgwf-territory-agri"></i></span><span class="bgwf-territory-label">Земеделска</span></div>
     <div class="bgwf-territory-bar bgwf-territory-disturbed-column" data-territory-area="467.76"><span class="bgwf-territory-plot"><span class="bgwf-territory-value">467,76 km²</span><i class="bgwf-territory-shaft bgwf-territory-disturbed"></i></span><span class="bgwf-territory-label">Нарушена</span></div>
@@ -4558,7 +4558,7 @@ const debugStatus = root.querySelector('[data-debug-status]');
 const debugJson = root.querySelector('[data-debug-json]');
 if (debugPanel) debugPanel.hidden = !DEBUG_ENABLED;
 const debugState = {
-  version:'0.96.83', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
+  version:'0.96.84', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
   events:[], errors:[], warnings:[], timings:{}, network:{}, renderCount:0,
   layerCounts:{}, selfTests:[], selfTestSummary:null, homeResolution:null, currentScale:null,
   environment:{
@@ -4603,7 +4603,7 @@ function snapshotDebug() {
 window.bgwfDebugReport = snapshotDebug;
 window.bgwfDebugDownload = function() {
   const blob=new Blob([JSON.stringify(snapshotDebug(),null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.83-debug-report.json';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.84-debug-report.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 root.querySelector('[data-debug-download]')?.addEventListener('click',()=>window.bgwfDebugDownload());
@@ -7504,7 +7504,7 @@ const WIND_TURBINE_COUNT=verifiedOperatingWindTurbines.length;
 const WIND_TURBINE_FOUNDATION_SQ_M=576;
 const WIND_TURBINE_FOUNDATION_AREA_SQ_KM=WIND_TURBINE_COUNT*WIND_TURBINE_FOUNDATION_SQ_M/1e6;
 const territoryScaleBars=root.querySelector('[data-territory-scale-bars]');
-let territoryScaleMode='log';
+let territoryScaleMode='linear';
 function vectorSourceAreaSqKm(source){
   return (source?.getFeatures?.()||[]).reduce((sum,f)=>{
     const g=f.getGeometry?.();
