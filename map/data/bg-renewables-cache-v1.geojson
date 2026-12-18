@@ -11917,7 +11917,11 @@
         "name": "ФЕЦ „Гълъбово / Обручище“ — Greenvolt Venus",
         "year": 2024,
         "status": "planned",
-        "statusLabel": "ФЕЦ 150 MW · ПУП + МОСВ/РИОСВ · точни проектни ПИ",
+        "mwpDc": 90,
+        "bessMw": 25,
+        "bessMwh": 100,
+        "statusLabel": "ФЕЦ 90 MWp DC · батерия 25 MW / 100 MWh · ПУП + МОСВ/РИОСВ · точни проектни ПИ",
+        "secondarySource": "https://www.moew.government.bg/static/media/ups/articles/attachments/%D1%83%D0%B2%D0%B5%D0%B4%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%20%D0%98%D0%9F%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B5%D1%86%20%D0%BF%D0%BE%20%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%205f2f7809e366dffa3f98108c346fde987.pdf#page=4",
         "source": "https://www.moew.government.bg/bg/otgovor-na-uvedomlenie-za-investicionno-predlojenie-za-izgrajdane-i-eksploataciya-na-nov-prisuedinitelen-elektroprovod-110-kv-ot-pozemlen-imot-18280-503-34-do-ps-marica-iztok-400-220-110-kv-pozemlen-imot-59210-30-91-i-iz-17848/",
         "parcels": [
           "18280.503.34",
@@ -11925,11 +11929,11 @@
           "53134.503.218"
         ],
         "technology": "solar",
-        "mw": 150.0,
+        "mw": 90,
         "countryCode": "BG",
         "geometryQuality": "parcel-location",
         "sourceMode": "curated",
-        "capacityBasis": "unspecified",
+        "capacityBasis": "DC",
         "sourceStatus": "planned",
         "geometrySource": "https://inspire.cadastre.bg/arcgis/rest/services/Cadastral_Parcel/MapServer/0/query?where=nationalcadastralref+IN+%28%2717645.325.3%27%2C%2718280.503.34%27%2C%2720273.61.189%27%2C%2720359.31.86%27%2C%2720482.505.470%27%2C%2720849.9.8%27%2C%2721052.1008.309%27%2C%2721542.69.279%27%2C%2723217.251.571%27%2C%2724342.9.113%27%2C%2730572.48.9902%27%2C%2730819.47.592%27%29&outFields=nationalcadastralref&returnGeometry=true&outSR=4326&f=json",
         "locationParcelRef": "18280.503.34",
@@ -11942,14 +11946,10 @@
         "sourceModes": [
           "curated"
         ],
-        "sources": [
-          "https://inspire.cadastre.bg/arcgis/rest/services/Cadastral_Parcel/MapServer/0/query?where=nationalcadastralref+IN+%28%2717645.325.3%27%2C%2718280.503.34%27%2C%2720273.61.189%27%2C%2720359.31.86%27%2C%2720482.505.470%27%2C%2720849.9.8%27%2C%2721052.1008.309%27%2C%2721542.69.279%27%2C%2723217.251.571%27%2C%2724342.9.113%27%2C%2730572.48.9902%27%2C%2730819.47.592%27%29&outFields=nationalcadastralref&returnGeometry=true&outSR=4326&f=json",
-          "https://www.moew.government.bg/bg/otgovor-na-uvedomlenie-za-investicionno-predlojenie-za-izgrajdane-i-eksploataciya-na-nov-prisuedinitelen-elektroprovod-110-kv-ot-pozemlen-imot-18280-503-34-do-ps-marica-iztok-400-220-110-kv-pozemlen-imot-59210-30-91-i-iz-17848/"
-        ],
+        "sourceFreshness": {},
         "mergedIds": [
           "RES-030"
-        ],
-        "sourceFreshness": {}
+        ]
       },
       "geometry": {
         "type": "Point",
