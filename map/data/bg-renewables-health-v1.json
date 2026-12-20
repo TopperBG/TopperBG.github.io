@@ -1,61 +1,53 @@
 {
-  "checkedAt": "2026-12-19T09:21:49.700975+00:00",
+  "checkedAt": "2026-12-20T09:29:59.792993+00:00",
   "sources": {
     "veiregistar:photovoltaic-power-plants-with-power-over-1-mw": {
-      "status": "stale",
-      "error": "<urlopen error timed out>",
-      "retained": 228,
-      "lastAttemptAt": "2026-12-19T09:21:49.700975+00:00",
-      "lastSuccessAt": "2026-12-18T09:45:54.684822+00:00"
+      "status": "ok",
+      "records": 230,
+      "lastAttemptAt": "2026-12-20T09:29:59.792993+00:00",
+      "lastSuccessAt": "2026-12-20T09:29:59.792993+00:00"
     },
     "veiregistar:wind-power-plants-with-power-over-1-mw": {
-      "status": "stale",
-      "error": "<urlopen error timed out>",
-      "retained": 115,
-      "lastAttemptAt": "2026-12-19T09:21:49.700975+00:00",
-      "lastSuccessAt": "2026-12-18T09:45:54.684822+00:00"
+      "status": "ok",
+      "records": 115,
+      "lastAttemptAt": "2026-12-20T09:29:59.792993+00:00",
+      "lastSuccessAt": "2026-12-20T09:29:59.792993+00:00"
     },
     "veiregistar:hydropower-plants-with-power-over-1-mw": {
-      "status": "stale",
-      "error": "<urlopen error timed out>",
-      "retained": 72,
-      "lastAttemptAt": "2026-12-19T09:21:49.700975+00:00",
-      "lastSuccessAt": "2026-12-18T09:45:54.684822+00:00"
+      "status": "ok",
+      "records": 72,
+      "lastAttemptAt": "2026-12-20T09:29:59.792993+00:00",
+      "lastSuccessAt": "2026-12-20T09:29:59.792993+00:00"
     },
     "veiregistar:micro-hydropower-plants-with-power-over-1-mw": {
-      "status": "stale",
-      "error": "<urlopen error timed out>",
-      "retained": 35,
-      "lastAttemptAt": "2026-12-19T09:21:49.700975+00:00",
-      "lastSuccessAt": "2026-12-18T09:45:54.684822+00:00"
+      "status": "ok",
+      "records": 36,
+      "lastAttemptAt": "2026-12-20T09:29:59.792993+00:00",
+      "lastSuccessAt": "2026-12-20T09:29:59.792993+00:00"
     },
     "veiregistar:pumped-accumulating-hydropower-plants-with-power-over-1-mw": {
-      "status": "stale",
-      "error": "<urlopen error timed out>",
-      "retained": 2,
-      "lastAttemptAt": "2026-12-19T09:21:49.700975+00:00",
-      "lastSuccessAt": "2026-12-18T09:45:54.684822+00:00"
+      "status": "ok",
+      "records": 2,
+      "lastAttemptAt": "2026-12-20T09:29:59.792993+00:00",
+      "lastSuccessAt": "2026-12-20T09:29:59.792993+00:00"
     },
     "veiregistar:biomass-power-plants-with-power-over-4-mw": {
-      "status": "stale",
-      "error": "<urlopen error timed out>",
-      "retained": 3,
-      "lastAttemptAt": "2026-12-19T09:21:49.700975+00:00",
-      "lastSuccessAt": "2026-12-18T09:45:54.684822+00:00"
+      "status": "ok",
+      "records": 3,
+      "lastAttemptAt": "2026-12-20T09:29:59.792993+00:00",
+      "lastSuccessAt": "2026-12-20T09:29:59.792993+00:00"
     },
     "veiregistar:renewable-gas-power-plants-sources-with-power-over-1-mw": {
-      "status": "stale",
-      "error": "<urlopen error timed out>",
-      "retained": 13,
-      "lastAttemptAt": "2026-12-19T09:21:49.700975+00:00",
-      "lastSuccessAt": "2026-12-18T09:45:54.684822+00:00"
+      "status": "ok",
+      "records": 13,
+      "lastAttemptAt": "2026-12-20T09:29:59.792993+00:00",
+      "lastSuccessAt": "2026-12-20T09:29:59.792993+00:00"
     },
     "osm": {
-      "status": "stale",
-      "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-      "retained": 68,
-      "lastAttemptAt": "2026-12-19T09:21:49.700975+00:00",
-      "lastSuccessAt": "2026-12-18T09:45:54.684822+00:00"
+      "status": "ok",
+      "records": 70,
+      "lastAttemptAt": "2026-12-20T09:29:59.792993+00:00",
+      "lastSuccessAt": "2026-12-20T09:29:59.792993+00:00"
     }
   },
   "excludedCapacityUnknown": [
@@ -181,5 +173,5 @@
     "planned": 32
   },
   "withoutGeometry": 425,
-  "reconciledAt": "2026-12-19T09:25:27.761731+00:00"
+  "reconciledAt": "2026-12-20T09:31:13.346546+00:00"
 }
