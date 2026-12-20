@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "schema": "bgwf-industry-footprints-baseline-v1",
-  "generatedAt": "2026-12-13T19:05:44Z",
+  "generatedAt": "2026-12-20T10:09:05Z",
   "runtimeDependency": false,
   "featureCount": 24,
   "source": "repository snapshot of verified OSM polygons listed in industrial-zones-cache-v1.json",
@@ -19,7 +19,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/relation/18451229",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -911,7 +911,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/1238912175",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -1039,7 +1039,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105233",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -1551,7 +1551,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105239",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -2151,7 +2151,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105282",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -2159,8 +2159,8 @@
         "coordinates": [
           [
             [
-              22.9877097,
-              42.3906523
+              22.987676,
+              42.3911733
             ],
             [
               22.9881005,
@@ -2683,28 +2683,36 @@
               42.357126
             ],
             [
-              23.036344,
-              42.358764
+              23.036296,
+              42.358507
             ],
             [
-              23.03592,
-              42.35923
+              23.0369403,
+              42.3586551
             ],
             [
-              23.035917,
-              42.359698
+              23.0372563,
+              42.3588929
             ],
             [
-              23.036123,
-              42.3604
+              23.037193,
+              42.3592149
+            ],
+            [
+              23.0363102,
+              42.3592502
+            ],
+            [
+              23.0360579,
+              42.3594677
+            ],
+            [
+              23.036184,
+              42.3600115
             ],
             [
               23.036031,
               42.360927
-            ],
-            [
-              23.035171,
-              42.361411
             ],
             [
               23.03454,
@@ -2715,32 +2723,12 @@
               42.361953
             ],
             [
-              23.034744,
-              42.3625
-            ],
-            [
               23.035161,
               42.363125
             ],
             [
-              23.034858,
-              42.363607
-            ],
-            [
-              23.034563,
-              42.363807
-            ],
-            [
-              23.034524,
-              42.364215
-            ],
-            [
-              23.034205,
-              42.364759
-            ],
-            [
-              23.033678,
-              42.364991
+              23.0353431,
+              42.364206
             ],
             [
               23.033158,
@@ -2751,16 +2739,8 @@
               42.366124
             ],
             [
-              23.033086,
-              42.366394
-            ],
-            [
-              23.033145,
-              42.366679
-            ],
-            [
-              23.03326,
-              42.367143
+              23.0332574,
+              42.3671327
             ],
             [
               23.032983,
@@ -2771,192 +2751,168 @@
               42.368555
             ],
             [
-              23.032945,
-              42.369192
+              23.0329523,
+              42.3691706
             ],
             [
               23.03219,
               42.369589
             ],
             [
-              23.031542,
-              42.370065
+              23.0315634,
+              42.3693674
             ],
             [
-              23.031109,
-              42.370462
+              23.0307053,
+              42.37032
             ],
             [
-              23.031102,
-              42.371658
+              23.0311049,
+              42.371167
             ],
             [
-              23.030991,
-              42.372216
+              23.0313063,
+              42.3722058
             ],
             [
-              23.030559,
-              42.372533
+              23.0311381,
+              42.3725941
+            ],
+            [
+              23.0306545,
+              42.3726873
             ],
             [
               23.03009,
               42.372532
             ],
             [
-              23.029276,
-              42.372697
+              23.0293067,
+              42.3726908
             ],
             [
               23.02877,
               42.372434
             ],
             [
-              23.028422,
-              42.371708
+              23.02851,
+              42.3717864
             ],
             [
-              23.02831,
-              42.370896
+              23.0278162,
+              42.3715379
+            ],
+            [
+              23.0279213,
+              42.3712273
+            ],
+            [
+              23.0283418,
+              42.3709632
             ],
             [
               23.028198,
               42.370587
             ],
             [
-              23.02764,
-              42.370462
+              23.0278372,
+              42.3703419
             ],
             [
-              23.026837,
-              42.370679
+              23.0255081,
+              42.3711634
             ],
             [
-              23.026093,
-              42.371018
+              23.0255997,
+              42.3715964
             ],
             [
-              23.025224,
-              42.371266
+              23.0246143,
+              42.3718101
             ],
             [
-              23.024593,
-              42.371289
+              23.0238153,
+              42.3715737
             ],
             [
-              23.023809,
-              42.371576
-            ],
-            [
-              23.02361,
-              42.372097
+              23.0236121,
+              42.3720914
             ],
             [
               23.023613,
               42.372438
             ],
             [
-              23.024104,
-              42.37291
+              23.0249404,
+              42.3732759
             ],
             [
-              23.025284,
-              42.373472
+              23.0253189,
+              42.3736642
             ],
             [
-              23.025387,
-              42.37411
+              23.0253839,
+              42.3740907
             ],
             [
-              23.024522,
-              42.374905
-            ],
-            [
-              23.024519,
-              42.375463
+              23.0245254,
+              42.3749019
             ],
             [
               23.024513,
               42.37634
             ],
             [
-              23.023867,
-              42.376497
+              23.0238713,
+              42.376496
             ],
             [
               23.023009,
               42.376096
             ],
             [
-              23.022041,
-              42.376092
+              23.0215179,
+              42.3761678
             ],
             [
-              23.021503,
-              42.37617
+              23.0201468,
+              42.3774358
             ],
             [
-              23.02107,
-              42.376727
-            ],
-            [
-              23.020635,
-              42.377443
-            ],
-            [
-              23.019665,
-              42.377759
-            ],
-            [
-              23.018807,
-              42.377357
+              23.0188643,
+              42.3774074
             ],
             [
               23.017736,
               42.376715
             ],
             [
-              23.016876,
-              42.376633
+              23.0166567,
+              42.376957
             ],
             [
-              23.016001,
-              42.377347
+              23.0164044,
+              42.3774384
             ],
             [
-              23.016278,
-              42.378321
+              23.0166184,
+              42.3782609
             ],
             [
-              23.015399,
-              42.378731
+              23.016047,
+              42.3790071
             ],
             [
-              23.015394,
-              42.379221
+              23.0153321,
+              42.3793643
             ],
             [
-              23.014769,
-              42.379582
+              23.0125649,
+              42.3824118
             ],
             [
-              23.014541,
-              42.38019
-            ],
-            [
-              23.01413,
-              42.380749
-            ],
-            [
-              23.013388,
-              42.381682
-            ],
-            [
-              23.012648,
-              42.38238
-            ],
-            [
-              23.012431,
-              42.383315
+              23.0126827,
+              42.382946
             ],
             [
               23.012111,
@@ -2971,10 +2927,6 @@
               42.386196
             ],
             [
-              23.011464,
-              42.386586
-            ],
-            [
               23.010934,
               42.387285
             ],
@@ -2987,8 +2939,8 @@
               42.388456
             ],
             [
-              23.010713,
-              42.388922
+              23.0107304,
+              42.3889067
             ],
             [
               23.010186,
@@ -3001,6 +2953,10 @@
             [
               23.00956,
               42.388294
+            ],
+            [
+              23.0090744,
+              42.3879305
             ],
             [
               23.008932,
@@ -3039,6 +2995,10 @@
               42.391707
             ],
             [
+              23.0047446,
+              42.3925397
+            ],
+            [
               23.004693,
               42.392798
             ],
@@ -3055,84 +3015,64 @@
               42.395512
             ],
             [
-              23.00232,
-              42.394547
+              23.0036505,
+              42.3955427
             ],
             [
-              23.001402,
-              42.394337
+              23.0022186,
+              42.3941933
             ],
             [
-              23.00119,
-              42.394313
-            ],
-            [
-              23.000925,
-              42.39399
-            ],
-            [
-              23.0004,
-              42.393911
+              23.0010717,
+              42.3940152
             ],
             [
               22.999452,
               42.394219
             ],
             [
-              22.998997,
-              42.394595
+              22.9986203,
+              42.3946483
             ],
             [
-              22.998674,
-              42.394694
+              22.9982858,
+              42.3946018
             ],
             [
-              22.995842,
-              42.395494
+              22.9982011,
+              42.394765
+            ],
+            [
+              22.9981529,
+              42.3949021
+            ],
+            [
+              22.997444,
+              42.3949962
+            ],
+            [
+              22.9962499,
+              42.3954147
             ],
             [
               22.995213,
               42.395102
             ],
             [
-              22.994904,
-              42.394243
+              22.9952011,
+              42.3942598
             ],
             [
-              22.994754,
-              42.393905
+              22.992873,
+              42.393588
             ],
             [
-              22.993998,
-              42.393865
+              22.9904651,
+              42.3931042
             ],
             [
-              22.992497,
-              42.393222
-            ],
-            [
-              22.9904348,
-              42.3924943
-            ],
-            [
-              22.98917,
-              42.392093
-            ],
-            [
-              22.9887272,
-              42.3917756
-            ],
-            [
-              22.988276,
-              42.391476
-            ],
-            [
-              22.9878456,
-              42.3910693
-            ],
-            [
-              22.9877097,
-              42.3906523
+              22.987676,
+              42.3911733
             ]
           ]
         ]
@@ -3151,7 +3091,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105560",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -3511,7 +3451,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105571",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -3707,7 +3647,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105629",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -3951,7 +3891,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105760",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -4307,7 +4247,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/124105802",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -4927,7 +4867,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/137246419",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -5599,7 +5539,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/146641607",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -5715,7 +5655,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/157660794",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -5831,7 +5771,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/176656977",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -5947,7 +5887,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/200360355",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -6075,7 +6015,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/25220328",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -6195,7 +6135,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/25238366",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -6627,7 +6567,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/439600139",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -6863,7 +6803,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/583515098",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -7307,7 +7247,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/583515099",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -8647,7 +8587,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/583516429",
         "inventory_revision": "2026-10-01.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -8839,7 +8779,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/853545188",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -8915,7 +8855,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/918500388",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {
@@ -8983,7 +8923,7 @@
         "source_kind": "OpenStreetMap snapshot",
         "source_url": "https://www.openstreetmap.org/way/918500389",
         "inventory_revision": "2026-08-18.1",
-        "snapshot_at": "2026-12-13T19:05:44Z",
+        "snapshot_at": "2026-12-20T10:09:05Z",
         "legacy_or_historical": false
       },
       "geometry": {

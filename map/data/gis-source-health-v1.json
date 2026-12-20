@@ -1,6 +1,6 @@
 {
   "schema": "bgwf-gis-source-health-v1",
-  "checkedAt": "2026-12-13T19:06:21Z",
+  "checkedAt": "2026-12-20T10:09:40Z",
   "concessions": {
     "activeRegistrySource": "ME-CONCESSIONS",
     "cacheFeatureCount": 11,
@@ -16,7 +16,7 @@
         "id": "DATA-EGOV-BG",
         "role": "primary",
         "ok": false,
-        "checkedAt": "2026-12-13T19:05:44Z",
+        "checkedAt": "2026-12-20T10:09:05Z",
         "url": "https://data.egov.bg/api",
         "error": "https://data.egov.bg/api/listDatasets: HTTP Error 403: Forbidden"
       },
@@ -24,7 +24,7 @@
         "id": "NKR",
         "role": "secondary",
         "ok": false,
-        "checkedAt": "2026-12-13T19:05:56Z",
+        "checkedAt": "2026-12-20T10:09:16Z",
         "url": "https://nkr.government.bg/Concessions",
         "error": "export: https://nkr.government.bg/Concessions/Export?file=csv: HTTP Error 404: Not Found; html: https://nkr.government.bg/Concessions: HTTP Error 404: Not Found"
       },
@@ -32,7 +32,7 @@
         "id": "MGU-PERNIK-CONCESSIONS",
         "role": "geometry-cross-check",
         "ok": true,
-        "checkedAt": "2026-12-13T19:06:18Z",
+        "checkedAt": "2026-12-20T10:09:37Z",
         "url": "https://maps.mgu.bg/arcgis/rest/services/Hosted/Concessions_Pernik/FeatureServer/0",
         "records": 19,
         "digest": "1979d07629e47ad96b7f8308da75e9b78b39cf47bd579338fee14fc7f8fffd3f"
@@ -41,19 +41,19 @@
         "id": "ME-CONCESSIONS",
         "role": "tertiary",
         "ok": true,
-        "checkedAt": "2026-12-13T19:06:19Z",
+        "checkedAt": "2026-12-20T10:09:38Z",
         "url": "https://www.me.government.bg/bg/themes/koncesii-za-dobiv-735-1613.html",
-        "bytes": 46279,
-        "digest": "8b28a25a057cc6f6f98979fb6aa67d9942589f0898acd0b6e290d75c8086ea47"
+        "bytes": 46270,
+        "digest": "643fa740a3893bc60e770c63c1c5737a639e5e98a290b72a30ef200a0d5a3be3"
       },
       {
         "id": "ME-ABANDONED-MINING-WASTE",
         "role": "historical-disturbed",
         "ok": true,
-        "checkedAt": "2026-12-13T19:06:20Z",
+        "checkedAt": "2026-12-20T10:09:39Z",
         "url": "https://www.me.government.bg/bg/themes/spisak-na-zakritite-vklyuchitelno-i-na-izostavenite-saorajeniya-za-minni-otpadaci-2158-1615.html",
-        "bytes": 51863,
-        "digest": "741f62c7f0156d80fe7dd91c223c3b3938bdbcd320db41eafe1e15b5c569e1da"
+        "bytes": 51854,
+        "digest": "181ccae27936f36283648ed8219f5ccda0b2f64e760891ca5c24a0d7356818fb"
       }
     ]
   },
