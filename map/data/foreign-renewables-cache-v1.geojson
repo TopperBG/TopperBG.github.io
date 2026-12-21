@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "schema": "bgwf-foreign-renewables-cache-v1",
-  "generatedAt": "2026-12-14T20:46:48Z",
+  "generatedAt": "2026-12-21T11:16:33Z",
   "scope": {
     "countries": [
       "RO",
@@ -24,47 +24,48 @@
     "source": "OpenStreetMap / Overpass plus curated seed",
     "lastKnownGoodPreservedOnFailure": true,
     "perCountryLastKnownGood": true,
-    "countryErrors": {},
+    "countryErrors": {
+      "RO": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
+      "GR": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
+      "RS": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
+      "MK": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
+      "TR": "All Overpass endpoints failed: The read operation timed out"
+    },
     "sourceHealth": {
-      "MK": {
-        "country": "Северна Македония",
-        "ok": true,
-        "source": "geofabrik",
-        "discovered": 2,
-        "curated": 3,
-        "published": 4
-      },
-      "RS": {
-        "country": "Сърбия",
-        "ok": true,
-        "source": "geofabrik",
-        "discovered": 184,
-        "curated": 6,
-        "published": 34
+      "RO": {
+        "country": "Румъния",
+        "ok": false,
+        "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
+        "preserved": 144,
+        "curated": 6
       },
       "GR": {
         "country": "Гърция",
-        "ok": true,
-        "source": "geofabrik",
-        "discovered": 350,
-        "curated": 5,
-        "published": 65
+        "ok": false,
+        "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
+        "preserved": 65,
+        "curated": 5
       },
-      "RO": {
-        "country": "Румъния",
-        "ok": true,
-        "source": "geofabrik",
-        "discovered": 882,
-        "curated": 6,
-        "published": 144
+      "RS": {
+        "country": "Сърбия",
+        "ok": false,
+        "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
+        "preserved": 34,
+        "curated": 6
+      },
+      "MK": {
+        "country": "Северна Македония",
+        "ok": false,
+        "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
+        "preserved": 4,
+        "curated": 3
       },
       "TR": {
         "country": "Турция",
-        "ok": true,
-        "source": "geofabrik",
-        "discovered": 1479,
-        "curated": 6,
-        "published": 354
+        "ok": false,
+        "error": "All Overpass endpoints failed: The read operation timed out",
+        "preserved": 354,
+        "curated": 6
       }
     }
   },
