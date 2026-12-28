@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "schema": "bgwf-foreign-renewables-cache-v1",
-  "generatedAt": "2026-12-21T11:16:33Z",
+  "generatedAt": "2026-12-28T12:36:29Z",
   "scope": {
     "countries": [
       "RO",
@@ -24,53 +24,52 @@
     "source": "OpenStreetMap / Overpass plus curated seed",
     "lastKnownGoodPreservedOnFailure": true,
     "perCountryLastKnownGood": true,
-    "countryErrors": {
-      "RO": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-      "GR": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-      "RS": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-      "MK": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-      "TR": "All Overpass endpoints failed: The read operation timed out"
-    },
+    "countryErrors": {},
     "sourceHealth": {
-      "RO": {
-        "country": "Румъния",
-        "ok": false,
-        "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-        "preserved": 144,
-        "curated": 6
+      "MK": {
+        "country": "Северна Македония",
+        "ok": true,
+        "source": "geofabrik",
+        "discovered": 2,
+        "curated": 3,
+        "published": 4
       },
       "GR": {
         "country": "Гърция",
-        "ok": false,
-        "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-        "preserved": 65,
-        "curated": 5
-      },
-      "RS": {
-        "country": "Сърбия",
-        "ok": false,
-        "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-        "preserved": 34,
-        "curated": 6
-      },
-      "MK": {
-        "country": "Северна Македония",
-        "ok": false,
-        "error": "All Overpass endpoints failed: Expecting value: line 1 column 1 (char 0)",
-        "preserved": 4,
-        "curated": 3
+        "ok": true,
+        "source": "geofabrik",
+        "discovered": 350,
+        "curated": 5,
+        "published": 65
       },
       "TR": {
         "country": "Турция",
-        "ok": false,
-        "error": "All Overpass endpoints failed: The read operation timed out",
-        "preserved": 354,
-        "curated": 6
+        "ok": true,
+        "source": "geofabrik",
+        "discovered": 1481,
+        "curated": 6,
+        "published": 355
+      },
+      "RS": {
+        "country": "Сърбия",
+        "ok": true,
+        "source": "geofabrik",
+        "discovered": 184,
+        "curated": 6,
+        "published": 34
+      },
+      "RO": {
+        "country": "Румъния",
+        "ok": true,
+        "source": "geofabrik",
+        "discovered": 902,
+        "curated": 6,
+        "published": 150
       }
     }
   },
-  "featureCount": 601,
-  "majorCount": 60,
+  "featureCount": 608,
+  "majorCount": 59,
   "features": [
     {
       "type": "Feature",
@@ -2134,32 +2133,6 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "GEOFABRIK-RO-w1054532311",
-        "name": "Centrală Solară Babadag",
-        "country": "Румъния",
-        "countryCode": "RO",
-        "technology": "solar",
-        "status": "operating",
-        "statusLabel": "действащ",
-        "mw": 80.0,
-        "major": true,
-        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
-        "osm_id": "w1054532311",
-        "operator": null,
-        "start_date": null,
-        "sourceMode": "geofabrik-osm-auto"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.709274875000002,
-          44.89980323333333
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "id": "GEOFABRIK-RO-w1423945943",
         "name": "Shikun & Binui Energy",
         "country": "Румъния",
@@ -2843,7 +2816,7 @@
       "type": "Feature",
       "properties": {
         "id": "GEOFABRIK-RO-w1581851131",
-        "name": "OSM w1581851131",
+        "name": "Nufărul",
         "country": "Румъния",
         "countryCode": "RO",
         "technology": "solar",
@@ -2860,8 +2833,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.3943233,
-          44.26541808
+          24.395108071428574,
+          44.26537642857143
         ]
       }
     },
@@ -2914,6 +2887,32 @@
         "coordinates": [
           25.753328971428573,
           44.63507187142857
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-RO-w1054532311",
+        "name": "Babadag",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "solar",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 6.8,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "w1054532311",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.708891055,
+          44.89974519
         ]
       }
     },
@@ -3018,6 +3017,58 @@
         "coordinates": [
           27.0678684,
           45.0029535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-RO-n14520259740",
+        "name": "OSM n14520259740",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "wind",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 6.2,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "n14520259740",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.3606913,
+          44.7565231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-RO-n14520259743",
+        "name": "OSM n14520259743",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "wind",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 6.2,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "n14520259743",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.398142,
+          44.7639529
         ]
       }
     },
@@ -5624,6 +5675,84 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "GEOFABRIK-RO-w1493620465",
+        "name": "Cataloi",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "solar",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 1.4,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "w1493620465",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.734841583333335,
+          45.10400898333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-RO-w1493620463",
+        "name": "OSM w1493620463",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "solar",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 1.4,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "w1493620463",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.8465916,
+          45.143894360000004
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-RO-w1493620340",
+        "name": "Mineri",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "solar",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 1.2,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "w1493620340",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.721772500000004,
+          45.16981688571428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "GEOFABRIK-RO-a3067923576",
         "name": "Centrala Fotovoltaică Beștepe",
         "country": "Румъния",
@@ -5644,6 +5773,32 @@
         "coordinates": [
           29.0012791,
           45.05652034285714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-RO-w1493620464",
+        "name": "OSM w1493620464",
+        "country": "Румъния",
+        "countryCode": "RO",
+        "technology": "solar",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 1.1,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+        "osm_id": "w1493620464",
+        "operator": null,
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.84165018888889,
+          45.14141525555556
         ]
       }
     },
@@ -7765,6 +7920,32 @@
         "coordinates": [
           30.242097625,
           37.07778689375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "GEOFABRIK-TR-w1596121635",
+        "name": "Batman-2 GES + Depolama",
+        "country": "Турция",
+        "countryCode": "TR",
+        "technology": "solar",
+        "status": "operating",
+        "statusLabel": "действащ",
+        "mw": 30.0,
+        "major": false,
+        "source": "https://download.geofabrik.de/europe/turkey-latest.osm.pbf",
+        "osm_id": "w1596121635",
+        "operator": "Egesa Enerji",
+        "start_date": null,
+        "sourceMode": "geofabrik-osm-auto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.16259773714285,
+          37.78269026571429
         ]
       }
     },
