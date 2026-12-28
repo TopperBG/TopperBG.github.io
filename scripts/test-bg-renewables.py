@@ -11,6 +11,19 @@ class InventoryTests(unittest.TestCase):
   self.assertTrue(all(f['properties']['mw']>1 for f in rows))
   self.assertTrue(any(f['geometry'] is None for f in rows))
   self.assertTrue(skipped)
+ def test_lozenets_official_parcels_survive_refresh(self):
+  root=Path(__file__).resolve().parents[1]
+  static=json.loads((root/'map/data/agkk-lozenets-parcels-v1.json').read_text())
+  rows,_=m['embedded']()
+  f=next(f for f in rows if f['id']=='RES-WIND-LOZENETS')
+  p=f['properties']
+  self.assertEqual((p['mw'],p['turbines'],p['status'],p['sourceStatus']),(640,80,'planned','approved'))
+  self.assertEqual(len(f['geometry']['coordinates']),80)
+  self.assertEqual(set(p['geometryRefs']),set(static['features']))
+  self.assertEqual(len(set(p['parcels'])),80)
+  self.assertEqual(p['areaDesignationM2'],116311)
+  self.assertEqual(p['parcelAreaM2'],2253551)
+  self.assertEqual(p['geometryQuality'],'cadastral-parcels')
  def test_merge_first_record_and_null_geometry(self):
   a=m['feature']({'id':'A','source':'https://example.org/a','name':'A','mw':2})
   b=m['feature']({'id':'B','source':'https://example.org/a','name':'A','mw':2},{'type':'Point','coordinates':[25,42]})

@@ -27,6 +27,13 @@ async function main(){
   const renderedPriboy=c.projectSource.getFeatures().filter(f=>f.get('data').project.id==='RES-008');
   assert.equal(renderedPriboy.length,11,'All official Priboy/Bornarevo parcels render as project polygons');
   assert(renderedPriboy.every(f=>f.getGeometry().getType()==='Polygon'));
+  const lozenets=c.cadastralProjects.find(p=>p.id==='RES-WIND-LOZENETS');
+  const lozenetsCache=JSON.parse(fs.readFileSync(path.join(root,'map/data/agkk-lozenets-parcels-v1.json')));
+  assert.equal(lozenets.parcels.length,80);assert.equal(new Set(lozenets.parcels).size,80);assert.equal(lozenets.mw,640);
+  const lozenetsRows=lozenets.parcels.map(parcelRef=>({layerType:'projects',project:lozenets,parcelRef,feature:lozenetsCache.features[parcelRef].feature}));
+  c.renderParcelRows(lozenetsRows);
+  const renderedLozenets=c.projectSource.getFeatures().filter(f=>f.get('data').project.id===lozenets.id);
+  assert.equal(renderedLozenets.length,80);assert(renderedLozenets.every(f=>f.getGeometry().getType()==='Polygon'));
   c.renderParcelRows([9.99,10].map(mw=>({layerType:'solar',project:{id:'threshold-'+mw,mw},feature:pointGeometry(mw)})));
   function pointGeometry(mw){return {type:'Feature',properties:{},geometry:{type:'Point',coordinates:[24,mw===10?42:43]}};}
   for(const f of [...c.solarSource.getFeatures(),...c.projectSource.getFeatures()])assert(c.meetsRenewableMapThreshold(f.get('data').project));

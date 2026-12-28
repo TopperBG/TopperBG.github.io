@@ -19,6 +19,7 @@ async function run(){
  for(const name of ['Батак','Ивайловград','Кърджали','Сестримо','Кунино','Калето']){
   const plant=check('','hydro','',name);assert.equal(plant.length,1,name+' has one row');assert(plant[0].geometry,name+' keeps its coordinates');
  }
+ const lozenets=check('640','wind','planned','Лозенец','640');assert.equal(lozenets.length,1);assert.equal(lozenets[0].geometry.coordinates.length,80);assert.equal(elements.rows.children[0].children[3].textContent,'Планиран · одобрен по ОВОС');
  const nikola=check('','wind','','Свети Никола');assert.equal(nikola.length,1);assert.equal(nikola[0].properties.mw,156);assert.equal(nikola[0].properties.componentRecords.length,2);
  const vetrocom=check('','wind','','Контакт консул');assert.equal(vetrocom.length,1);assert.equal(vetrocom[0].properties.mw,72.5);
  const lovech=check('','solar','','Ловеч');assert.equal(lovech.length,2);assert(lovech.every(f=>!f.properties.possibleDuplicateIds));

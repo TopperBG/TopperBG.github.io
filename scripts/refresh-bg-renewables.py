@@ -66,6 +66,16 @@ def embedded():
     parcels=[parcel_cache[ref]['feature'] for ref in row['parcels']]
     geom={'type':'MultiPolygon','coordinates':[f['geometry']['coordinates'] for f in parcels]}
     p.update(geometryQuality='cadastral-parcels',geometrySourceMode='agkk',geometryRefs=row['parcels'],geometrySource='https://inspire.cadastre.bg/arcgis/rest/services/Cadastral_Parcel/MapServer/0',geometryEvidence=row['capacitySource'],geometryNote='Граници на имоти по ПУП; проект, не изградена централа.')
+   if row['id']=='RES-WIND-LOZENETS':
+    snapshot=json.loads((ROOT/'map/data/agkk-lozenets-parcels-v1.json').read_text())
+    refs=row['parcels'];parcel_cache=snapshot['features']
+    if snapshot['projectId']!=row['id'] or len(refs)!=80 or len(set(refs))!=80 or set(refs)!=set(parcel_cache):
+     raise ValueError('Lozenets official parcel set changed')
+    parcels=[parcel_cache[ref]['feature'] for ref in refs]
+    if any(f['properties']['nationalcadastralref']!=ref or f['geometry']['type']!='Polygon' or not f['geometry']['coordinates'] or any(ring[0]!=ring[-1] for ring in f['geometry']['coordinates']) for ref,f in zip(refs,parcels)):
+     raise ValueError('Invalid Lozenets official parcel geometry')
+    geom={'type':'MultiPolygon','coordinates':[f['geometry']['coordinates'] for f in parcels]}
+    p.update(geometryQuality='cadastral-parcels',geometrySourceMode='agkk',geometryRefs=refs,geometrySource=snapshot['geometrySource'],geometryEvidence=snapshot['projectEvidence'],geometryCheckedAt=snapshot['generatedAt'],parcelAreaM2=snapshot['parcelAreaM2'])
    p['sourceStatus']=p['status'];p['status']='planned' if p['status']=='approved' else p['status']
    p.pop('geometry',None);result.append(feature(p,geom))
  return result,skipped
