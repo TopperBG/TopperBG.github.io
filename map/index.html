@@ -6,8 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5f7fa">
-<meta name="bgwf-build" content="v0.96.122">
-<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.122</title>
+<meta name="bgwf-build" content="v0.96.123">
+<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.123</title>
 <link rel="canonical" href="https://topperbg.github.io/map/">
 <meta name="description" content="Интерактивен атлас на енергията, територията и природните рискове в България.">
 <meta property="og:type" content="website">
@@ -1626,10 +1626,10 @@ svg {
 <link rel="icon" type="image/svg+xml" href="/energokarta-favicon.svg">
 <link rel="alternate icon" href="/energokarta-favicon.svg">
 <link rel="apple-touch-icon" href="/energokarta-favicon.svg">
-<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.122">
+<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.123">
 <script src="./assets/renewable-freshness.js"></script>
 <script src="./assets/map-notes.js?v=3"></script>
-<script src="./assets/map-interface.js?v=0.96.122"></script>
+<script src="./assets/map-interface.js?v=0.96.123"></script>
 </head>
 <body>
 <div id="bg-wildfires-map" class="is-filter-collapsed" aria-label="ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове">
@@ -1640,7 +1640,7 @@ svg {
   </header>
 <div class="card bgwf-floating-controls" aria-label="Плаващи филтри на картата">
     <div class="bgwf-mobile-filter-head">
-      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.122</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
+      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.123</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
       <button type="button" class="bgwf-info-button bgwf-compact-info-button" data-compact-info title="Методика и източници" aria-label="Отвори Методика и източници">Info</button>
     </div>
     <span class="bgwf-filter-coach" data-filter-coach hidden></span>
@@ -4878,7 +4878,7 @@ const debugStatus = root.querySelector('[data-debug-status]');
 const debugJson = root.querySelector('[data-debug-json]');
 if (debugPanel) debugPanel.hidden = !DEBUG_ENABLED;
 const debugState = {
-  version:'0.96.122', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
+  version:'0.96.123', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
   events:[], errors:[], warnings:[], timings:{}, network:{}, renderCount:0,
   layerCounts:{}, selfTests:[], selfTestSummary:null, homeResolution:null, currentScale:null,
   environment:{
@@ -4923,7 +4923,7 @@ function snapshotDebug() {
 window.bgwfDebugReport = snapshotDebug;
 window.bgwfDebugDownload = function() {
   const blob=new Blob([JSON.stringify(snapshotDebug(),null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.122-debug-report.json';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.123-debug-report.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 root.querySelector('[data-debug-download]')?.addEventListener('click',()=>window.bgwfDebugDownload());
@@ -6411,6 +6411,7 @@ map.on('singleclick',async e=>{if(notesController?.handleClick(e)){hideMapToolti
       const evidence=[...new Set([project.source,...(Array.isArray(project.geometryEvidence)?project.geometryEvidence:[project.geometryEvidence])].filter(Boolean))];
       detail.innerHTML=`<strong>${project.name}</strong> · ${project.mw} MW · ${project.statusLabel} · ${project.geometryRefs.length} граници на имоти от АГКК/INSPIRE: ${project.geometryRefs.join(', ')}. <strong>Кадастрални граници, не контур само на панелите.</strong> · ${safeLink(project.geometrySource,'АГКК ↗')} ${evidence.map((url,i)=>safeLink(url,i?'Допълнителен източник ↗':'Източник ↗')).join(' · ')}`;
     }else{detail.textContent=featureLabel(f)+' · ';const a=document.createElement('a');a.href=project.source;a.target='_blank';a.rel='noopener';a.textContent='Източник ↗';detail.appendChild(a);}
+    if(project.geometrySourceMode==='auer'&&project.secondarySource)detail.insertAdjacentHTML('beforeend',' · '+safeLink(project.secondarySource,'АУЕР ↗'));
     if(project.geometryQuality==='cadastral-parcels'&&renewableFreshnessNote(project))detail.append(document.createTextNode(' · '+renewableFreshnessNote(project)));
   }
   else if(kind==='project'){detail.innerHTML=`${projectLabel(d)} · ${safeLink(d.project.source,'официален източник ↗')}${d.project.approvalType==='OVOS'&&d.project.secondarySource?' · '+safeLink(d.project.secondarySource,'предварително изпълнение ↗'):d.project.permitSource?' · '+safeLink(d.project.permitSource,'ДНСК ↗'):''}`;}
@@ -8375,7 +8376,7 @@ async function loadRenewableCache(){
       const p=raw.properties||{};
       if(!['solar','wind'].includes(p.technology)||!raw.geometry||!meetsRenewableMapThreshold(p))continue;
       const f=cloneGeoFeature(raw);
-      const project={...p,statusLabel:`${p.statusLabel||p.status} · ${p.technology} · ${p.geometryQuality==='cadastral-parcels'?'точни граници на имоти от АГКК':p.geometryQuality==='parcel-location'?`точка в потвърден ПИ ${p.locationParcelRef||''} (част от обекта)`:p.geometryQuality==='location-only'?'приблизително местоположение':'геометрия по източника'}`};
+      const project={...p,statusLabel:`${p.statusLabel||p.status} · ${p.technology} · ${p.geometryQuality==='cadastral-parcels'?'точни граници на имоти от АГКК':p.geometryQuality==='parcel-location'?`точка в потвърден ПИ ${p.locationParcelRef||''} (част от обекта)`:p.geometryQuality==='location-only'?(p.geometrySourceMode==='auer'?'ориентировъчна точка по АУЕР · без проверен контур':'приблизително местоположение'):'геометрия по източника'}`};
       f.setId(p.id);f.set('kind','renewable-cache');
       f.set('status',p.status);f.set('data',{project,parcelRef:'',layerType:p.status==='operating'?'solar':'projects'});rows.push(f);
     }

@@ -87,6 +87,7 @@ async function main(){
   await new Promise(r=>setTimeout(r,0));
   const has=id=>!!c.cacheSource.getFeatureById(id);
   assert(!has('under-ten'));assert(!has('small-wind'));assert(has('inside-late'));assert(has('outside'));assert(!has('hydro-fixture'));assert(!has('bio-fixture'));assert(!has('identity-fixture'));
+  for(const id of ['VEIREG-fets-zlataritsa','VEIREG-fets-ekoenerdzhi-solar','VEIREG-fets-samovodene']){assert(has(id),id+' must render in the operating solar layer');const f=c.cacheSource.getFeatureById(id);assert.equal(f.getGeometry().getType(),'Point');assert.equal(f.get('status'),'operating');assert.equal(f.get('data').project.geometrySourceMode,'auer');}
   assert(has('SOL-2023-BIOVET-RAZGRAD'),'Known polygon remains in cache when AGKK layer is unavailable');
   assert(!has('SOL-2012-MARINO-POLE-ALFA'),'Curated Marino polygon should not be duplicated in the inventory layer');
   const biovetRaw=parcelCache.features['61710.447.47'].feature;

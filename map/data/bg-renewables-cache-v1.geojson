@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "schema": "bgwf-bg-renewables-cache-v1",
-  "generatedAt": "2026-12-31T19:24:19.363815+00:00",
+  "generatedAt": "2026-12-31T20:23:00.768131+00:00",
   "scope": "Bulgaria; explicitly published capacity >1 MW",
   "coverage": "partial; discovery sources are not an exhaustive national register",
   "aggregation": "Do not sum AC/DC, pumped storage or unresolved cross-source duplicates together.",
@@ -56036,7 +56036,7 @@
         "source": "https://www.veiregistar.bg/object/fets-ekoenerdzhi-solar",
         "countryCode": "BG",
         "sourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
-        "geometryQuality": "unknown",
+        "geometryQuality": "location-only",
         "retrievedAt": "2026-12-31T19:23:59.382783+00:00",
         "statusSourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
         "capacitySourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
@@ -56049,9 +56049,27 @@
             "lastAttemptAt": "2026-12-31T19:23:59.382783+00:00",
             "lastSuccessAt": "2026-12-31T19:23:59.382783+00:00"
           }
-        }
+        },
+        "geometrySourceMode": "auer",
+        "geometrySource": "https://portal.seea.government.bg/bg/Map/SearchResult?Application=%D0%95%D0%BA%D0%BE%D0%B5%D0%BD%D0%B5%D1%80%D0%B4%D0%B6%D0%B8+%D0%A1%D0%BE%D0%BB%D0%B0%D1%80",
+        "locationAuerId": 3951,
+        "locationCoordinatesEpsg32635": [
+          219636.0,
+          4793490.0
+        ],
+        "locationMethod": "official AUER register point transformed from EPSG:32635 to EPSG:4326; not a verified parcel or footprint",
+        "locationCheckedAt": "2026-12-31",
+        "locationCommissionedAt": "2012-06-20",
+        "secondarySource": "https://portal.seea.government.bg/bg/Map/GetMapObjectInfo?objectId=3951&objectType=1",
+        "geometryRecordId": "VEIREG-fets-ekoenerdzhi-solar"
       },
-      "geometry": null
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.5468463,
+          43.2420838
+        ]
+      }
     },
     {
       "type": "Feature",
@@ -59514,7 +59532,7 @@
         "source": "https://www.veiregistar.bg/object/fets-samovodene",
         "countryCode": "BG",
         "sourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
-        "geometryQuality": "unknown",
+        "geometryQuality": "location-only",
         "retrievedAt": "2026-12-31T19:23:59.382783+00:00",
         "statusSourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
         "capacitySourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
@@ -59527,9 +59545,27 @@
             "lastAttemptAt": "2026-12-31T19:23:59.382783+00:00",
             "lastSuccessAt": "2026-12-31T19:23:59.382783+00:00"
           }
-        }
+        },
+        "geometrySourceMode": "auer",
+        "geometrySource": "https://portal.seea.government.bg/bg/Map/SearchResult?Application=%D0%A1%D0%B0%D0%BC%D0%BE%D0%B2%D0%BE%D0%B4%D0%B5%D0%BD%D0%B5",
+        "locationAuerId": 7213,
+        "locationCoordinatesEpsg32635": [
+          381835.0,
+          4775718.0
+        ],
+        "locationMethod": "official AUER register point transformed from EPSG:32635 to EPSG:4326; not a verified parcel or footprint",
+        "locationCheckedAt": "2026-12-31",
+        "locationCommissionedAt": "2011-12-12",
+        "secondarySource": "https://portal.seea.government.bg/bg/Map/GetMapObjectInfo?objectId=7213&objectType=1",
+        "geometryRecordId": "VEIREG-fets-samovodene"
       },
-      "geometry": null
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.5473339,
+          43.1249811
+        ]
+      }
     },
     {
       "type": "Feature",
@@ -61380,7 +61416,7 @@
         "source": "https://www.veiregistar.bg/object/fets-zlataritsa",
         "countryCode": "BG",
         "sourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
-        "geometryQuality": "unknown",
+        "geometryQuality": "location-only",
         "retrievedAt": "2026-12-31T19:23:59.382783+00:00",
         "statusSourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
         "capacitySourceMode": "veiregistar:photovoltaic-power-plants-with-power-over-1-mw",
@@ -61393,9 +61429,27 @@
             "lastAttemptAt": "2026-12-31T19:23:59.382783+00:00",
             "lastSuccessAt": "2026-12-31T19:23:59.382783+00:00"
           }
-        }
+        },
+        "geometrySourceMode": "auer",
+        "geometrySource": "https://portal.seea.government.bg/bg/Map/SearchResult?Application=%D0%97%D0%BB%D0%B0%D1%82%D0%B0%D1%80%D0%B8%D1%86%D0%B0",
+        "locationAuerId": 16231,
+        "locationCoordinatesEpsg32635": [
+          410368.0,
+          4765722.0
+        ],
+        "locationMethod": "official AUER register point transformed from EPSG:32635 to EPSG:4326; not a verified parcel or footprint",
+        "locationCheckedAt": "2026-12-31",
+        "locationCommissionedAt": "2012-02-27",
+        "secondarySource": "https://portal.seea.government.bg/bg/Map/GetMapObjectInfo?objectId=16231&objectType=1",
+        "geometryRecordId": "VEIREG-fets-zlataritsa"
       },
-      "geometry": null
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.8996439,
+          43.0388996
+        ]
+      }
     },
     {
       "type": "Feature",

@@ -93,6 +93,24 @@ class InventoryTests(unittest.TestCase):
   rows,notices=guard([fixture()],[old],'2026-12-31')
   self.assertEqual(rows[0]['geometry'],polygon);self.assertFalse(notices)
 
+ def test_auer_reviewed_locations(self):
+  root=Path(__file__).resolve().parents[1]
+  locations=json.loads((root/'map/data/bg-renewables-locations-v1.json').read_text())['locations']
+  cache=json.loads((root/'map/data/bg-renewables-cache-v1.geojson').read_text())['features']
+  expected={'VEIREG-fets-zlataritsa':(20,16231,[25.8996439,43.0388996]),'VEIREG-fets-ekoenerdzhi-solar':(10,3951,[23.5468463,43.2420838]),'VEIREG-fets-samovodene':(21,7213,[25.5473339,43.1249811])}
+  for ident,(power,auer_id,coordinates) in expected.items():
+   f=next(f for f in cache if f['id']==ident);p=f['properties']
+   self.assertEqual(p['mw'],power);self.assertEqual(p['status'],'operating')
+   self.assertEqual(p['geometryQuality'],'location-only');self.assertEqual(p['geometrySourceMode'],'auer')
+   self.assertEqual(p['locationAuerId'],auer_id);self.assertEqual(f['geometry'],{'type':'Point','coordinates':coordinates})
+   self.assertEqual(f['geometry'],locations[ident]['geometry'])
+   self.assertIn('objectId='+str(auer_id),p['secondarySource'])
+   fresh=m['feature']({'id':ident,'name':p['name'],'mw':power,'source':p['source']})
+   self.assertEqual(m['apply_locations']([fresh])[0]['geometry'],f['geometry'])
+   polygon={'type':'Polygon','coordinates':[[[24,42],[24.02,42],[24.02,42.02],[24,42.02],[24,42]]]}
+   existing=m['feature']({'id':ident,'name':p['name'],'mw':power,'source':p['source'],'geometryQuality':'cadastral-parcels'},polygon)
+   self.assertEqual(m['apply_locations']([existing])[0]['geometry'],polygon)
+   self.assertEqual(existing['properties']['geometryQuality'],'cadastral-parcels')
  def test_merge_first_record_and_null_geometry(self):
   a=m['feature']({'id':'A','source':'https://example.org/a','name':'A','mw':2})
   b=m['feature']({'id':'B','source':'https://example.org/a','name':'A','mw':2},{'type':'Point','coordinates':[25,42]})
