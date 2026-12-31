@@ -13,7 +13,7 @@ async function main(){
     c[name]=vm.runInNewContext('('+m[1]+')');
   }
   vm.runInContext(html.slice(html.indexOf('  const LARGE_SOLAR_THRESHOLD_MWP'),html.indexOf('  function hasSolarMapGeometry')),c);
-  assert(!c.meetsRenewableMapThreshold({mw:9.99}));assert(c.meetsRenewableMapThreshold({mw:10}));assert(!c.meetsRenewableMapThreshold(c.operatingSolarProjects.find(p=>p.id==='SOL-2012-MARINO-POLE-ALFA')));
+  assert(!c.meetsRenewableMapThreshold({mw:9.99}));assert(c.meetsRenewableMapThreshold({mw:10}));assert(c.meetsRenewableMapThreshold(c.operatingSolarProjects.find(p=>p.id==='SOL-2012-MARINO-POLE-ALFA')),'Existing Marino Pole 8 MW footprint must not disappear');
   for(const id of ['SOL-2011-KAOLINOVO-KA620','SOL-2012-KAOLINOVO-KA9905','SOL-KAOLINOVO-80-171'])assert(c.meetsRenewableMapThreshold({id,mw:4.5}),id+' is a scoped map exception');
   assert(!c.meetsRenewableMapThreshold({id:'unrelated-small-solar',mw:4.5}));
   const priboy=c.cadastralProjects.find(p=>p.id==='RES-008');
@@ -62,6 +62,9 @@ async function main(){
   for(const f of [...c.solarSource.getFeatures(),...c.projectSource.getFeatures()])assert(c.meetsRenewableMapThreshold(f.get('data').project));
   assert(c.solarSource.getFeatures().some(f=>f.get('data').project.id==='threshold-10'));
   assert(!c.solarSource.getFeatures().some(f=>f.get('data').project.id==='threshold-9.99'));
+  const marino=c.solarSource.getFeatures().filter(f=>f.get('data').project.id==='SOL-2012-MARINO-POLE-ALFA');
+  assert.equal(marino.length,1);assert.equal(marino[0].getGeometry().getType(),'Polygon');
+  for(const p of c.CURATED_SOLAR_FOOTPRINTS)assert(c.solarSource.getFeatures().some(f=>f.get('data').project.id===p.id&&f.getGeometry().getType()==='Polygon'),p.id+' must retain legacy footprint');
   const kaolinovo=c.solarSource.getFeatures().find(f=>f.get('data').project.id==='SOL-KAOLINOVO-80-171');
   assert(kaolinovo,'Kaolinovo OSM footprint is rendered');
   assert.equal(kaolinovo.getGeometry().getType(),'Polygon');
@@ -84,6 +87,14 @@ async function main(){
   await new Promise(r=>setTimeout(r,0));
   const has=id=>!!c.cacheSource.getFeatureById(id);
   assert(!has('under-ten'));assert(!has('small-wind'));assert(has('inside-late'));assert(has('outside'));assert(!has('hydro-fixture'));assert(!has('bio-fixture'));assert(!has('identity-fixture'));
+  assert(has('SOL-2023-BIOVET-RAZGRAD'),'Known polygon remains in cache when AGKK layer is unavailable');
+  assert(!has('SOL-2012-MARINO-POLE-ALFA'),'Curated Marino polygon should not be duplicated in the inventory layer');
+  const biovetRaw=parcelCache.features['61710.447.47'].feature;
+  const biovetPrimary=c.cloneGeoFeature(biovetRaw);biovetPrimary.set('data',{project:biovet,parcelRef:'61710.447.47'});
+  c.solarSource.addFeature(biovetPrimary);await new Promise(r=>setTimeout(r,10));
+  assert(!has('SOL-2023-BIOVET-RAZGRAD'),'Live primary polygon replaces cache fallback');
+  c.solarSource.removeFeature(biovetPrimary);await new Promise(r=>setTimeout(r,10));
+  assert(has('SOL-2023-BIOVET-RAZGRAD'),'Cache polygon returns if primary geometry disappears');
   assert.equal(c.window.bgwfRenewableInventory.features.length,payload.features.length+fixtures.length,'Inventory retains all technologies');
   for(const id of ['OSM-BG-W157097156','OSM-BG-W320537211','OSM-BG-W469655230'])assert(!has(id),'Known solar footprint replaces '+id);
   function addPolygon(geometry){c.solarSource.addFeature(c.cloneGeoFeature({type:'Feature',properties:{},geometry}));}
@@ -93,7 +104,7 @@ async function main(){
   assert(!has('inside-late'),'Delayed polygon removes overlapping marker');assert(!has('multi'));assert(has('hole'),'A point in a polygon hole must survive');assert(has('outside'),'A nearby distinct site must survive');
   c.solarSource.clear();await new Promise(r=>setTimeout(r,10));assert(has('inside-late'),'Point returns when its polygon is removed');
   for(const f of c.cacheSource.getFeatures()){
-    const p=f.get('data').project;assert(p.mw>=10);assert(['solar','wind'].includes(p.technology));
+    const p=f.get('data').project;assert(c.meetsRenewableMapThreshold(p));assert(['solar','wind'].includes(p.technology));
     const k=p.status==='operating'?(p.technology==='wind'?'wind':'solar'):'projects';assert(c.cacheLayer.getStyleFunction()(f,1));c.layerVisibility[k]=false;assert.equal(c.cacheLayer.getStyleFunction()(f,1),null);c.layerVisibility[k]=true;
   }
   const makeFeature=mw=>{const f=new ol.Feature(new ol.geom.Point([0,0]));f.set('data',{project:{mw}});return f;};

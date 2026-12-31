@@ -311,6 +311,71 @@ def apply_kazanlak_official_parcels(rows):
  p['geometryNote']='Граници на имоти на комплекса; не са контур само на фотоволтаичните панели.'
  return rows
 
+def preserve_operating_polygons(rows, previous, checked_at, reconcile_only=False):
+ """Retain the last published operating solar/wind footprint on missing or degraded data.
+
+ A source refresh is not proof of dismantling. An intentional removal/correction
+ must first be reviewed and recorded explicitly; do not infer it from omission.
+ The health report exposes every retained polygon, including the reason.
+ """
+ def polygon(f):return (f.get('geometry') or {}).get('type') in ('Polygon','MultiPolygon')
+ def ring_area(ring):
+  # Relative area in lon/lat degrees, adequate for detecting loss within one site.
+  if not ring:return 0
+  x0,y0=ring[0]
+  return abs(sum((a[0]-x0)*(b[1]-y0)-(b[0]-x0)*(a[1]-y0) for a,b in zip(ring,ring[1:])))/2
+ def area(f):
+  g=f['geometry'];parts=[g['coordinates']] if g['type']=='Polygon' else g['coordinates']
+  return sum(max(0,ring_area(part[0])-sum(ring_area(r) for r in part[1:])) for part in parts if part)
+ def capacity(p):return next((p[k] for k in ('mwpDc','mwAc','mw') if isinstance(p.get(k),(int,float))),0)
+ def ids(f):return {f['id'],*f['properties'].get('mergedIds',[])}
+ def geom_fields(p):return {k:v for k,v in p.items() if k.startswith(('geometry','location','parcelArea','missingGeometry'))}
+ out=list(rows);tracked={};notices=[]
+ for f in out:
+  for ident in ids(f):tracked[ident]=f
+ for old in previous:
+  op=old['properties']
+  if not polygon(old) or op.get('status')!='operating' or op.get('technology') not in ('solar','wind'):continue
+  # Only stable IDs and explicitly merged IDs can establish identity.
+  current=tracked.get(old['id'])
+  if current is None:current=next((tracked[i] for i in sorted(ids(old)) if i in tracked),None)
+  reason=None;reported=None
+  if current is None:
+   current=json.loads(json.dumps(old));out.append(current)
+   for ident in ids(current):tracked[ident]=current
+   reason='record-missing'
+  else:
+   p=current['properties']
+   if not polygon(current):reason='polygon-missing'
+   elif set(op.get('geometryRefs',[]))-set(p.get('geometryRefs',[])):reason='parcel-coverage-reduced'
+   elif area(current)<area(old)*0.98:reason='polygon-area-reduced'
+   if p.get('status')!='operating':
+    reported=p.get('status');reason=reason or 'status-changed'
+   if reason:
+    current['geometry']=json.loads(json.dumps(old['geometry']))
+    for k in geom_fields(p):p.pop(k,None)
+    p.update(geom_fields(op))
+    # Keep the last documented operating status; surface the conflicting update.
+    if reported:
+     p.update(status=op['status'],statusLabel=op.get('statusLabel','действащ по предходния източник'),statusSourceMode=op.get('statusSourceMode',op.get('sourceMode')))
+  p=current['properties']
+  # A previously shown polygon stays visible even if a later capacity correction
+  # reduces its MW under the map-only threshold. New small plants remain hidden.
+  if op.get('preserveMapPolygon') or (capacity(op)>=10 and capacity(p)<10):
+   p['preserveMapPolygon']=True
+   if capacity(p)<10:reason=reason or 'capacity-below-map-threshold'
+  if not reason and reconcile_only and op.get('polygonRetention'):
+   p['polygonRetention']=op['polygonRetention']
+  elif reason:
+   old_notice=op.get('polygonRetention',{})
+   p['polygonRetention']={'reason':reason,'previousId':old['id'],'firstDetectedAt':old_notice.get('firstDetectedAt',checked_at)}
+   if reported:p['polygonRetention']['reportedStatus']=reported
+  else:p.pop('polygonRetention',None)
+  if p.get('polygonRetention'):
+   notices.append({'id':current['id'],'name':p['name'],**p['polygonRetention']})
+ notices={n['id']:n for n in notices}
+ return sorted(out,key=lambda f:f['id']),[notices[k] for k in sorted(notices)]
+
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--offline',action='store_true');ap.add_argument('--reconcile-only',action='store_true');args=ap.parse_args()
  previous=json.loads(OUT.read_text()) if OUT.exists() else {'features':[]}
@@ -339,6 +404,7 @@ def main():
  for mode,source in health.get('sources',{}).items():
   source.setdefault('lastAttemptAt',health.get('checkedAt'))
   source.setdefault('lastSuccessAt',last_success(mode,previous_health,previous['features']))
+ rows,health['polygonRetention']=preserve_operating_polygons(rows,previous['features'],health.get('reconciledAt',health['checkedAt']),args.reconcile_only)
  rows=apply_inventory_relationships(apply_freshness(rows,health))
  for f in rows:
   p=f['properties'];assert math.isfinite(p['mw']) and p['mw']>1 and p['source'].startswith('https://')

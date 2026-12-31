@@ -63,6 +63,36 @@ class InventoryTests(unittest.TestCase):
   built=[x for x in payload['features'] if x['id']==f['id']]
   self.assertEqual(len(built),1)
   self.assertEqual(built[0]['geometry'],f['geometry'])
+ def test_protect_legacy_mapped_footprints(self):
+  import subprocess
+  root=Path(__file__).resolve().parents[1]
+  js=r'''const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');let h=fs.readFileSync(process.argv[1],'utf8'),ctx={};vm.createContext(ctx);for(const n of ['CURATED_SOLAR_FOOTPRINTS','operatingSolarProjects']){const m=h.match(new RegExp('const\\s+'+n+'\\s*=\\s*(\\[[\\s\\S]*?\\n\\s*\\]);'));ctx[n]=vm.runInContext('('+m[1]+')',ctx);}vm.runInContext(h.slice(h.indexOf('  const LARGE_SOLAR_THRESHOLD_MWP'),h.indexOf('  function hasSolarMapGeometry')),ctx);for(const id of ['SOL-KAOLINOVO-80-171','SOL-2012-POBEDA','SOL-SLIVEN-SOUTHWEST-UNIDENTIFIED','SOL-SLIVEN-DINAMO','SOL-CHERGANOVO-WEST-UNIDENTIFIED','SOL-2012-CHERGANOVO','SOL-2012-MARINO-POLE-ALFA','SOL-2011-SOLSBOR','SOL-2024-APRILTSI','SOL-KARADZHALOVO-2012']){const f=ctx.CURATED_SOLAR_FOOTPRINTS.find(p=>p.id===id);assert(f&&f.geometry.type==='Polygon'&&ctx.meetsRenewableMapThreshold(f),id);}assert(!ctx.meetsRenewableMapThreshold({id:'new-small',mw:8}));'''
+  subprocess.run(['node','-e',js,str(root/'map/index.html')],check=True)
+ def test_preserve_operating_polygons(self):
+  import copy
+  polygon={'type':'Polygon','coordinates':[[[24,42],[24.02,42],[24.02,42.02],[24,42.02],[24,42]]]}
+  p={'id':'A','name':'A','technology':'solar','status':'operating','mw':12,'source':'https://example.org','geometryQuality':'cadastral-parcels','geometryRefs':['P1','P2']}
+  old=m['feature'](p,polygon)
+  def fixture(mw=12,geom=polygon,**kwargs):return m['feature'](dict(p,mw=mw,**kwargs),copy.deepcopy(geom))
+  guard=m['preserve_operating_polygons']
+  for fresh,reason in [([], 'record-missing'),([fixture(geom={'type':'Point','coordinates':[24,42]})],'polygon-missing'),([fixture(geometryRefs=['P1'])],'parcel-coverage-reduced'),([fixture(status='planned')],'status-changed'),([fixture(mw=8)],'capacity-below-map-threshold')]:
+   rows,notices=guard(fresh,[old],'2026-12-31')
+   self.assertEqual(len(rows),1)
+   self.assertEqual(rows[0]['geometry'],polygon)
+   self.assertEqual(rows[0]['properties']['status'],'operating')
+   self.assertEqual(notices[0]['reason'],reason)
+   if reason=='capacity-below-map-threshold':self.assertTrue(rows[0]['properties']['preserveMapPolygon'])
+   again,notices2=guard([copy.deepcopy(rows[0])],rows,'2027-01-01',True)
+   self.assertEqual(notices2[0]['firstDetectedAt'],'2026-12-31')
+  shrunk={'type':'Polygon','coordinates':[[[24,42],[24.005,42],[24.005,42.005],[24,42.005],[24,42]]]}
+  rows,notices=guard([fixture(geom=shrunk)],[old],'2026-12-31')
+  self.assertEqual(rows[0]['geometry'],polygon);self.assertEqual(notices[0]['reason'],'polygon-area-reduced')
+  fresh=fixture(id='B',mergedIds=['A','B'])
+  rows,notices=guard([fresh],[old],'2026-12-31')
+  self.assertEqual(len(rows),1);self.assertEqual(rows[0]['id'],'B');self.assertFalse(notices)
+  rows,notices=guard([fixture()],[old],'2026-12-31')
+  self.assertEqual(rows[0]['geometry'],polygon);self.assertFalse(notices)
+
  def test_merge_first_record_and_null_geometry(self):
   a=m['feature']({'id':'A','source':'https://example.org/a','name':'A','mw':2})
   b=m['feature']({'id':'B','source':'https://example.org/a','name':'A','mw':2},{'type':'Point','coordinates':[25,42]})

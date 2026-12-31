@@ -29,6 +29,10 @@ async function run(){
  assert(!api.recordNote(project,stale).includes('OSM (статус'));
  assert(api.recordNote(project,stale).includes('2.11.2026'),'Fresh registry date must not replace the OSM observation date');
  assert.equal(api.recordNote(project,ok),'','Recovery clears stale row notices');
+ const retainedPolygon={...ok,polygonRetention:[{id:'mixed',name:'Mixed',reason:'polygon-missing'}]};
+ assert.match(api.warnings(retainedPolygon).join(' '),/Защита на полигоните: 1 действащи обекта.*Mixed/);
+ assert.match(api.recordNote({...project,polygonRetention:{reason:'polygon-missing'}},ok),/Запазен последен известен полигон/);
+
  const agkk={...project,sourceMode:'osm',capacitySourceMode:'osm',statusSourceMode:'osm',geometrySourceMode:'agkk'};
  assert(!api.recordNote(agkk,stale).includes('местоположение'),'OSM outage must not date AGKK geometry');
  assert.equal(await api.load(async()=>{throw Error('offline');}),null);
@@ -49,6 +53,7 @@ async function run(){
  assert(retained.rows.children[0].children.at(-1).children.some(x=>typeof x==='string'&&x.includes('OSM (местоположение)')));
  const missing=await listCase(null,true);assert.equal(missing['source-freshness'].hidden,false);assert.match(missing['source-freshness'].textContent,/не може да се провери/);
  const invalid=await listCase({sources:{}});assert.equal(invalid['source-freshness'].hidden,false);
+ const polygonWarning=await listCase(retainedPolygon);assert.equal(polygonWarning['source-freshness'].hidden,false);assert.match(polygonWarning['source-freshness'].textContent,/Защита на полигоните/);
  const recovered=await listCase(ok);assert.equal(recovered['source-freshness'].hidden,true);
  assert(!recovered.rows.children[0].children.at(-1).children.some(x=>typeof x==='string'&&x.includes('запазени данни')));
  console.log('PASS: stale/missing/invalid health; per-source dates and geometry provenance; map warning/ready and active layers; inventory rows preserved; recovery clears notices.');

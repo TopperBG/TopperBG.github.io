@@ -10,11 +10,15 @@
   }
   function warnings(health){
     if(!health)return ['Актуалността на ВЕИ източниците не може да се провери; показват се наличните кеширани данни.'];
-    return Object.entries(health.sources).filter(([,s])=>s.status!=='ok').map(([mode,s])=>`${name(mode)}: ${s.status==='stale'?`не е опреснен; запазени са ${s.retained||0} записа`:'източникът е недостъпен'}. Последно успешно извличане: ${date(s.lastSuccessAt)}. Последен опит: ${date(s.lastAttemptAt||health.checkedAt)}.`);
+    const retained=Array.isArray(health.polygonRetention)?health.polygonRetention:[];
+    const messages=Object.entries(health.sources).filter(([,s])=>s.status!=='ok').map(([mode,s])=>`${name(mode)}: ${s.status==='stale'?`не е опреснен; запазени са ${s.retained||0} записа`:'източникът е недостъпен'}. Последно успешно извличане: ${date(s.lastSuccessAt)}. Последен опит: ${date(s.lastAttemptAt||health.checkedAt)}.`);
+    if(retained.length)messages.push(`Защита на полигоните: ${retained.length} действащи обекта запазени за проверка: ${retained.map(p=>p.name||p.id).join(', ')}. Не са премахнати автоматично.`);
+    return messages;
   }
   function recordNote(p,health){
     const modes=p.sourceModes||[p.sourceMode];
     const notes=[];
+    if(p.polygonRetention)notes.push('Запазен последен известен полигон; новите данни изискват проверка'+(p.polygonRetention.reportedStatus?` (нов статус: ${p.polygonRetention.reportedStatus})`:''));
     for(const mode of modes){
       const source=health?.sources?.[mode];
       const observation=p.sourceFreshness?.[mode];
