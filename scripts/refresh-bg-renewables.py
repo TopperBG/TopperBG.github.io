@@ -41,6 +41,8 @@ def embedded():
  js = r'''const fs=require('fs'),vm=require('vm');const h=fs.readFileSync(process.argv[1],'utf8');let out={};for(const name of ['operatingSolarProjects','operatingWindProjects','cadastralProjects','CURATED_SOLAR_FOOTPRINTS']){const m=h.match(new RegExp('(?:const|let)\\s+'+name+'\\s*=\\s*(\\[[\\s\\S]*?\\n\\s*\\]);'));if(!m)throw Error(name);out[name]=vm.runInNewContext('('+m[1]+')',{}, {timeout:1000});}const transitioned=h.match(/const transitionedToOperatingProjectIds = new Set\((\[[^;]*?\])\)/);out.transitionedIds=transitioned?JSON.parse(transitioned[1]):[];console.log(JSON.stringify(out));'''
  data=json.loads(subprocess.check_output(['node','-e',js,str(ROOT/'map/index.html')]))
  footprints={p['id']:p for p in data['CURATED_SOLAR_FOOTPRINTS']}
+ parcel_snapshot=json.loads((ROOT/'map/data/agkk-renewable-parcels-v1.json').read_text())
+ if parcel_snapshot['schema']!='bgwf-agkk-renewable-parcels-v1':raise ValueError('Invalid parcel snapshot')
  result=[]; skipped=[]
  for group, tech, status in [('operatingSolarProjects','solar','operating'),('operatingWindProjects','wind','operating'),('cadastralProjects',None,'planned'),('CURATED_SOLAR_FOOTPRINTS','solar','operating')]:
   for row in data[group]:
@@ -61,6 +63,18 @@ def embedded():
    p=dict(row,technology=row.get('technology') or tech or ('wind' if re.search('вят|ВяЕЦ|ВяЕИ|wind',row['name'],re.I) else 'solar'),status=row.get('status',status),mw=mw,countryCode='BG',geometryQuality=quality,sourceMode='curated',capacityBasis='AC' if 'mwAc' in row else 'DC' if 'mwpDc' in row else 'unspecified')
    if geom and row['id'] in footprints:
     footprint=footprints[row['id']];p['geometrySource']=footprint.get('source',source);p['geometryRef']=footprint.get('parcelRef')
+   site=parcel_snapshot['projects'].get(row['id'])
+   if site:
+    refs=site['refs']
+    if not refs or len(set(refs))!=len(refs) or set(refs+site['missing'])!=set(row['parcels']) or site['source']!=source:
+     raise ValueError('Review cadastral evidence for '+row['id'])
+    parcels=[parcel_snapshot['features'][ref] for ref in refs]
+    if any(f['properties']['nationalcadastralref']!=ref or f['geometry']['type']!='Polygon' or not f['geometry']['coordinates'] or any(len(r)<4 or r[0]!=r[-1] for r in f['geometry']['coordinates']) for ref,f in zip(refs,parcels)):
+     raise ValueError('Invalid cadastral parcel for '+row['id'])
+    # Shared edges are dissolved in the inventory only. The map keeps separate clickable parcels.
+    geom=site.get('union') or (parcels[0]['geometry'] if len(refs)==1 else {'type':'MultiPolygon','coordinates':[f['geometry']['coordinates'] for f in parcels]})
+    p.update(geometryQuality='cadastral-parcels',geometrySourceMode='agkk',geometryRefs=refs,geometrySource=site['query'],geometryEvidence=source,geometryCheckedAt=parcel_snapshot['generatedAt'],parcelAreaM2=sum(f['properties']['areavalue'] for f in parcels),geometryNote='Кадастрални граници на имоти. Застроената площ може да е по-малка.')
+    if site['missing']:p.update(missingGeometryRefs=site['missing'],geometryPartial=True)
    if row.get('officialParcelCache'):
     refs=row['parcels']
     if len(refs)!=1:raise ValueError('Expected single official built parcel')

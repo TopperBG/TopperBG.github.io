@@ -11,6 +11,28 @@ class InventoryTests(unittest.TestCase):
   self.assertTrue(all(f['properties']['mw']>1 for f in rows))
   self.assertTrue(any(f['geometry'] is None for f in rows))
   self.assertTrue(skipped)
+ def test_december_permits_and_parcels(self):
+  root=Path(__file__).resolve().parents[1]
+  snapshot=json.loads((root/'map/data/agkk-renewable-parcels-v1.json').read_text())
+  rows={f['id']:f for f in m['embedded']()[0]}
+  for ident,site in snapshot['projects'].items():
+   entry=rows[ident];p=entry['properties']
+   self.assertIn(entry['geometry']['type'],('Polygon','MultiPolygon'))
+   self.assertEqual(p['geometryRefs'],site['refs'])
+   self.assertEqual(set(p['geometryRefs']+p.get('missingGeometryRefs',[])),set(p['parcels']))
+   self.assertEqual(bool(p.get('geometryPartial')),bool(site['missing']))
+   self.assertGreater(p['parcelAreaM2'],0)
+  for old,new in [('RES-046','SOL-2026-LOZNITSA'),('RES-026','SOL-2026-DEBRENE-4')]:
+   self.assertNotIn(old,rows)
+   self.assertEqual(rows[new]['properties']['status'],'operating')
+   self.assertEqual(rows[new]['properties']['formerProjectId'],old)
+  for ident in ('RES-012','RES-041'):
+   self.assertTrue(rows[ident]['properties']['commissioningPending'])
+   self.assertNotEqual(rows[ident]['properties']['status'],'operating')
+  self.assertEqual(rows['SOL-2023-KARNOBAT']['properties']['mw'],150)
+  self.assertEqual(rows['SOL-2026-LOZNITSA']['properties']['mw'],99.99)
+  self.assertEqual(rows['RES-001']['properties']['technology'],'wind')
+  self.assertEqual(rows['RES-029']['properties']['mwMax'],48)
  def test_lozenets_official_parcels_survive_refresh(self):
   root=Path(__file__).resolve().parents[1]
   static=json.loads((root/'map/data/agkk-lozenets-parcels-v1.json').read_text())

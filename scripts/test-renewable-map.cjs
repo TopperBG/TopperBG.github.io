@@ -41,6 +41,22 @@ async function main(){
   c.renderParcelRows(lozenetsRows);
   const renderedLozenets=c.projectSource.getFeatures().filter(f=>f.get('data').project.id===lozenets.id);
   assert.equal(renderedLozenets.length,80);assert(renderedLozenets.every(f=>f.getGeometry().getType()==='Polygon'));
+  const reviewed=JSON.parse(fs.readFileSync(path.join(root,'map/data/agkk-renewable-parcels-v1.json')));
+  const reviewedRows=[];
+  for(const [id,site] of Object.entries(reviewed.projects)){
+    const solar=c.operatingSolarProjects.find(p=>p.id===id);
+    const project=solar||c.cadastralProjects.find(p=>p.id===id);
+    for(const parcelRef of site.refs)reviewedRows.push({layerType:solar?'solar':'projects',project,parcelRef,feature:reviewed.features[parcelRef]});
+  }
+  c.renderParcelRows([...reviewedRows,...lozenetsRows]);
+  for(const [id,site] of Object.entries(reviewed.projects)){
+    const row=reviewedRows.find(r=>r.project.id===id);
+    const source=row.layerType==='solar'?c.solarSource:c.projectSource;
+    const rendered=source.getFeatures().filter(f=>f.get('data').project.id===id);
+    assert.equal(rendered.length,c.meetsRenewableMapThreshold(row.project)?site.refs.length:0,id);
+    assert(rendered.every(f=>f.getGeometry().getType()==='Polygon'));
+  }
+  assert.equal(c.projectSource.getFeatures().filter(f=>f.get('data').parcelRef==='30185.17.366').length,2,'Shared parcel is accessible in both proposals');
   c.renderParcelRows([9.99,10].map(mw=>({layerType:'solar',project:{id:'threshold-'+mw,mw},feature:pointGeometry(mw)})));
   function pointGeometry(mw){return {type:'Feature',properties:{},geometry:{type:'Point',coordinates:[24,mw===10?42:43]}};}
   for(const f of [...c.solarSource.getFeatures(),...c.projectSource.getFeatures()])assert(c.meetsRenewableMapThreshold(f.get('data').project));

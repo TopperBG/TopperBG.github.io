@@ -1,53 +1,53 @@
 {
-  "checkedAt": "2026-12-31T12:33:26.277817+00:00",
+  "checkedAt": "2026-12-31T13:16:12.504149+00:00",
   "sources": {
     "veiregistar:photovoltaic-power-plants-with-power-over-1-mw": {
       "status": "ok",
       "records": 230,
-      "lastAttemptAt": "2026-12-31T12:33:26.277817+00:00",
-      "lastSuccessAt": "2026-12-31T12:33:26.277817+00:00"
+      "lastAttemptAt": "2026-12-31T13:16:12.504149+00:00",
+      "lastSuccessAt": "2026-12-31T13:16:12.504149+00:00"
     },
     "veiregistar:wind-power-plants-with-power-over-1-mw": {
       "status": "ok",
       "records": 115,
-      "lastAttemptAt": "2026-12-31T12:33:26.277817+00:00",
-      "lastSuccessAt": "2026-12-31T12:33:26.277817+00:00"
+      "lastAttemptAt": "2026-12-31T13:16:12.504149+00:00",
+      "lastSuccessAt": "2026-12-31T13:16:12.504149+00:00"
     },
     "veiregistar:hydropower-plants-with-power-over-1-mw": {
       "status": "ok",
       "records": 72,
-      "lastAttemptAt": "2026-12-31T12:33:26.277817+00:00",
-      "lastSuccessAt": "2026-12-31T12:33:26.277817+00:00"
+      "lastAttemptAt": "2026-12-31T13:16:12.504149+00:00",
+      "lastSuccessAt": "2026-12-31T13:16:12.504149+00:00"
     },
     "veiregistar:micro-hydropower-plants-with-power-over-1-mw": {
       "status": "ok",
       "records": 36,
-      "lastAttemptAt": "2026-12-31T12:33:26.277817+00:00",
-      "lastSuccessAt": "2026-12-31T12:33:26.277817+00:00"
+      "lastAttemptAt": "2026-12-31T13:16:12.504149+00:00",
+      "lastSuccessAt": "2026-12-31T13:16:12.504149+00:00"
     },
     "veiregistar:pumped-accumulating-hydropower-plants-with-power-over-1-mw": {
       "status": "ok",
       "records": 2,
-      "lastAttemptAt": "2026-12-31T12:33:26.277817+00:00",
-      "lastSuccessAt": "2026-12-31T12:33:26.277817+00:00"
+      "lastAttemptAt": "2026-12-31T13:16:12.504149+00:00",
+      "lastSuccessAt": "2026-12-31T13:16:12.504149+00:00"
     },
     "veiregistar:biomass-power-plants-with-power-over-4-mw": {
       "status": "ok",
       "records": 3,
-      "lastAttemptAt": "2026-12-31T12:33:26.277817+00:00",
-      "lastSuccessAt": "2026-12-31T12:33:26.277817+00:00"
+      "lastAttemptAt": "2026-12-31T13:16:12.504149+00:00",
+      "lastSuccessAt": "2026-12-31T13:16:12.504149+00:00"
     },
     "veiregistar:renewable-gas-power-plants-sources-with-power-over-1-mw": {
       "status": "ok",
       "records": 13,
-      "lastAttemptAt": "2026-12-31T12:33:26.277817+00:00",
-      "lastSuccessAt": "2026-12-31T12:33:26.277817+00:00"
+      "lastAttemptAt": "2026-12-31T13:16:12.504149+00:00",
+      "lastSuccessAt": "2026-12-31T13:16:12.504149+00:00"
     },
     "osm": {
       "status": "ok",
       "records": 70,
-      "lastAttemptAt": "2026-12-31T12:33:26.277817+00:00",
-      "lastSuccessAt": "2026-12-31T12:33:26.277817+00:00"
+      "lastAttemptAt": "2026-12-31T13:16:12.504149+00:00",
+      "lastSuccessAt": "2026-12-31T13:16:12.504149+00:00"
     }
   },
   "excludedCapacityUnknown": [
@@ -72,16 +72,6 @@
       "reason": "capacity_not_published_or_not_above_1_MW"
     },
     {
-      "id": "RES-001",
-      "name": "Вятърен парк „Красен“",
-      "reason": "capacity_not_published_or_not_above_1_MW"
-    },
-    {
-      "id": "RES-004",
-      "name": "ФЕЦ „Вратица“",
-      "reason": "capacity_not_published_or_not_above_1_MW"
-    },
-    {
       "id": "RES-005",
       "name": "ФЕЦ „Табите“",
       "reason": "capacity_not_published_or_not_above_1_MW"
@@ -99,11 +89,6 @@
     {
       "id": "RES-009",
       "name": "ФЕЦ „Костинброд Солар“ — Богьовци",
-      "reason": "capacity_not_published_or_not_above_1_MW"
-    },
-    {
-      "id": "RES-017",
-      "name": "ФЕЦ „Средец“ — СР-Соларис Енерджи",
       "reason": "capacity_not_published_or_not_above_1_MW"
     },
     {
@@ -129,11 +114,6 @@
     {
       "id": "RES-028",
       "name": "ФЕЦ „Сливен“ — ПИ 67338.835.78",
-      "reason": "capacity_not_published_or_not_above_1_MW"
-    },
-    {
-      "id": "RES-029",
-      "name": "Вятърен парк „Добруджа 3“ — Тригорци",
       "reason": "capacity_not_published_or_not_above_1_MW"
     },
     {
@@ -168,10 +148,10 @@
     }
   ],
   "counts": {
-    "operating": 544,
-    "construction": 8,
-    "planned": 33
+    "operating": 550,
+    "construction": 11,
+    "planned": 32
   },
   "withoutGeometry": 425,
-  "reconciledAt": "2026-12-31T12:33:43.977933+00:00"
+  "reconciledAt": "2026-12-31T13:17:48.496602+00:00"
 }
