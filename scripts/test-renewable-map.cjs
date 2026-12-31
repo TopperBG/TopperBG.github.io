@@ -27,6 +27,13 @@ async function main(){
   const renderedPriboy=c.projectSource.getFeatures().filter(f=>f.get('data').project.id==='RES-008');
   assert.equal(renderedPriboy.length,11,'All official Priboy/Bornarevo parcels render as project polygons');
   assert(renderedPriboy.every(f=>f.getGeometry().getType()==='Polygon'));
+  const biovet=c.operatingSolarProjects.find(p=>p.id==='SOL-2023-BIOVET-RAZGRAD');
+  assert(c.meetsRenewableMapThreshold(biovet));assert.equal(biovet.bessMw,13.416);assert.equal(biovet.bessMwh,26.832);
+  c.renderParcelRows([{layerType:'solar',project:biovet,parcelRef:'61710.447.47',feature:parcelCache.features['61710.447.47'].feature}]);
+  const renderedBiovet=c.solarSource.getFeatures().filter(f=>f.get('data').project.id===biovet.id);
+  assert.equal(renderedBiovet.length,1);assert.equal(renderedBiovet[0].getGeometry().getType(),'Polygon');
+  assert(renderedBiovet[0].getGeometry().intersectsCoordinate(ol.proj.fromLonLat([biovet.lon,biovet.lat])));
+  assert(!c.projectSource.getFeatures().some(f=>f.get('data').project.id===biovet.id));
   const lozenets=c.cadastralProjects.find(p=>p.id==='RES-WIND-LOZENETS');
   const lozenetsCache=JSON.parse(fs.readFileSync(path.join(root,'map/data/agkk-lozenets-parcels-v1.json')));
   assert.equal(lozenets.parcels.length,80);assert.equal(new Set(lozenets.parcels).size,80);assert.equal(lozenets.mw,640);

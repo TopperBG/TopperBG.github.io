@@ -24,6 +24,23 @@ class InventoryTests(unittest.TestCase):
   self.assertEqual(p['areaDesignationM2'],116311)
   self.assertEqual(p['parcelAreaM2'],2253551)
   self.assertEqual(p['geometryQuality'],'cadastral-parcels')
+ def test_biovet_operating_official_parcel_and_bess_survive_refresh(self):
+  root=Path(__file__).resolve().parents[1]
+  static=json.loads((root/'map/data/agkk-built-vei-cache.json').read_text())
+  parcel=static['features']['61710.447.47']['feature']
+  rows,_=m['embedded']()
+  f=next(f for f in rows if f['id']=='SOL-2023-BIOVET-RAZGRAD')
+  p=f['properties']
+  self.assertEqual((p['status'],p['technology'],p['mw'],p['capacityBasis']),('operating','solar',49.19184,'DC'))
+  self.assertEqual((p['npvuMw'],p['bessMw'],p['bessMwh']),(44.585,13.416,26.832))
+  self.assertEqual(p['geometryRefs'],['61710.447.47'])
+  self.assertEqual(p['parcelAreaM2'],403928)
+  self.assertEqual(f['geometry'],parcel['geometry'])
+  self.assertEqual(p['geometryQuality'],'cadastral-parcels')
+  payload=json.loads((root/'map/data/bg-renewables-cache-v1.geojson').read_text())
+  built=[x for x in payload['features'] if x['id']==f['id']]
+  self.assertEqual(len(built),1)
+  self.assertEqual(built[0]['geometry'],f['geometry'])
  def test_merge_first_record_and_null_geometry(self):
   a=m['feature']({'id':'A','source':'https://example.org/a','name':'A','mw':2})
   b=m['feature']({'id':'B','source':'https://example.org/a','name':'A','mw':2},{'type':'Point','coordinates':[25,42]})

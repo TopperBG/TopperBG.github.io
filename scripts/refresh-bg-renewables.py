@@ -61,6 +61,14 @@ def embedded():
    p=dict(row,technology=row.get('technology') or tech or ('wind' if re.search('вят|ВяЕЦ|ВяЕИ|wind',row['name'],re.I) else 'solar'),status=row.get('status',status),mw=mw,countryCode='BG',geometryQuality=quality,sourceMode='curated',capacityBasis='AC' if 'mwAc' in row else 'DC' if 'mwpDc' in row else 'unspecified')
    if geom and row['id'] in footprints:
     footprint=footprints[row['id']];p['geometrySource']=footprint.get('source',source);p['geometryRef']=footprint.get('parcelRef')
+   if row.get('officialParcelCache'):
+    refs=row['parcels']
+    if len(refs)!=1:raise ValueError('Expected single official built parcel')
+    stored=json.loads((ROOT/'map/data/agkk-built-vei-cache.json').read_text())['features'][refs[0]]
+    parcel=stored['feature'];geom=parcel['geometry']
+    if parcel['properties']['nationalcadastralref']!=refs[0] or geom['type']!='Polygon' or not geom['coordinates'] or any(len(ring)<4 or ring[0]!=ring[-1] for ring in geom['coordinates']):
+     raise ValueError('Invalid official built parcel geometry: '+refs[0])
+    p.update(geometryQuality='cadastral-parcels',geometrySourceMode='agkk',geometryRefs=refs,geometrySource=parcel['properties']['__bgwfGeometrySource'],geometryEvidence=stored['projectEvidence'],geometryCheckedAt=stored['checkedAt'],parcelAreaM2=parcel['properties']['areavalue'],geometryNote='Кадастрална граница на имота; не е контур само на панелите.')
    if row['id']=='RES-008':
     parcel_cache=json.loads((ROOT/'map/data/agkk-built-vei-cache.json').read_text())['features']
     parcels=[parcel_cache[ref]['feature'] for ref in row['parcels']]
