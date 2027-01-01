@@ -39,7 +39,7 @@ window.setupBgwfInterface=function({root,map,setFilterPanelOpen,refreshFilterLay
     const group=document.createElement('div');group.className='bgwf-layer-group';
     const heading=document.createElement('div');heading.className='bgwf-group-title';heading.textContent=title;group.append(heading);
     for(const key of keys){const button=q('[data-layer="'+key+'"]');if(!button)continue;button.querySelector('span:last-child').textContent=names[key];group.append(button);
-      const entry=document.createElement('p'),swatch=button.querySelector('.bgwf-swatch').cloneNode(true);entry.append(swatch,document.createTextNode(names[key]));legendContent.append(entry);
+      const entry=document.createElement('p'),swatch=button.querySelector('.bgwf-swatch').cloneNode(true);entry.dataset.legendLayer=key;entry.append(swatch,document.createTextNode(names[key]));legendContent.append(entry);
     }
     groups.push(group);
   }

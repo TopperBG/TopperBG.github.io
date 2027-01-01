@@ -11,8 +11,8 @@
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/ol@10.10.0/dist/ol.js" as="script" crossorigin="anonymous">
 <link rel="preload" href="./data/bg-renewables-cache-v1.geojson" as="fetch" crossorigin>
 <link rel="preload" href="./data/agkk-renewable-parcels-v1.json" as="fetch" crossorigin>
-<meta name="bgwf-build" content="v0.96.138">
-<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.138</title>
+<meta name="bgwf-build" content="v0.96.139">
+<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.139</title>
 <link rel="canonical" href="https://topperbg.github.io/map/">
 <meta name="description" content="Интерактивен атлас на енергията, територията и природните рискове в България.">
 <meta property="og:type" content="website">
@@ -1654,10 +1654,10 @@ if(['1','true','on'].includes(new URLSearchParams(location.search).get('natura')
 <link rel="icon" type="image/svg+xml" href="/energokarta-favicon.svg">
 <link rel="alternate icon" href="/energokarta-favicon.svg">
 <link rel="apple-touch-icon" href="/energokarta-favicon.svg">
-<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.138">
+<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.139">
 <script src="./assets/renewable-freshness.js"></script>
 <script src="./assets/map-notes.js?v=3"></script>
-<script src="./assets/map-interface.js?v=0.96.138"></script>
+<script src="./assets/map-interface.js?v=0.96.139"></script>
 </head>
 <body>
 <div id="bg-wildfires-map" class="is-filter-collapsed" aria-label="ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове">
@@ -1668,7 +1668,7 @@ if(['1','true','on'].includes(new URLSearchParams(location.search).get('natura')
   </header>
 <div class="card bgwf-floating-controls" aria-label="Плаващи филтри на картата">
     <div class="bgwf-mobile-filter-head">
-      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.138</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
+      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.139</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
       <button type="button" class="bgwf-info-button bgwf-compact-info-button" data-compact-info title="Методика и източници" aria-label="Отвори Методика и източници">Info</button>
     </div>
     <span class="bgwf-filter-coach" data-filter-coach hidden></span>
@@ -4906,7 +4906,7 @@ const debugStatus = root.querySelector('[data-debug-status]');
 const debugJson = root.querySelector('[data-debug-json]');
 if (debugPanel) debugPanel.hidden = !DEBUG_ENABLED;
 const debugState = {
-  version:'0.96.138', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
+  version:'0.96.139', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
   events:[], errors:[], warnings:[], timings:{}, network:{}, renderCount:0,
   layerCounts:{}, selfTests:[], selfTestSummary:null, homeResolution:null, currentScale:null,
   environment:{
@@ -4951,7 +4951,7 @@ function snapshotDebug() {
 window.bgwfDebugReport = snapshotDebug;
 window.bgwfDebugDownload = function() {
   const blob=new Blob([JSON.stringify(snapshotDebug(),null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.138-debug-report.json';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.139-debug-report.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 root.querySelector('[data-debug-download]')?.addEventListener('click',()=>window.bgwfDebugDownload());
@@ -6324,7 +6324,8 @@ mapShareMenu.hidden=true;
 mapShareMenu.innerHTML='<button type="button" data-action="land">История на земята · ФЕЦ</button><button type="button" data-action="note">Нова бележка</button><button type="button" data-action="share">Сподели този изглед</button><button type="button" data-action="gmaps">Отвори в Google Maps</button><button type="button" data-action="ortho">Исторически Ортофото · АГКК</button><button type="button" data-action="history">Исторически снимки</button>';
 root.appendChild(mapShareMenu);
 // Agricultural layer: data requests only when visible or history is explicitly requested.
-let fieldsAvailable=true, fieldsManifest=null, fieldRequest, nationalRequest;
+let fieldsAvailable=false, fieldsAvailabilityKnown=false, fieldsAvailabilityCheck=null, fieldsManifest=null, fieldRequest, nationalRequest;
+const initialFieldsRequested=!!layerVisibility.fields;layerVisibility.fields=false;
 const fieldSource=new VectorSource(),cutSource=new VectorSource();
 const fieldsStatus=document.createElement('div');
 fieldsStatus.className='bgwf-overlap-indicator';fieldsStatus.dataset.fieldsOverlap='';fieldsStatus.setAttribute('role','status');
@@ -6393,18 +6394,28 @@ function toggleFields(on){
 }
 solarLayer.on('change:visible',()=>toggleFields(layerVisibility.fields));
 function setFieldsAvailability(enabled){
-  fieldsAvailable=enabled;
-  if(!enabled)layerVisibility.fields=false;
-  toggleFields(layerVisibility.fields);
+  const requested=fieldsAvailabilityKnown?layerVisibility.fields:initialFieldsRequested;
+  fieldsAvailabilityKnown=true;fieldsAvailable=enabled;
+  toggleFields(enabled&&requested);
   updateCompactFilterSummary();scheduleUrlSync();
 }
-async function checkFieldsAvailability(){
-  try{
-    const r=await fetch('https://raw.githubusercontent.com/TopperBG/TopperBG.github.io/main/map/data/layer-availability.json',{cache:'no-store',signal:AbortSignal.timeout(5000)});
-    if(!r.ok)throw Error(r.status);
-    const d=await r.json();if(typeof d.fields!=='boolean')throw Error('Invalid settings');
-    try{localStorage.setItem('atlas-fields-available',String(d.fields))}catch{}setFieldsAvailability(d.fields);
-  }catch{let enabled=true;try{enabled=localStorage.getItem('atlas-fields-available')!=='false'}catch{}setFieldsAvailability(enabled)}
+function checkFieldsAvailability(){
+  if(fieldsAvailabilityCheck)return fieldsAvailabilityCheck;
+  fieldsAvailabilityCheck=(async()=>{
+    let enabled;
+    try{
+      const response=await fetch('https://api.github.com/repos/TopperBG/TopperBG.github.io/contents/map/data/layer-availability.json?ref=main&check='+Math.floor(Date.now()/15000),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store',signal:AbortSignal.timeout(6000)});
+      if(response.ok){const d=await response.json();if(typeof d.fields==='boolean')enabled=d.fields;}
+    }catch{}
+    if(typeof enabled!=='boolean')try{
+      const response=await fetch('https://raw.githubusercontent.com/TopperBG/TopperBG.github.io/main/map/data/layer-availability.json?check='+Math.floor(Date.now()/15000),{cache:'no-store',signal:AbortSignal.timeout(5000)});
+      if(response.ok){const d=await response.json();if(typeof d.fields==='boolean')enabled=d.fields;}
+    }catch{}
+    if(typeof enabled==='boolean'){try{localStorage.setItem('atlas-fields-available',String(enabled))}catch{}}
+    else{try{enabled=localStorage.getItem('atlas-fields-available')==='true'}catch{enabled=false}}
+    setFieldsAvailability(enabled);
+  })().finally(()=>{fieldsAvailabilityCheck=null});
+  return fieldsAvailabilityCheck;
 }
 async function landHistory(point){
   const xy=fromLonLat(point);
@@ -8828,7 +8839,7 @@ setLayerLoadState('wind','ready');setLayerLoadState('future','ready');
 void loadRenewableCache();
 
 // Keep the existing map/data engine and wire the responsive interface once.
-void checkFieldsAvailability();
+syncFields();void checkFieldsAvailability();
 window.addEventListener('focus',()=>void checkFieldsAvailability());
 setInterval(()=>{if(!document.hidden)void checkFieldsAvailability()},300000);
 const closeSearchPanel=window.setupBgwfInterface({root,map,setFilterPanelOpen,refreshFilterLayout,openAndFocusMethods,

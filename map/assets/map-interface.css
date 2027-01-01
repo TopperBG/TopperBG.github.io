@@ -240,3 +240,5 @@ html,body{margin:0!important;padding:0!important;width:100%;height:100%;overflow
 #bg-wildfires-map .bgwf-note-icons svg{width:18px;height:18px}
 #bg-wildfires-map .bgwf-note-icons button:hover{background:#f1eafe}
 @media(max-width:700px){#bg-wildfires-map .bgwf-notes-panel .bgwf-note-icons button{width:44px;height:44px}}
+
+#bg-wildfires-map .bgwf-layer-controls .bgwf-layer-toggle[hidden],#bg-wildfires-map [data-fields-overlap][hidden],#bg-wildfires-map:has([data-layer='fields'][hidden]) [data-legend-layer='fields']{display:none!important}
