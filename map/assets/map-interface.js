@@ -33,9 +33,9 @@ window.setupBgwfInterface=function({root,map,setFilterPanelOpen,refreshFilterLay
     tabs.append(tab);
   }
   const controls=q('.bgwf-layer-controls'),hint=q('[data-industry-legend]');
-  const names={solar:'Фотоволтаици',projects:'Планирани · ПУП/ПИ',wind:'Вятърни турбини',foreign:'ВЕИ в съседни държави',natura:'Natura 2000',future:'Зони RED III',epm:'Електропреносна мрежа',industry:'Мини и хвостохранилища'};
+  const names={solar:'Фотоволтаици',projects:'Планирани · ПУП/ПИ',wind:'Вятърни турбини',foreign:'ВЕИ в съседни държави',natura:'Natura 2000',protected:'Защитени територии',future:'Зони RED III',epm:'Електропреносна мрежа',industry:'Мини и хвостохранилища'};
   const groups=[];
-  for(const [title,keys] of [['ЕНЕРГИЯ',['solar','projects','wind','foreign']],['ТЕРИТОРИЯ',['natura','future','epm','industry']]]){
+  for(const [title,keys] of [['ЕНЕРГИЯ',['solar','projects','wind','foreign']],['ТЕРИТОРИЯ',['natura','protected','future','epm','industry']]]){
     const group=document.createElement('div');group.className='bgwf-layer-group';
     const heading=document.createElement('div');heading.className='bgwf-group-title';heading.textContent=title;group.append(heading);
     for(const key of keys){const button=q('[data-layer="'+key+'"]');if(!button)continue;button.querySelector('span:last-child').textContent=names[key];group.append(button);
