@@ -33,9 +33,9 @@ window.setupBgwfInterface=function({root,map,setFilterPanelOpen,refreshFilterLay
     tabs.append(tab);
   }
   const controls=q('.bgwf-layer-controls'),hint=q('[data-industry-legend]');
-  const names={solar:'Фотоволтаици',projects:'Планирани · ПУП/ПИ',wind:'Вятърни турбини',foreign:'ВЕИ в съседни държави',natura:'Natura 2000',protected:'Защитени територии',future:'Зони RED III',epm:'Електропреносна мрежа',industry:'Мини и хвостохранилища'};
+  const names={solar:'Фотоволтаици',projects:'Планирани · ПУП/ПИ',wind:'Вятърни турбини',foreign:'ВЕИ в съседни държави',fields:'Земеделски земи',natura:'Natura 2000',protected:'Защитени територии',future:'Зони RED III',epm:'Електропреносна мрежа',industry:'Мини и хвостохранилища'};
   const groups=[];
-  for(const [title,keys] of [['ЕНЕРГИЯ',['solar','projects','wind','foreign']],['ТЕРИТОРИЯ',['natura','protected','future','epm','industry']]]){
+  for(const [title,keys] of [['ЕНЕРГИЯ',['solar','projects','wind','foreign']],['ТЕРИТОРИЯ',['natura','protected','fields','future','epm','industry']]]){
     const group=document.createElement('div');group.className='bgwf-layer-group';
     const heading=document.createElement('div');heading.className='bgwf-group-title';heading.textContent=title;group.append(heading);
     for(const key of keys){const button=q('[data-layer="'+key+'"]');if(!button)continue;button.querySelector('span:last-child').textContent=names[key];group.append(button);
@@ -55,7 +55,7 @@ window.setupBgwfInterface=function({root,map,setFilterPanelOpen,refreshFilterLay
   for(const button of fireStrip.querySelectorAll('.bgwf-legend [data-year]')){const label=document.createElement('span'),dot=document.createElement('i');dot.style.background=button.style.getPropertyValue('--bgwf-filter-color');label.append(dot,document.createTextNode(button.dataset.year));yearKeys.append(label);}legendContent.append(yearKeys);
   const legendNote=document.createElement('p');legendNote.className='bgwf-legend-note';legendNote.textContent='Цветовете обозначават тематичните слоеве. Полигоните показват наличните контури, а точковите маркери — местоположение. Годините управляват само историческите пожари.';legendContent.append(legendNote);
   layerContent.append(layerStrip,fireStrip);
-  const stats=document.createElement('details');stats.className='bgwf-panel-stats';stats.open=true;stats.innerHTML='<summary>Площи и статистика</summary>';stats.append(q('.bgwf-status-row'),q('[data-natura-overlap]'),q('[data-territory-scale-bars]'));
+  const stats=document.createElement('details');stats.className='bgwf-panel-stats';stats.open=true;stats.innerHTML='<summary>Площи и статистика</summary>';stats.append(q('.bgwf-status-row'),q('[data-natura-overlap]'),q('[data-fields-overlap]'),q('[data-territory-scale-bars]'));
   body.prepend(tabs,layerContent,legendContent);body.append(stats);
   const version=q('.bgwf-filter-version');version.setAttribute('aria-label','Версия на картата');tabs.append(version);
 

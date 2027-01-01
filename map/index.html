@@ -11,8 +11,8 @@
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/ol@10.10.0/dist/ol.js" as="script" crossorigin="anonymous">
 <link rel="preload" href="./data/bg-renewables-cache-v1.geojson" as="fetch" crossorigin>
 <link rel="preload" href="./data/agkk-renewable-parcels-v1.json" as="fetch" crossorigin>
-<meta name="bgwf-build" content="v0.96.134">
-<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.134</title>
+<meta name="bgwf-build" content="v0.96.135">
+<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.135</title>
 <link rel="canonical" href="https://topperbg.github.io/map/">
 <meta name="description" content="Интерактивен атлас на енергията, територията и природните рискове в България.">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
 <script>
 /* Compact, versioned, self-contained map links. No server-side storage. */
 (() => {
-  const keys=['solar','wind','pup','red','natura','industry','foreign','epm','kkkr','s3','protected'];
+  const keys=['solar','wind','pup','red','natura','industry','foreign','epm','kkkr','s3','protected','fields'];
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
   const b64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
@@ -1654,10 +1654,10 @@ if(['1','true','on'].includes(new URLSearchParams(location.search).get('natura')
 <link rel="icon" type="image/svg+xml" href="/energokarta-favicon.svg">
 <link rel="alternate icon" href="/energokarta-favicon.svg">
 <link rel="apple-touch-icon" href="/energokarta-favicon.svg">
-<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.134">
+<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.135">
 <script src="./assets/renewable-freshness.js"></script>
 <script src="./assets/map-notes.js?v=3"></script>
-<script src="./assets/map-interface.js?v=0.96.134"></script>
+<script src="./assets/map-interface.js?v=0.96.135"></script>
 </head>
 <body>
 <div id="bg-wildfires-map" class="is-filter-collapsed" aria-label="ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове">
@@ -1668,7 +1668,7 @@ if(['1','true','on'].includes(new URLSearchParams(location.search).get('natura')
   </header>
 <div class="card bgwf-floating-controls" aria-label="Плаващи филтри на картата">
     <div class="bgwf-mobile-filter-head">
-      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.134</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
+      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.135</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
       <button type="button" class="bgwf-info-button bgwf-compact-info-button" data-compact-info title="Методика и източници" aria-label="Отвори Методика и източници">Info</button>
     </div>
     <span class="bgwf-filter-coach" data-filter-coach hidden></span>
@@ -4906,7 +4906,7 @@ const debugStatus = root.querySelector('[data-debug-status]');
 const debugJson = root.querySelector('[data-debug-json]');
 if (debugPanel) debugPanel.hidden = !DEBUG_ENABLED;
 const debugState = {
-  version:'0.96.134', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
+  version:'0.96.135', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
   events:[], errors:[], warnings:[], timings:{}, network:{}, renderCount:0,
   layerCounts:{}, selfTests:[], selfTestSummary:null, homeResolution:null, currentScale:null,
   environment:{
@@ -4951,7 +4951,7 @@ function snapshotDebug() {
 window.bgwfDebugReport = snapshotDebug;
 window.bgwfDebugDownload = function() {
   const blob=new Blob([JSON.stringify(snapshotDebug(),null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.134-debug-report.json';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.135-debug-report.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 root.querySelector('[data-debug-download]')?.addEventListener('click',()=>window.bgwfDebugDownload());
@@ -5270,7 +5270,7 @@ function selectedFireYearList(){return activeYears===null?[...years]:[...activeY
 let activeProvinceCode=null;
 let selectedFeature=null;
 let selectedFireId=null;
-const layerVisibility={solar:parseBoolParam('solar',true),wind:parseBoolParam('wind',false),projects:parseBoolParam('pup',true),future:parseBoolParam('red',false),natura:parseBoolParam('natura',false),protected:parseBoolParam('natura',false)||parseBoolParam('protected',false),industry:parseBoolParam('industry',false),foreign:parseBoolParam('foreign',false),epm:parseBoolParam('epm',false),kkkr:parseBoolParam('kkkr',false),live:false};
+const layerVisibility={fields:parseBoolParam('fields',false),solar:parseBoolParam('solar',true),wind:parseBoolParam('wind',false),projects:parseBoolParam('pup',true),future:parseBoolParam('red',false),natura:parseBoolParam('natura',false),protected:parseBoolParam('natura',false)||parseBoolParam('protected',false),industry:parseBoolParam('industry',false),foreign:parseBoolParam('foreign',false),epm:parseBoolParam('epm',false),kkkr:parseBoolParam('kkkr',false),live:false};
 let urlStateReady=false,urlSyncTimer=0,homeResolution=null;
 function currentScale(){const r=view?.getResolution();return homeResolution&&r?homeResolution/r:1;}
 function formatZoomFactor(scale){
@@ -5301,6 +5301,7 @@ function buildUrlParams(){
   p.set('foreign',layerVisibility.foreign?'1':'0');
   p.set('epm',layerVisibility.epm?'1':'0');
   p.set('kkkr',layerVisibility.kkkr?'1':'0');
+  p.set('fields',layerVisibility.fields?'1':'0');
   p.delete('s3'); // Sentinel-3 is retired; old links must not reactivate it.
 
   const c=currentMapCenterLonLat();
@@ -6320,45 +6321,91 @@ async function shareCurrentMap(){
 const mapShareMenu=document.createElement('div');
 mapShareMenu.className='bgwf-map-share-menu';
 mapShareMenu.hidden=true;
-mapShareMenu.innerHTML='<button type="button" data-action="land">История на земята · ФЕЦ</button><button type="button" data-action="fields">ДФЗ</button><button type="button" data-action="note">Нова бележка</button><button type="button" data-action="share">Сподели този изглед</button><button type="button" data-action="gmaps">Отвори в Google Maps</button><button type="button" data-action="ortho">Исторически Ортофото · АГКК</button><button type="button" data-action="history">Исторически снимки</button>';
+mapShareMenu.innerHTML='<button type="button" data-action="land">История на земята · ФЕЦ</button><button type="button" data-action="note">Нова бележка</button><button type="button" data-action="share">Сподели този изглед</button><button type="button" data-action="gmaps">Отвори в Google Maps</button><button type="button" data-action="ortho">Исторически Ортофото · АГКК</button><button type="button" data-action="history">Исторически снимки</button>';
 root.appendChild(mapShareMenu);
-// Snapshot 0.96.133. Keep both data files off the initial load path.
-const landMenu = mapShareMenu.querySelector('[data-action="fields"]');
-let fieldsEnabled=false, fieldRequest;
-const fieldSource=new VectorSource(), cutSource=new VectorSource();
+// Agricultural layer: data requests only when visible or history is explicitly requested.
+let fieldsAvailable=true, fieldsManifest=null, fieldRequest, nationalRequest;
+const fieldSource=new VectorSource(),cutSource=new VectorSource();
+const fieldsStatus=document.createElement('div');
+fieldsStatus.className='bgwf-overlap-indicator';fieldsStatus.dataset.fieldsOverlap='';fieldsStatus.setAttribute('role','status');
+root.querySelector('[data-natura-overlap]').after(fieldsStatus);
 function fieldOverlay(source,color,zIndex){
   const layer=new VectorLayer({source,zIndex,visible:false,style:new ol.style.Style({
-    fill:new ol.style.Fill({color:color+'55'}),stroke:new ol.style.Stroke({color,width:2})
+    fill:new ol.style.Fill({color:color+'55'}),stroke:new ol.style.Stroke({color,width:1.6})
   })});
-  map.addLayer(layer);
-  return layer;
+  map.addLayer(layer);return layer;
 }
-const fieldsLayer=fieldOverlay(fieldSource,'#46bc58',7);
-const cutsLayer=fieldOverlay(cutSource,'#ff3427',8);
+const fieldsLayer=fieldOverlay(fieldSource,'#46bc58',4.6),cutsLayer=fieldOverlay(cutSource,'#ff3427',11);
+const coarseFields=new ol.layer.Image({source:new ol.source.ImageStatic({url:'./data/dfz-2025-overview.png',imageExtent:[2488960.079,5051415.549,3184120.079,5497995.549],attributions:'ДФЗ 2025 · CC BY 4.0'}),zIndex:4.4,opacity:.75,visible:false});
+map.addLayer(coarseFields);
+let overviewLayer,detailFieldsLayer,fieldsError='',cutsReady=false;
+const cacheBase='https://raw.githubusercontent.com/TopperBG/TopperBG.github.io/dfz-tiles-2025/';
+const fieldsActive=()=>fieldsAvailable&&layerVisibility.fields;
+const fieldIntersectionActive=()=>fieldsActive()&&layerVisibility.solar;
 function syncFields(){
-  fieldsLayer.setVisible(fieldsEnabled);
-  cutsLayer.setVisible(fieldsEnabled && solarLayer.getVisible());
-  landMenu.textContent=(fieldsEnabled?'Изключи':'Включи')+' · ДФЗ 2025 при ФЕЦ';
+  coarseFields.setVisible(fieldsActive()&&!fieldsManifest);
+  fieldsLayer.setVisible(fieldsActive()&&!fieldsManifest);
+  overviewLayer?.setVisible(fieldsActive());detailFieldsLayer?.setVisible(fieldsActive());
+  cutsLayer.setVisible(fieldIntersectionActive()&&cutsReady);
+  const control=root.querySelector('[data-layer="fields"]');
+  if(control){control.hidden=!fieldsAvailable;control.setAttribute('aria-pressed',String(fieldsActive()));}
+  const text=[];
+  if(fieldsActive()){
+    text.push(fieldsManifest?'ДФЗ 2025 · '+fieldsManifest.count.toLocaleString('bg-BG')+' заявени парцела · приближи за точни контури':fieldsError||'ДФЗ 2025 · зареждане на националния кеш…');
+    if(fieldIntersectionActive())text.push(cutsReady?'ФЕЦ ∩ земеделски земи: 407,87 дка · 101 парцела · снимка ФЕЦ v0.96.132':'ФЕЦ ∩ земеделски земи: зареждане…');
+  }
+  fieldsStatus.textContent=text.join(' | ');fieldsStatus.hidden=!fieldsActive();
 }
-solarLayer.on('change:visible',syncFields);
 async function landData(name){
   const response=await fetch('./data/'+name+'-132.json');
-  if(!response.ok)throw Error(response.status);
-  return response.json();
+  if(!response.ok)throw Error(response.status);return response.json();
 }
 function loadFields(){
   return fieldRequest??=landData('fields').then(data=>{
     const features=new ol.format.GeoJSON().readFeatures(data,{featureProjection:'EPSG:3857'});
     fieldSource.addFeatures(features.filter(f=>!f.get('cut')));
     cutSource.addFeatures(features.filter(f=>f.get('cut')));
+    cutsReady=true;syncFields();
   }).catch(e=>{fieldRequest=null;throw e});
 }
-function toggleFields(on){
-  fieldsEnabled=on;
-  syncFields();
-  if(on)loadFields().catch(()=>{toggleFields(false);alert('ДФЗ не се зареди. Опитайте отново.')});
+function loadNationalFields(){
+  return nationalRequest??=fetch(cacheBase+'manifest.json',{signal:AbortSignal.timeout(12000)}).then(async response=>{
+    if(!response.ok)throw Error(response.status);
+    const m=await response.json();
+    if(m.year!==2025||m.count!==1122752||!m.overview?.length||!m.vector?.length)throw Error('Непълен кеш');
+    const tileUrl=(type,ext,keys)=>{const index=new Set(keys);return coord=>{
+      if(!coord)return undefined;const path=coord.join('/');
+      return index.has(path)?cacheBase+type+'/'+path+ext:undefined;
+    }};
+    const imageSource=new ol.source.XYZ({maxZoom:10,wrapX:false,tileUrlFunction:tileUrl('overview','.png',m.overview),attributions:'ДФЗ 2025 · CC BY 4.0'});
+    const vectorSource=new ol.source.VectorTile({format:new ol.format.MVT({featureClass:ol.Feature}),minZoom:11,maxZoom:13,wrapX:false,tileUrlFunction:tileUrl('vector','.pbf',m.vector),attributions:'ДФЗ 2025 · CC BY 4.0'});
+    const error=()=>{fieldsError='Проблем с плочка на ДФЗ · приближи или презареди';if(fieldsActive())fieldsStatus.textContent=fieldsError};
+    imageSource.on('tileloaderror',error);vectorSource.on('tileloaderror',error);
+    overviewLayer=new ol.layer.Tile({source:imageSource,zIndex:4.5,maxZoom:11,opacity:.75,visible:false});
+    detailFieldsLayer=new ol.layer.VectorTile({source:vectorSource,zIndex:4.6,minZoom:11,visible:false,style:new ol.style.Style({fill:new ol.style.Fill({color:'#46bc5845'}),stroke:new ol.style.Stroke({color:'#46bc58',width:1})})});
+    map.addLayer(overviewLayer);map.addLayer(detailFieldsLayer);fieldsManifest=m;syncFields();
+  }).catch(e=>{nationalRequest=null;fieldsError='ДФЗ 2025 · национален обзор от 1 122 752 парцела (180 м) · точните национални контури се подготвят; 101 парцела при ФЕЦ са налични';syncFields();return loadFields()});
 }
-toggleFields(urlParams.get('fields')==='1');
+function toggleFields(on){
+  layerVisibility.fields=fieldsAvailable&&on;syncFields();
+  if(fieldsActive())void loadNationalFields().catch(()=>{fieldsError='Грешка при зареждане на ДФЗ';syncFields()});
+  if(fieldIntersectionActive())void loadFields().catch(()=>{fieldsStatus.textContent='Грешка при зареждане на сечението'});
+}
+solarLayer.on('change:visible',()=>toggleFields(layerVisibility.fields));
+function setFieldsAvailability(enabled){
+  fieldsAvailable=enabled;
+  if(!enabled)layerVisibility.fields=false;
+  toggleFields(layerVisibility.fields);
+  updateCompactFilterSummary();scheduleUrlSync();
+}
+async function checkFieldsAvailability(){
+  try{
+    const r=await fetch('./data/layer-availability.json',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    if(!r.ok)throw Error(r.status);
+    const d=await r.json();if(typeof d.fields!=='boolean')throw Error('Invalid settings');
+    try{localStorage.setItem('atlas-fields-available',String(d.fields))}catch{}setFieldsAvailability(d.fields);
+  }catch{let enabled=true;try{enabled=localStorage.getItem('atlas-fields-available')!=='false'}catch{}setFieldsAvailability(enabled)}
+}
 async function landHistory(point){
   const xy=fromLonLat(point);
   const dialog=document.createElement('dialog');
@@ -6404,7 +6451,44 @@ async function landHistory(point){
     }else line('Собственик при продажбата · непотвърден. Продажба и цел за ФЕЦ · без документални данни.');
     line('България · снимка v0.96.132 · '+fmt(data.summary[4])+' дка с клас обработваеми и през двете години в контури на ФЕЦ с година след 2021. Без повторно броене.');
     line('© ESA WorldCover 2020/2021, CC BY 4.0 · клас 40, ~10 м. Оценка по земно покритие, без доказателство за сеитба или причинена загуба.');
-    line('ДФЗ · CC BY 4.0 · само 101 заявени парцела със сечение ≥1 м² с контур на ФЕЦ. Зелено — парцели, червено — сечения при включени ФЕЦ (407,87 дка общо).');
+    line('ДФЗ 2025 · CC BY 4.0 · сечения по снимка ФЕЦ v0.96.132.');
+    const clicked=map.getPixelFromCoordinate(xy);
+    const detailed=fieldsActive()&&detailFieldsLayer?.getVisible()&&view.getZoom()>11?map.forEachFeatureAtPixel(clicked,(f,l)=>l===detailFieldsLayer?f:undefined,{hitTolerance:0}):null;
+    if(detailed)line('ДФЗ 2025 · №'+detailed.get('FID')+' · '+detailed.get('CROP_NAME')+' (граници в плочката).');
+    const parcelFeature=kkkrSource.getFeaturesAtCoordinate(xy)[0];
+    const solarFeature=[...solarSource.getFeaturesAtCoordinate(xy),...renewableCacheSource.getFeaturesAtCoordinate(xy)].find(f=>f.getGeometry()?.getType().includes('Polygon')&&f.get('data')?.project?.technology!=='wind');
+    const targetGeometry=parcelFeature?.getGeometry()||solarFeature?.getGeometry();
+    const points=[point];
+    if(targetGeometry?.intersectsCoordinate(xy)){
+      const [x0,y0,x1,y1]=targetGeometry.getExtent();
+      if(x1-x0<2800&&y1-y0<2800)for(let i=1;i<=5;i++)for(let j=1;j<=5;j++){
+        const p=[x0+(x1-x0)*i/6,y0+(y1-y0)*j/6];
+        if(targetGeometry.intersectsCoordinate(p))points.push(toLonLat(p));
+      }
+    }
+    const exactParcel=parcelFeature?.get('parcelRef')||solarFeature?.get('data')?.parcelRef;
+    if(exactParcel)line('Кадастрален идентификатор за справка: '+exactParcel);
+    const a=dialog.querySelector('a');
+    if(exactParcel){const copy=document.createElement('button');copy.textContent='Копирай ПИ '+exactParcel;copy.onclick=()=>navigator.clipboard.writeText(exactParcel);a.before(copy);}
+    line('Sentinel-2 NDVI · април–септември · '+points.length+' пробни точки '+(points.length>1?'в избран контур':'около избраната позиция')+'. Изчислява се при поискване; растителност ≠ доказана сеитба.');
+    const form=document.createElement('div'),select=document.createElement('select'),run=document.createElement('button'),result=document.createElement('div');
+    for(let y=new Date().getFullYear()-1;y>=2017;y--){const o=document.createElement('option');o.value=y;o.textContent=y;select.append(o)}
+    run.textContent='Изчисли годишен NDVI';form.append(select,run,result);body.append(form);
+    const controller=new AbortController();dialog.addEventListener('close',()=>controller.abort(),{once:true});
+    run.onclick=async()=>{
+      run.disabled=true;const yr=+select.value;result.textContent='Зареждане…';
+      try{
+        const {annualNDVI}=await import('./assets/ndvi.js');
+        const rows=await annualNDVI(yr,points,m=>result.textContent='Година '+yr+' · месец '+m+' от 9…',controller.signal);
+        result.replaceChildren();const valid=rows.filter(r=>Number.isFinite(r.ndvi));
+        const append=t=>{const p=document.createElement('p');p.textContent=t;result.append(p)};
+        append(yr+' · чисти наблюдения '+valid.length+'/6');
+        for(const row of rows)append(row.month+'. '+(Number.isFinite(row.ndvi)?row.date+' · NDVI '+row.ndvi.toFixed(3)+' · '+row.valid+'/'+row.total+' пиксела':row.status));
+        if(valid.length>=3){const v=valid.map(r=>r.ndvi);append('Средна от наблюденията: '+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(3)+' · амплитуда '+(Math.max(...v)-Math.min(...v)).toFixed(3))}
+        else append('Недостатъчно наблюдения за годишна оценка.');
+      }catch(e){result.textContent='NDVI: '+e.message}finally{run.disabled=false}
+    };
+
   }catch{body.textContent='Грешка при зареждането на историята. Опитайте отново.'}
 }
 
@@ -6415,7 +6499,7 @@ mapShareMenu.addEventListener('click',async e=>{
   const action=btn.dataset.action;
   mapShareMenu.hidden=true;
   if(action==='land'&&mapContextLonLat)return landHistory(mapContextLonLat);
-  if(action==='fields')return toggleFields(!fieldsEnabled);
+  
   if(action==='note'&&mapContextLonLat){notesController?.createAt(mapContextLonLat,mapContextObjectName);return;}
   if(action==='share'){
     await shareCurrentMap();
@@ -7996,7 +8080,7 @@ function activeLayerIndicators(){
   }
   for(const [key,label,color] of [
     ['projects','ПУП/ПИ','#2563eb'],['future','RED III','#2f9e44'],
-    ['natura','Natura 2000','#0f766e'],['protected','Защитени територии','#7e22ce'],['industry','ТЕЦ/мини','#4b5563'],
+    ['fields','Земеделски земи','#46bc58'],['natura','Natura 2000','#0f766e'],['protected','Защитени територии','#7e22ce'],['industry','ТЕЦ/мини','#4b5563'],
     ['foreign','Чужди ВЕИ','#db2777'],['epm','ЕПМ','#e11d48'],['kkkr','КККР','#a16207']
   ])if(layerVisibility[key])items.push({key,label,color,description:label});
   if(!fireYearsHidden()){
@@ -8244,16 +8328,18 @@ const configs=[
   ['future','RED III','#2f9e44','RED III — приоритетни зони по Директивата за възобновяема енергия. Приоритетна зона ≠ одобрен проект ≠ засегнат имот ≠ отчуждена земя.'],
   ['foreign','Foreign','#db2777','Foreign — установими действащи, в строеж и планирани соларни/вятърни ВЕИ с мощност ≥10 MW в съседните държави. Обектите над 50 MW са визуално подчертани; точен полигон не е задължителен.'],
   ['protected','Защитени територии','#7e22ce','Паркове, резервати, защитени местности и природни забележителности. Данни: МОСВ; препратки към регистъра на ИАОС.'],
+  ['fields','Земеделски земи','#46bc58','ДФЗ 2025 · декларирани култури и граници. Сечения при включени ФЕЦ.'],
   ['natura','Натура 2000','#0f766e','Натура 2000 — официални защитени зони за птици и местообитания по данни на МОСВ.'],
   ['epm','HV','#e11d48','HV — High Voltage / високоволтова електропреносна мрежа. Показва индикативни OSM трасета 110/220/400 kV; свободният капацитет се потвърждава отделно.'],
   ['industry','ТЕЦ/мини','#4b5563',`ТЕЦ/мини — топлоелектрически централи, мини, кариери, хвостохранилища, разработени площи и налични концесионни граници. НСИ: нарушена територия ${NSI_DISTURBED_LAND_2025.dka.toLocaleString('bg-BG')} дка към ${NSI_DISTURBED_LAND_2025.asOf}.`]
 ];
 configs.forEach(([key,label,color,help])=>{
-  const parent=['foreign','natura','protected','epm','industry'].includes(key)?layerRow2:layerRow1;
+  const parent=['foreign','natura','protected','epm','industry','fields'].includes(key)?layerRow2:layerRow1;
   createButton(parent,{className:'bgwf-layer-toggle',text:label,layer:key,color,pressed:layerVisibility[key],help,onClick:async function(){
     layerVisibility[key]=!layerVisibility[key];this.setAttribute('aria-pressed',String(layerVisibility[key]));
     updateCompactFilterSummary();
     if(key==='solar')solarLayer.setVisible(layerVisibility.solar);
+    if(key==='fields')toggleFields(layerVisibility.fields);
     if(key==='wind')windLayer.setVisible(layerVisibility.wind);
     if(key==='projects')projectLayer.setVisible(layerVisibility.projects);
     if(key==='future')redLayer.setVisible(layerVisibility.future);
@@ -8742,6 +8828,9 @@ setLayerLoadState('wind','ready');setLayerLoadState('future','ready');
 void loadRenewableCache();
 
 // Keep the existing map/data engine and wire the responsive interface once.
+void checkFieldsAvailability();
+window.addEventListener('focus',()=>void checkFieldsAvailability());
+setInterval(()=>{if(!document.hidden)void checkFieldsAvailability()},300000);
 const closeSearchPanel=window.setupBgwfInterface({root,map,setFilterPanelOpen,refreshFilterLayout,openAndFocusMethods,
   activeLayerCount:()=>Object.entries(layerVisibility).filter(([key,on])=>key!=='live'&&on).length+(fireYearsHidden()?0:1)});
 
