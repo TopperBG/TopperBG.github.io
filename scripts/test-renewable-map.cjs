@@ -22,7 +22,7 @@ async function main(){
   const priboyRows=priboy.parcels.map(parcelRef=>({layerType:'projects',project:priboy,parcelRef,feature:parcelCache.features[parcelRef].feature}));
   assert.equal(priboyRows.length,11);
   Object.assign(c,{debugState:{layerCounts:{}},veiDbgStage(){},updateLayerStatus(){},Feature:ol.Feature,Point:ol.geom.Point,CircleGeom:ol.geom.Circle,fromLonLat:ol.proj.fromLonLat});
-  vm.runInContext(html.slice(html.indexOf('function renderParcelRows(loaded){'),html.indexOf('async function fetchRowsInBatches')),c);
+  vm.runInContext(html.slice(html.indexOf('let pendingParcelRender='),html.indexOf('async function fetchRowsInBatches')),c);
   c.renderParcelRows(priboyRows);
   const renderedPriboy=c.projectSource.getFeatures().filter(f=>f.get('data').project.id==='RES-008');
   assert.equal(renderedPriboy.length,11,'All official Priboy/Bornarevo parcels render as project polygons');

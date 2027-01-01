@@ -39,7 +39,13 @@ def main():
     target = pathlib.Path(__file__).resolve().parents[1] / 'map/data/protected-areas-bg-v1.geojson'
     temporary = target.with_suffix('.tmp')
     temporary.write_text(json.dumps(output, ensure_ascii=False, separators=(',', ':')) + '\n')
+    from pack_protected import pack
+    packed = target.with_suffix('.bin')
+    staged = target.with_suffix('.bin.tmp')
+    staged.write_bytes(pack(output))
     temporary.replace(target)
+    staged.replace(packed)
+    print(f'Commit both {target.name} and {packed.name}')
     print(f'Cached {len(features)} territories ({target.stat().st_size:,} bytes)')
 
 if __name__ == '__main__':

@@ -6,8 +6,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5f7fa">
-<meta name="bgwf-build" content="v0.96.128">
-<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.128</title>
+<link rel="preconnect" href="https://services.arcgisonline.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/ol@10.10.0/dist/ol.js" as="script" crossorigin="anonymous">
+<link rel="preload" href="./data/bg-renewables-cache-v1.geojson" as="fetch" crossorigin>
+<link rel="preload" href="./data/agkk-renewable-parcels-v1.json" as="fetch" crossorigin>
+<meta name="bgwf-build" content="v0.96.129">
+<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.129</title>
 <link rel="canonical" href="https://topperbg.github.io/map/">
 <meta name="description" content="Интерактивен атлас на енергията, територията и природните рискове в България.">
 <meta property="og:type" content="website">
@@ -1617,6 +1622,29 @@ svg {
 }
 
 </style>
+<script>
+async function fetchNaturaSnapshot(){
+  const indexResponse=await fetch('./data/natura-2000-bg-v1.json',{cache:'no-cache'});
+  if(!indexResponse.ok)throw new Error(`index HTTP ${indexResponse.status}`);
+  const index=await indexResponse.json();
+  if(index?.schema!=='bgwf-natura-2000-index-v1'||!Array.isArray(index.files))throw new Error('невалиден индекс');
+  const collections=await Promise.all(index.files.map(async file=>{
+    const response=await fetch(`./data/${encodeURIComponent(file)}?snapshot=${encodeURIComponent(index.retrievedAt)}`,{cache:'force-cache'});
+    if(!response.ok)throw new Error(`${file} HTTP ${response.status}`);
+    return response;
+  }));
+  return {collections,index};
+}
+async function parseNaturaSnapshot({collections:responses,index}){
+  const collections=await Promise.all(responses.map(response=>response.json()));
+  const collection={type:'FeatureCollection',features:collections.flatMap(part=>part.features||[])};
+  if(collection.features.length!==Number(index.featureCount))throw new Error(`непълен слой: ${collection.features.length}/${index.featureCount}`);
+  return collection;
+}
+if(['1','true','on'].includes(new URLSearchParams(location.search).get('natura'))){
+  window.bgwfNaturaPrefetch=fetchNaturaSnapshot().catch(()=>null);
+}
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.10.0/ol.css">
 <script src="https://cdn.jsdelivr.net/npm/ol@10.10.0/dist/ol.js" crossorigin="anonymous"></script>
 <script src="./data/vendor/polygon-clipping-0.15.7.umd.min.js"></script>
@@ -1626,10 +1654,10 @@ svg {
 <link rel="icon" type="image/svg+xml" href="/energokarta-favicon.svg">
 <link rel="alternate icon" href="/energokarta-favicon.svg">
 <link rel="apple-touch-icon" href="/energokarta-favicon.svg">
-<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.128">
+<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.129">
 <script src="./assets/renewable-freshness.js"></script>
 <script src="./assets/map-notes.js?v=3"></script>
-<script src="./assets/map-interface.js?v=0.96.128"></script>
+<script src="./assets/map-interface.js?v=0.96.129"></script>
 </head>
 <body>
 <div id="bg-wildfires-map" class="is-filter-collapsed" aria-label="ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове">
@@ -1640,7 +1668,7 @@ svg {
   </header>
 <div class="card bgwf-floating-controls" aria-label="Плаващи филтри на картата">
     <div class="bgwf-mobile-filter-head">
-      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.128</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
+      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.129</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
       <button type="button" class="bgwf-info-button bgwf-compact-info-button" data-compact-info title="Методика и източници" aria-label="Отвори Методика и източници">Info</button>
     </div>
     <span class="bgwf-filter-coach" data-filter-coach hidden></span>
@@ -4878,7 +4906,7 @@ const debugStatus = root.querySelector('[data-debug-status]');
 const debugJson = root.querySelector('[data-debug-json]');
 if (debugPanel) debugPanel.hidden = !DEBUG_ENABLED;
 const debugState = {
-  version:'0.96.128', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
+  version:'0.96.129', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
   events:[], errors:[], warnings:[], timings:{}, network:{}, renderCount:0,
   layerCounts:{}, selfTests:[], selfTestSummary:null, homeResolution:null, currentScale:null,
   environment:{
@@ -4923,7 +4951,7 @@ function snapshotDebug() {
 window.bgwfDebugReport = snapshotDebug;
 window.bgwfDebugDownload = function() {
   const blob=new Blob([JSON.stringify(snapshotDebug(),null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.128-debug-report.json';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.129-debug-report.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 root.querySelector('[data-debug-download]')?.addEventListener('click',()=>window.bgwfDebugDownload());
@@ -4991,6 +5019,9 @@ function renderMapLoadIndicators(){
     const key=button.dataset.layer;
     const tasks=[...mapLoadTasks.values()].filter(task=>task.keys.includes(key));
     const status=tasks.length?loadStateSummary(tasks):(layerLoadStates.get(key)||{state:'idle',progress:0});
+    const signature=status.state+'|'+status.progress;
+    if(button.dataset.loadSignature===signature)continue;
+    button.dataset.loadSignature=signature;
     button.dataset.loadState=status.state;button.style.setProperty('--load-progress',`${status.progress}%`);button.style.setProperty('--load-hue',String(Math.round(status.progress*1.1)));
     button.setAttribute('aria-busy',String(status.state==='loading'));
     button.setAttribute('aria-description',status.state==='ready'?'Данните са заредени':status.state==='loading'?`Зареждане ${Math.round(status.progress)}%`:status.state==='warning'||status.state==='error'?'Има липсващи геометрии или грешка':'Данните ще се заредят при включване');
@@ -5120,6 +5151,9 @@ function renderSourceWarning(){
     sourceWarningNoticeTimer=setTimeout(()=>{sourceWarningNoticeTimer=null;sourceWarningNoticeExpired=true;renderSourceWarning();},SOURCE_WARNING_NOTICE_MS);
   }
   const visible=warnings.filter(w=>!w.transient||!sourceWarningNoticeExpired);
+  const state=JSON.stringify(visible);
+  if(renderSourceWarning.previous===state){updateSourceWarningPosition();return;}
+  renderSourceWarning.previous=state;
   if(!visible.length){
     sourceWarning.hidden=true;sourceWarning.textContent='';sourceWarning.removeAttribute('data-severity');sourceWarning.removeAttribute('data-transient');
     updateSourceWarningPosition();return;
@@ -5388,10 +5422,10 @@ const PLACE_LABEL_MIN_SCALE=55;
 const PLACE_LABEL_DATA_URL='./data/bg-place-labels-v0.85i.json';
 const PLACE_LABEL_EXPECTED_COUNT=5911;
 const placeLabelsSource=new VectorSource();
-let placeLabelsLoadState='loading';
+let placeLabelsLoadState='idle';
 async function loadPlaceLabels(){
   try{
-    const response=await fetch(PLACE_LABEL_DATA_URL,{cache:'force-cache'});
+    const response=await fetch(PLACE_LABEL_DATA_URL,{cache:'no-cache'});
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const rows=await response.json();
     if(!Array.isArray(rows)||rows.length<5000)throw new Error(`Невалиден labels набор: ${rows?.length??'—'}`);
@@ -5438,11 +5472,18 @@ const placeLabelsLayer=new VectorLayer({
   }
 });
 placeLabelsLayer.set('kind','place-labels-bg');
-debugState.network.placeLabels={ok:null,state:'loading',type:'static-local-vector',places:0,minScale:PLACE_LABEL_MIN_SCALE,url:PLACE_LABEL_DATA_URL};
-void loadPlaceLabels();
+debugState.network.placeLabels={ok:null,state:'idle',type:'static-local-vector',places:0,minScale:PLACE_LABEL_MIN_SCALE,url:PLACE_LABEL_DATA_URL};
+// Labels are unnecessary at national scale. Search and zoom can request them immediately.
+let labelsStarted=false;
+function requestLabels(){
+  if(!labelsStarted){labelsStarted=true;debugState.network.placeLabels.state=placeLabelsLoadState='loading';void loadPlaceLabels();}
+}
+root.querySelector('[data-map-search-input]')?.addEventListener('focus',requestLabels,{once:true});
+root.querySelector('[data-map-search-input]')?.addEventListener('input',requestLabels,{once:true});
 function updatePlaceLabelsVisibility(){
   const scale=currentScale();
   const show=scale>=PLACE_LABEL_MIN_SCALE;
+  if(show)requestLabels();
   placeLabelsLayer.setVisible(show);
   if(show)placeLabelsLayer.changed();
 }
@@ -5616,13 +5657,22 @@ const redLayer=new VectorLayer({
     });
   }
 });
+const zoneStyles=new Map();
+function cachedZoneStyle(style){
+  return f=>{
+    if(f.get('selected'))return style(f);
+    const key=[f.get('kind'),f.get('naturaClass'),satelliteMode(),polygonOutlineWidth(1)].join('|');
+    if(!zoneStyles.has(key))zoneStyles.set(key,style(f));
+    return zoneStyles.get(key);
+  };
+}
 const protectedLayer=new VectorLayer({
   source:protectedSource,zIndex:2.7,visible:layerVisibility.protected,
-  style:f=>new Style({fill:new Fill({color:f.get('selected')?'rgba(126,34,206,.25)':'rgba(126,34,206,.10)'}),stroke:new Stroke({color:satelliteMode()?'#d8b4fe':'#7e22ce',width:polygonOutlineWidth(f.get('selected')?2.5:1.3,f.get('selected'))})})
+  style:cachedZoneStyle(f=>new Style({fill:new Fill({color:f.get('selected')?'rgba(126,34,206,.25)':'rgba(126,34,206,.10)'}),stroke:new Stroke({color:satelliteMode()?'#d8b4fe':'#7e22ce',width:polygonOutlineWidth(f.get('selected')?2.5:1.3,f.get('selected'))})}))
 });
 const naturaLayer=new VectorLayer({
   source:naturaSource,zIndex:2.5,visible:layerVisibility.natura,
-  style:f=>{
+  style:cachedZoneStyle(f=>{
     const selected=f.get('selected');
     const habitat=f.get('naturaClass')==='habitats';
     const fill=habitat
@@ -5633,7 +5683,7 @@ const naturaLayer=new VectorLayer({
       fill:new Fill({color:selected?(habitat?'rgba(21,128,61,.28)':'rgba(15,118,110,.28)'):fill}),
       stroke:new Stroke({color:selected?cssVar('--foreground','#111827'):stroke,width:polygonOutlineWidth(selected?2:1.1,selected),lineDash:habitat?null:[6,3]})
     });
-  }
+  })
 });
 const naturaRenewablesOverlapLayer=new VectorLayer({
   source:naturaRenewablesOverlapSource,zIndex:58,visible:false,
@@ -5969,7 +6019,7 @@ async function ensureEpmLines(){
   epmLoadState='loading';updateLayerStatus();
   try{
     const collections=await Promise.all(EPM_DATA_URLS.map(async url=>{
-      const response=await fetch(url,{cache:'force-cache'});
+      const response=await fetch(url,{cache:'no-cache'});
       if(!response.ok)throw new Error(`${url}: HTTP ${response.status}`);
       return response.json();
     }));
@@ -6222,11 +6272,21 @@ out tags geom;`;
   }
 }
 
+const footprintAreas=new WeakMap();
+function cachedArea(g){
+  const revision=g.getRevision();
+  let item=footprintAreas.get(g);
+  if(!item||item.revision!==revision){
+    item={revision,area:getGeodesicArea(g,{projection:'EPSG:3857'})};
+    footprintAreas.set(g,item);
+  }
+  return item.area;
+}
 function totalIndustryFootprintDka(){
   const aux=industrialAuxSource?.getFeatures?.()||[];
   return [...industryFootprintSource.getFeatures(),...aux].reduce((sum,f)=>{
     try{
-      const a=getGeodesicArea(f.getGeometry(),{projection:'EPSG:3857'})/1000;
+      const a=cachedArea(f.getGeometry())/1000;
       return sum+(Number.isFinite(a)?a:0);
     }catch{return sum;}
   },0);
@@ -6497,17 +6557,62 @@ loadRedZones();
 
 // Protected territories: local MOEW snapshot, independently selectable from Natura 2000.
 let protectedLoadState='idle',protectedLoadPromise=null;
+// Delta-coded integer microdegrees, with the original properties and ring boundaries.
+function decodeProtected(buffer){
+  const bytes=new Uint8Array(buffer);
+  const size=new DataView(buffer).getUint32(0,true);
+  let offset=4+size;
+  const [version,meta,records]=JSON.parse(new TextDecoder().decode(bytes.subarray(4,offset)));
+  if(version!==1||!records.length||records.length!==meta.featureCount)throw Error('Incomplete protected areas');
+  function delta(){
+    let n=0;
+    for(let shift=0;shift<=28&&offset<bytes.length;shift+=7){
+      const b=bytes[offset++];
+      n|=(b&127)<<shift;
+      if(b<128)return (n>>>1)^-(n&1);
+    }
+    throw Error('Invalid protected coordinate');
+  }
+  const features=records.map(([id,properties,kind,parts])=>{
+    const flat=[];
+    const ends=parts.map(rings=>rings.map(count=>{
+      let x=0,y=0;
+      for(let i=0;i<count;i++)flat.push((x+=delta())/1e6,(y+=delta())/1e6);
+      return flat.length;
+    }));
+    const geometry=kind==='Polygon'?new ol.geom.Polygon(flat,'XY',ends[0]):new ol.geom.MultiPolygon(flat,'XY',ends);
+    geometry.transform('EPSG:4326','EPSG:3857');
+    const f=new ol.Feature({...properties,geometry});
+    f.setId(id);
+    return f;
+  });
+  if(offset!==bytes.length)throw Error('Trailing protected coordinates');
+  return features;
+}
+async function readProtectedSnapshot(){
+  if(typeof DecompressionStream==='function'){
+    try{
+      const response=await fetch('./data/protected-areas-bg-v1.bin',{cache:'no-cache'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+      return decodeProtected(await new Response(stream).arrayBuffer());
+    }catch(error){dbgWarn('protected-packed-fallback',{error:error.message});}
+  }
+  const response=await fetch('./data/protected-areas-bg-v1.geojson',{cache:'no-cache'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.type!=='FeatureCollection'||!data.features?.length||data.features.length!==data.metadata?.featureCount)throw Error('Непълен слой');
+  return readFeatures(data);
+}
+
 async function ensureProtectedAreas(){
   if(protectedLoadState==='ready')return protectedSource.getFeatures();
   if(protectedLoadPromise)return protectedLoadPromise;
   protectedLoadState='loading';setLayerLoadState('protected','loading','Зареждане на защитените територии…');updateLayerStatus();
   protectedLoadPromise=(async()=>{
     try{
-      const response=await fetch('./data/protected-areas-bg-v1.geojson',{cache:'no-cache'});
-      if(!response.ok)throw new Error(`HTTP ${response.status}`);
-      const data=await response.json();
-      if(data.type!=='FeatureCollection'||!data.features?.length||data.features.length!==data.metadata?.featureCount)throw new Error('Непълен слой');
-      const features=readFeatures(data);features.forEach(f=>f.set('kind','protected'));
+      const features=await readProtectedSnapshot();
+      features.forEach(f=>f.set('kind','protected'));
       protectedSource.clear();protectedSource.addFeatures(features);
       protectedLoadState='ready';setLayerLoadState('protected','ready');debugState.layerCounts.protected=features.length;
       return features;
@@ -6526,17 +6631,13 @@ async function ensureNatura2000(){
   naturaLoadState='loading';setLayerLoadState('natura','loading','Зареждане на официалните полигони…');updateLayerStatus();
   naturaLoadPromise=(async()=>{
     try{
-      const indexResponse=await fetch(NATURA_2000_INDEX_URL,{cache:'force-cache'});
-      if(!indexResponse.ok)throw new Error(`index HTTP ${indexResponse.status}`);
-      const index=await indexResponse.json();
-      if(index?.schema!=='bgwf-natura-2000-index-v1'||!Array.isArray(index.files))throw new Error('невалиден индекс');
-      const collections=await Promise.all(index.files.map(async file=>{
-        const response=await fetch(`./data/${encodeURIComponent(file)}`,{cache:'force-cache'});
-        if(!response.ok)throw new Error(`${file} HTTP ${response.status}`);
-        return response.json();
-      }));
-      const collection={type:'FeatureCollection',features:collections.flatMap(part=>part.features||[])};
-      if(collection.features.length!==Number(index.featureCount))throw new Error(`непълен слой: ${collection.features.length}/${index.featureCount}`);
+      const early=window.bgwfNaturaPrefetch;
+      window.bgwfNaturaPrefetch=null;
+      const snapshot=(await early)||await fetchNaturaSnapshot();
+      if(!debugState.renderCount&&document.visibilityState==='visible'){
+        await Promise.race([new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0))),sleep(100)]);
+      }
+      const collection=await parseNaturaSnapshot(snapshot);
       const features=readFeatures(collection);
       features.forEach(f=>f.set('kind','natura'));
       naturaSource.clear();naturaSource.addFeatures(features);
@@ -6557,16 +6658,35 @@ let naturaOverlapTimer=0;
 let naturaOverlapSolarAssets=[];
 const naturaOverlapLayers=['natura','solar','wind','industry'];
 const extentIntersects=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
+const clippingCache=new WeakMap();
 function polygonClippingGeometry(feature){
+  const g=feature.getGeometry();
+  if(!g||!['Polygon','MultiPolygon'].includes(g.getType()))return null;
+  const entry=clippingCache.get(g);
+  if(entry?.revision===g.getRevision())return entry.value;
   const geometry=overlapGeoJSON.writeGeometryObject(feature.getGeometry(),{featureProjection:'EPSG:3857',dataProjection:'EPSG:4326'});
-  if(geometry?.type==='Polygon')return [geometry.coordinates];
-  if(geometry?.type==='MultiPolygon')return geometry.coordinates;
-  return null;
+  const value=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;
+  clippingCache.set(g,{revision:g.getRevision(),value});
+  return value;
 }
 function overlapAssetName(feature,group){
   const d=feature.get('data')||{};
   if(group==='renewables')return d.project?.name||d.name||feature.get('name')||'ВЕИ обект';
   return d.name||feature.get('name')||feature.get('label')||'ТЕЦ/минен обект';
+}
+function makeOverlap(asset,group,merged,zoneLabels){
+    if(!merged?.length)return;
+    try{
+      const feature=cloneGeoFeature({type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:merged}});
+      const areaSqKm=Math.abs(getGeodesicArea(feature.getGeometry(),{projection:'EPSG:3857'}))/1e6;
+      if(!(areaSqKm>0.000001))return;
+      feature.set('kind',group==='renewables'?'natura-renewables-overlap':'natura-industry-overlap');
+      feature.set('overlapGroup',group);
+      feature.set('assetName',overlapAssetName(asset,group));
+      feature.set('areaSqKm',areaSqKm);
+      feature.set('zoneLabels',[...new Set(zoneLabels)]);
+      return feature;
+    }catch(e){dbgWarn('natura-overlap-feature',{group,error:e.message});}
 }
 function overlapFeaturesForAssets(assets,zones,group){
   if(!window.polygonClipping)return [];
@@ -6591,18 +6711,8 @@ function overlapFeaturesForAssets(assets,zones,group){
     if(!pieces.length)continue;
     let merged;
     try{merged=pieces.length===1?pieces[0]:window.polygonClipping.union(...pieces);}catch(e){dbgWarn('natura-overlap-union',{group,error:e.message});merged=pieces[0];}
-    if(!merged?.length)continue;
-    try{
-      const feature=cloneGeoFeature({type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:merged}});
-      const areaSqKm=Math.abs(getGeodesicArea(feature.getGeometry(),{projection:'EPSG:3857'}))/1e6;
-      if(!(areaSqKm>0.000001))continue;
-      feature.set('kind',group==='renewables'?'natura-renewables-overlap':'natura-industry-overlap');
-      feature.set('overlapGroup',group);
-      feature.set('assetName',overlapAssetName(asset,group));
-      feature.set('areaSqKm',areaSqKm);
-      feature.set('zoneLabels',[...new Set(zoneLabels)]);
-      results.push(feature);
-    }catch(e){dbgWarn('natura-overlap-feature',{group,error:e.message});}
+    const feature=makeOverlap(asset,group,merged,zoneLabels);
+    if(feature)results.push(feature);
   }
   return results;
 }
@@ -6611,7 +6721,9 @@ function windTurbinesInsideNatura(zones){
   let count=0;
   for(const turbine of windSource.getFeatures()){
     const coordinate=turbine.getGeometry()?.getCoordinates?.();
-    if(coordinate&&zones.some(zone=>zone.getGeometry().intersectsCoordinate(coordinate)))count++;
+    if(coordinate&&naturaSource.forEachFeatureIntersectingExtent(
+      [coordinate[0],coordinate[1],coordinate[0],coordinate[1]],
+      zone=>zone.getGeometry().intersectsCoordinate(coordinate)||undefined))count++;
   }
   return count;
 }
@@ -6647,7 +6759,53 @@ function renderNaturaOverlapIndicator(windCount=0){
   const html=parts.join('');
   if(naturaOverlapIndicator.innerHTML!==html)naturaOverlapIndicator.innerHTML=html;
 }
+let overlapGeneration=0,overlapWorker=null;
+function cancelOverlapWork(){
+  overlapGeneration++;
+  if(overlapWorker){overlapWorker.terminate();overlapWorker=null;}
+}
+function computeInBackground(assets,zones,done,fallback){
+  const generation=overlapGeneration;
+  const zoneIndex=new Map(),candidates=[];
+  const jobs=assets.map(asset=>{
+    const polygon=polygonClippingGeometry(asset);
+    const indices=[];
+    if(polygon){
+      const extent=asset.getGeometry().getExtent();
+      for(const zone of zones){
+        if(!extentIntersects(extent,zone.getGeometry().getExtent()))continue;
+        if(!zoneIndex.has(zone)){
+          const shape=polygonClippingGeometry(zone);
+          if(!shape)continue;
+          zoneIndex.set(zone,candidates.length);
+          candidates.push({polygon:shape,label:[zone.get('SiteCode')||'—',zone.get('SiteNameBG')||''].join(' ').trim()});
+        }
+        indices.push(zoneIndex.get(zone));
+      }
+    }
+    return {polygon:indices.length?polygon:null,candidates:indices};
+  });
+  if(!candidates.length){done(assets.map(()=>null));return;}
+  const worker=overlapWorker=new Worker('./assets/natura-worker.js?v=1');
+  function finish(rows){
+    if(generation!==overlapGeneration||worker!==overlapWorker)return;
+    cancelOverlapWork();
+    if(rows)done(rows);
+    else fallback();
+  }
+  worker.onerror=()=>finish(null);
+  worker.onmessageerror=()=>finish(null);
+  worker.onmessage=e=>{
+    if(worker!==overlapWorker)return;
+    debugState.network.overlapCacheHit=!!e.data.cached;
+    debugState.network.overlapBundled=!!e.data.bundled;
+    if(e.data.error)dbgWarn('overlap-worker',{error:e.data.error});
+    finish(e.data.rows);
+  };
+  worker.postMessage({zones:candidates,assets:jobs,month:GIS_CACHE_POLICY.monthKey});
+}
 function recomputeNaturaOverlaps(){
+  cancelOverlapWork();
   const active=layerVisibility.natura&&naturaLoadState==='ready'
     &&(layerVisibility.solar||layerVisibility.wind||layerVisibility.industry);
   const zones=active?naturaSource.getFeatures():[];
@@ -6655,22 +6813,45 @@ function recomputeNaturaOverlaps(){
   const industryAssets=active&&layerVisibility.industry
     ?[...industryFootprintSource.getFeatures(),...(industrialAuxSource?.getFeatures()||[])]
     :[];
-  const renewableOverlaps=overlapFeaturesForAssets(solarAssets,zones,'renewables');
-  const industryOverlaps=overlapFeaturesForAssets(industryAssets,zones,'industry');
-  naturaRenewablesOverlapSource.clear();
-  naturaRenewablesOverlapSource.addFeatures(renewableOverlaps);
-  naturaIndustryOverlapSource.clear();
-  naturaIndustryOverlapSource.addFeatures(industryOverlaps);
-  naturaRenewablesOverlapLayer.setVisible(renewableOverlaps.length>0);
-  naturaIndustryOverlapLayer.setVisible(industryOverlaps.length>0);
-  renderNaturaOverlapIndicator(active?windTurbinesInsideNatura(zones):0);
-  updateDebugLayerCounts();
+  const fallback=()=>publish(overlapFeaturesForAssets(solarAssets,zones,'renewables'),
+    overlapFeaturesForAssets(industryAssets,zones,'industry'));
+  if(typeof Worker==='function'&&(solarAssets.length||industryAssets.length)){
+    const assets=solarAssets.concat(industryAssets);
+    try{
+      computeInBackground(assets,zones,rows=>{
+        const renewables=[],industry=[];
+        rows.forEach((row,i)=>{
+          if(!row)return;
+          const solar=i<solarAssets.length;
+          const feature=makeOverlap(assets[i],solar?'renewables':'industry',row.coordinates,row.labels);
+          if(feature)(solar?renewables:industry).push(feature);
+        });
+        publish(renewables,industry);
+      },fallback);
+      return;
+    }catch(error){cancelOverlapWork();dbgWarn('overlap-worker',{error:error.message});}
+  }
+  fallback();
+  function publish(renewableOverlaps,industryOverlaps){
+    naturaRenewablesOverlapSource.clear();
+    naturaRenewablesOverlapSource.addFeatures(renewableOverlaps);
+    naturaIndustryOverlapSource.clear();
+    naturaIndustryOverlapSource.addFeatures(industryOverlaps);
+    naturaRenewablesOverlapLayer.setVisible(renewableOverlaps.length>0);
+    naturaIndustryOverlapLayer.setVisible(industryOverlaps.length>0);
+    renderNaturaOverlapIndicator(active?windTurbinesInsideNatura(zones):0);
+    updateDebugLayerCounts();
+  }
 }
 function scheduleNaturaOverlapUpdate(){
+  if(overlapWorker)cancelOverlapWork();
   clearTimeout(naturaOverlapTimer);
-  naturaOverlapTimer=setTimeout(recomputeNaturaOverlaps,180);
+  naturaOverlapTimer=setTimeout(recomputeNaturaOverlaps,layerVisibility.natura?60:0);
 }
-function refreshNaturaOverlapSolarAssets(){
+let solarSnapshotRows=null,solarSnapshotLength=-1;
+function refreshNaturaOverlapSolarAssets(rows){
+  if(rows&&solarSnapshotRows===rows&&solarSnapshotLength===rows.length)return;
+  solarSnapshotRows=rows;solarSnapshotLength=rows?.length??-1;
   // Use the cached and final cadastral snapshots, leaving batch redraws out of the computation.
   naturaOverlapSolarAssets=solarSource.getFeatures();
   if(layerVisibility.natura&&layerVisibility.solar)scheduleNaturaOverlapUpdate();
@@ -6704,8 +6885,16 @@ const CADASTRAL_STORAGE_KEY='agkk-geometry';const BUILT_VEI_STATIC_CACHE_URL='./
 const LOZENETS_STATIC_CACHE_URL='./data/agkk-lozenets-parcels-v1.json';
 function sanitizeParcelRef(v){return String(v??'').replace(/[^0-9.]/g,'');}
 function readPersistentCadastralCache(){return monthlyStorageRead(CADASTRAL_STORAGE_KEY);}
-function writePersistentCadastralCache(c){monthlyStorageWrite(CADASTRAL_STORAGE_KEY,c);}
-function cacheFeature(c,ref,feature){if(ref&&feature?.geometry?.coordinates?.length)c[ref]={savedAt:Date.now(),feature};}
+const dirtyParcelCaches=new WeakSet();
+function writePersistentCadastralCache(c){
+  if(!dirtyParcelCaches.delete(c))return;
+  monthlyStorageWrite(CADASTRAL_STORAGE_KEY,c);
+}
+function cacheFeature(c,ref,feature){
+  if(!ref||!feature?.geometry?.coordinates?.length)return;
+  c[ref]={savedAt:Date.now(),feature};
+  dirtyParcelCaches.add(c);
+}
 function featureFromCache(c,ref){const f=c?.[ref]?.feature;return f?.geometry?.coordinates?.length?f:null;}
 
 function veiDbgStage(stage,detail={}){
@@ -6789,9 +6978,28 @@ async function loadStaticBuiltVeiCache(){
     return {};
   }
 }
+// The supplement contains only exact AGKK responses absent from curated caches.
+async function loadParcelSupplement(){
+  try{
+    const response=await fetch('./data/agkk-exact-supplement-v1.json',{cache:'no-cache'});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const data=await response.json();
+    if(data.schema!=='bgwf-agkk-exact-v1'||!data.featureCount||
+       Object.keys(data.features).length!==data.featureCount)throw Error('Invalid AGKK supplement');
+    for(const [ref,f] of Object.entries(data.features)){
+      if(f.properties?.nationalcadastralref!==ref||f.properties.__bgwfGeometryQuality!=='exact'||
+         f.geometry?.type!=='Polygon'||!f.geometry.coordinates?.length)throw Error('Invalid parcel '+ref);
+    }
+    debugState.network.staticSupplement={ok:true,featureCount:data.featureCount,generatedAt:data.generatedAt};
+    return data.features;
+  }catch(e){
+    debugState.network.staticSupplement={ok:false,error:e.message};
+    return {};
+  }
+}
 async function loadStaticVeiCaches(){
   // Load each independent snapshot even when the other source fails.
-  const [built,reviewed,lozenets]=await Promise.all([loadStaticBuiltVeiCache(),(async()=>{
+  const [extra,built,reviewed,lozenets]=await Promise.all([loadParcelSupplement(),loadStaticBuiltVeiCache(),(async()=>{
     try{
       const response=await fetch('./data/agkk-renewable-parcels-v1.json',{cache:'no-cache',credentials:'same-origin'});
       if(!response.ok)throw Error('HTTP '+response.status);
@@ -6810,12 +7018,22 @@ async function loadStaticVeiCaches(){
       return data.features;
     }catch(e){debugState.network.staticLozenets={ok:false,error:e.message};return {};}
   })()]);
-  return {...built,...reviewed,...lozenets};
+  return {...extra,...built,...reviewed,...lozenets};
 }
 function featureFromStaticCache(c,ref){const f=c?.[ref]?.feature??c?.[ref];return f?.geometry?.coordinates?.length?f:null;}
 function builtSolarRefsSet(){return new Set(operatingSolarProjects.flatMap(p=>p.parcels??[]).map(sanitizeParcelRef).filter(Boolean));}
 function rowsGroupedByRef(rows){const m=new Map();rows.forEach(row=>{const ref=sanitizeParcelRef(row.parcelRef);if(!ref)return;const a=m.get(ref)||[];a.push(row);m.set(ref,a);});return m;}
-function addFeatureForRows(loaded,rows,ref,feature){rows?.forEach(row=>{const key=`${row.layerType}|${row.project.id}|${ref}`;if(loaded.some(i=>`${i.layerType}|${i.project.id}|${sanitizeParcelRef(i.parcelRef)}`===key))return;loaded.push({...row,parcelRef:ref,feature});});}
+const parcelKeys=new WeakMap();
+function addFeatureForRows(loaded,rows,ref,feature){
+  let keys=parcelKeys.get(loaded);
+  if(!keys){keys=new Set();parcelKeys.set(loaded,keys);}
+  for(const row of rows||[]){
+    const key=row.layerType+'|'+row.project.id+'|'+ref;
+    if(keys.has(key))continue;
+    keys.add(key);
+    loaded.push({...row,parcelRef:ref,feature});
+  }
+}
 function fetchCadastralBatch(rows){const refs=[...new Set(rows.map(r=>sanitizeParcelRef(r.parcelRef)).filter(Boolean))];if(!refs.length)return Promise.resolve({features:[]});const params=new URLSearchParams({where:`nationalcadastralref IN (${refs.map(r=>`'${r}'`).join(',')})`,outFields:'nationalcadastralref,areavalue,areavalue_uom,admunit,id_namespace',returnGeometry:'true',outSR:'4326',f:'json'});return new Promise((resolve,reject)=>{const cb=`__bgwfAgkkBatch_${Date.now()}_${Math.random().toString(36).slice(2)}`;const s=document.createElement('script');const cleanup=(err,val)=>{clearTimeout(timer);s.remove();try{delete window[cb]}catch{}err?reject(err):resolve(val);};const timer=setTimeout(()=>cleanup(new Error('АГКК timeout')),9000);window[cb]=v=>cleanup(null,v);s.onerror=()=>cleanup(new Error('АГКК network error'));params.set('callback',cb);s.src=`https://inspire.cadastre.bg/arcgis/rest/services/Cadastral_Parcel/MapServer/0/query?${params}`;document.head.appendChild(s);});}
 function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
 
@@ -6964,7 +7182,7 @@ async function resolveRemainingCadastralRows(rows,loaded,persistent){
           }))
         });
       }
-      renderParcelRows(loaded);
+      if(result.feature)queueParcelRender(loaded);
     }
   }
 
@@ -6987,7 +7205,17 @@ window.bgwfDownloadUnresolvedParcels=function(){
   return payload;
 };
 
+// Coalesce network arrivals, never rebuild layers for an empty batch.
+let pendingParcelRender=0,renderedRows=null,renderedLength=-1;
+function queueParcelRender(loaded){
+  if(pendingParcelRender||loaded===renderedRows&&loaded.length===renderedLength)return;
+  pendingParcelRender=setTimeout(()=>renderParcelRows(loaded),350);
+}
 function renderParcelRows(loaded){
+  clearTimeout(pendingParcelRender);pendingParcelRender=0;
+  if(loaded===renderedRows&&loaded.length===renderedLength)return;
+  renderedRows=loaded;renderedLength=loaded.length;
+  const solarBatch=[],projectBatch=[];
   loaded=loaded.filter(row=>meetsRenewableMapThreshold(row.project));
   solarSource.clear();
   projectSource.clear();
@@ -7001,7 +7229,7 @@ function renderParcelRows(loaded){
       f.set('data',row);
       f.set('status',row.project.status);
       f.set('assetType',row.project.assetType||null);
-      (row.layerType==='solar'?solarSource:projectSource).addFeature(f);
+      (row.layerType==='solar'?solarBatch:projectBatch).push(f);
     }catch(e){
       rejected++;
       dbgWarn('parcel-geometry-rejected',{ref:row.parcelRef,message:e.message});
@@ -7014,7 +7242,7 @@ function renderParcelRows(loaded){
       const f=cloneGeoFeature(row.feature);
       f.set('kind','solar');
       f.set('data',row);
-      solarSource.addFeature(f);
+      solarBatch.push(f);
       curatedSolarRows.push(row);
     }catch(e){rejected++;dbgWarn('curated-solar-rejected',{id:project.id,message:e.message});}
   }
@@ -7025,7 +7253,7 @@ function renderParcelRows(loaded){
       const f=cloneGeoFeature(row.feature);
       f.set('kind','solar');
       f.set('data',row);
-      solarSource.addFeature(f);
+      solarBatch.push(f);
       pointSolarRows.push(row);
     }catch(e){rejected++;dbgWarn('solar-location-rejected',{id:project.id,message:e.message});}
   }
@@ -7036,7 +7264,7 @@ function renderParcelRows(loaded){
       const row={layerType:'projects',project,parcelRef:'',feature:{type:'Feature',properties:{__bgwfGeometryQuality:'location-only'},geometry:{type:'Point',coordinates:[Number(project.lon),Number(project.lat)]}},fallback:true};
       const f=cloneGeoFeature(row.feature);
       f.set('kind','project'); f.set('data',row); f.set('status',project.status); f.set('assetType',project.assetType||null);
-      projectSource.addFeature(f); pointProjectRows.push(row);
+      projectBatch.push(f); pointProjectRows.push(row);
     }catch(e){rejected++;dbgWarn('project-location-rejected',{id:project.id,message:e.message});}
   }
   const fallbackProjectRows=[];
@@ -7047,9 +7275,10 @@ function renderParcelRows(loaded){
       const row={layerType:'projects',project,parcelRef:project.parcels?.[0]||'',feature:null,fallback:true};
       const f=new Feature({geometry:new CircleGeom(fromLonLat([Number(project.lon),Number(project.lat)]),mercatorRadiusM)});
       f.set('kind','project'); f.set('data',row); f.set('status',project.status); f.set('assetType',project.assetType||null);
-      projectSource.addFeature(f); fallbackProjectRows.push(row);
+      projectBatch.push(f); fallbackProjectRows.push(row);
     }catch(e){rejected++;dbgWarn('project-fallback-rejected',{id:project.id,message:e.message});}
   }
+  solarSource.addFeatures(solarBatch);projectSource.addFeatures(projectBatch);
   window.__bgwfProjectParcels=[...loaded.filter(d=>d.layerType==='projects'),...pointProjectRows,...fallbackProjectRows];
   window.__bgwfSolarParcels=[...loaded.filter(d=>d.layerType==='solar'),...curatedSolarRows,...pointSolarRows];
   debugState.layerCounts.solar=solarSource.getFeatures().length;
@@ -7064,13 +7293,13 @@ function renderParcelRows(loaded){
   });
   updateLayerStatus();
 }
-async function fetchRowsInBatches(rows,loaded,persistent,{chunkSize=22,pauseMs=0,phaseLabel='АГКК',onProgress=null}={}){const failed=[];let failedUniqueRefs=0,batchErrors=0,processed=0;for(let off=0;off<rows.length;off+=chunkSize){const chunk=rows.slice(off,off+chunkSize),grouped=rowsGroupedByRef(chunk);if(pauseMs&&off)await sleep(pauseMs);const t=performance.now();try{const payload=await fetchCadastralBatch(chunk);debugState.network[`${phaseLabel}-${Math.floor(off/chunkSize)+1}`]={ok:true,ms:Math.round(performance.now()-t),rows:chunk.length};if(payload?.error)throw new Error(payload.error.message||'query error');const returned=new Set();for(const ef of payload?.features??[]){const attrs=ef?.attributes??{},ref=sanitizeParcelRef(attrs.nationalcadastralref),rings=ef?.geometry?.rings,matching=grouped.get(ref)||[];if(!ref||!matching.length||!rings?.length)continue;const feature={type:'Feature',properties:attrs,geometry:{type:'Polygon',coordinates:rings}};returned.add(ref);cacheFeature(persistent,ref,feature);cadastralCache.set(ref,feature);addFeatureForRows(loaded,matching,ref,feature);}grouped.forEach((matching,ref)=>{if(!returned.has(ref)){failedUniqueRefs++;failed.push(...matching);}});writePersistentCadastralCache(persistent);}catch(e){batchErrors++;failedUniqueRefs+=grouped.size;failed.push(...chunk);debugState.network[`${phaseLabel}-${Math.floor(off/chunkSize)+1}`]={ok:false,ms:Math.round(performance.now()-t),error:e.message};dbgWarn(`${phaseLabel}-batch-failed`,{batch:Math.floor(off/chunkSize)+1,error:e.message});}processed+=chunk.length;renderParcelRows(loaded);onProgress?.({processed,total:rows.length,failedUniqueRefs,loadedCount:loaded.length});}return{failedRows:failed,failedUniqueRefs,batchErrors};}
+async function fetchRowsInBatches(rows,loaded,persistent,{chunkSize=22,pauseMs=0,phaseLabel='АГКК',onProgress=null}={}){const failed=[];let failedUniqueRefs=0,batchErrors=0,processed=0;const groups=[...rowsGroupedByRef(rows)];for(let off=0;off<groups.length;off+=chunkSize){const grouped=new Map(groups.slice(off,off+chunkSize)),chunk=[...grouped.values()].flat();if(pauseMs&&off)await sleep(pauseMs);const t=performance.now();try{const payload=await fetchCadastralBatch([...grouped.values()].map(group=>group[0]));debugState.network[`${phaseLabel}-${Math.floor(off/chunkSize)+1}`]={ok:true,ms:Math.round(performance.now()-t),rows:chunk.length};if(payload?.error)throw new Error(payload.error.message||'query error');const returned=new Set();for(const ef of payload?.features??[]){const attrs=ef?.attributes??{},ref=sanitizeParcelRef(attrs.nationalcadastralref),rings=ef?.geometry?.rings,matching=grouped.get(ref)||[];if(!ref||!matching.length||!rings?.length)continue;const feature={type:'Feature',properties:attrs,geometry:{type:'Polygon',coordinates:rings}};returned.add(ref);cacheFeature(persistent,ref,feature);cadastralCache.set(ref,feature);addFeatureForRows(loaded,matching,ref,feature);}grouped.forEach((matching,ref)=>{if(!returned.has(ref)){failedUniqueRefs++;failed.push(...matching);}});writePersistentCadastralCache(persistent);}catch(e){batchErrors++;failedUniqueRefs+=grouped.size;failed.push(...chunk);debugState.network[`${phaseLabel}-${Math.floor(off/chunkSize)+1}`]={ok:false,ms:Math.round(performance.now()-t),error:e.message};dbgWarn(`${phaseLabel}-batch-failed`,{batch:Math.floor(off/chunkSize)+1,error:e.message});}processed+=chunk.length;queueParcelRender(loaded);onProgress?.({processed,total:rows.length,failedUniqueRefs,loadedCount:loaded.length});}return{failedRows:failed,failedUniqueRefs,batchErrors};}
 async function loadProjectParcels(){if(cadastralLoadStarted)return;cadastralLoadStarted=true;const started=performance.now();setFilterPanelLoading(true);const plannedRows=cadastralProjects.flatMap(project=>(project.parcels||[]).map(parcelRef=>({layerType:'projects',project,parcelRef})));const solarRows=operatingSolarProjects.flatMap(project=>project.parcels.map(parcelRef=>({layerType:'solar',project,parcelRef})));const rows=[...plannedRows,...solarRows];const totalRefs=new Set(rows.map(r=>sanitizeParcelRef(r.parcelRef)).filter(Boolean)).size;veiDbgStage('load-start',{plannedRows:plannedRows.length,solarRows:solarRows.length,totalRows:rows.length,totalRefs});setLayerLoadState('solar','loading');setLayerLoadState('projects','loading');const persistent=readPersistentCadastralCache(),staticBuilt=await loadStaticVeiCaches(),builtRefs=builtSolarRefsSet(),loaded=[],missing=[],grouped=rowsGroupedByRef(rows);veiDbgStage('cache-inputs',{
   persistentEntries:Object.keys(persistent||{}).length,
   staticBuiltEntries:Object.keys(staticBuilt||{}).length,
   builtRefs:builtRefs.size,
   groupedRefs:grouped.size
-});grouped.forEach((matching,ref)=>{const sf=featureFromStaticCache(staticBuilt,ref);const f=sf||featureFromCache(persistent,ref);if(f){cadastralCache.set(ref,f);if(sf)cacheFeature(persistent,ref,sf);addFeatureForRows(loaded,matching,ref,f);}else missing.push(...matching);});writePersistentCadastralCache(persistent);
+});grouped.forEach((matching,ref)=>{const sf=featureFromStaticCache(staticBuilt,ref);const f=sf||featureFromCache(persistent,ref);if(f){cadastralCache.set(ref,f);if(sf&&sf.properties?.__bgwfGeometryQuality!=='exact')cacheFeature(persistent,ref,sf);addFeatureForRows(loaded,matching,ref,f);}else missing.push(...matching);});writePersistentCadastralCache(persistent);
 const preNetworkLoadedRefs=new Set(loaded.map(r=>sanitizeParcelRef(r.parcelRef)).filter(Boolean)).size;
 const preNetworkSolar=loaded.filter(r=>r.layerType==='solar').length;
 const preNetworkProjects=loaded.filter(r=>r.layerType==='projects').length;
@@ -7080,7 +7309,7 @@ veiDbgStage('cache-resolution',{
   missingRows:missing.length,
   missingRefs:new Set(missing.map(r=>sanitizeParcelRef(r.parcelRef)).filter(Boolean)).size
 });
-renderParcelRows(loaded);refreshNaturaOverlapSolarAssets();
+renderParcelRows(loaded);refreshNaturaOverlapSolarAssets(loaded);
 const cachedRefs=totalRefs-new Set(missing.map(r=>sanitizeParcelRef(r.parcelRef)).filter(Boolean)).size;setMapLoadProgress(totalRefs?Math.round(cachedRefs/totalRefs*100):100,'loading');if(!missing.length){cadastralLoadErrors=0;setLayerLoadState('solar','ready');setLayerLoadState('projects','ready');setMapLoadProgress(100,'ready');setFilterPanelLoading(false);debugState.timings.cadastre=Math.round(performance.now()-started);
 veiDbgStage('complete-cache-only',{ms:debugState.timings.cadastre,...veiLayerSnapshot()});
 return;}
@@ -7105,7 +7334,7 @@ return;}
   cadastralResolutionStats={exact:0,simplified:0,extent:0,notFound:0,error:0};
   cadastralLoadErrors=0;
 }
-renderParcelRows(loaded);refreshNaturaOverlapSolarAssets();
+renderParcelRows(loaded);refreshNaturaOverlapSolarAssets(loaded);
 setLayerLoadState('solar',cadastralLoadErrors?'error':'ready');setLayerLoadState('projects',cadastralLoadErrors?'error':'ready');setMapLoadProgress(100,cadastralLoadErrors?'warning':'ready');setFilterPanelLoading(false);debugState.timings.cadastre=Math.round(performance.now()-started);dbg('cadastre-finished',{loaded:loaded.length,errors:cadastralLoadErrors,ms:debugState.timings.cadastre});
   debugState.timings.cadastre=Math.round(performance.now()-started);
   veiDbgStage('complete-network',{ms:debugState.timings.cadastre,...veiLayerSnapshot()});
@@ -7651,12 +7880,15 @@ function updateIndustryLegendHint(){
   const hint=root.querySelector('[data-industry-legend="1"]');
   if(!hint)return;
   hint.hidden=!layerVisibility.industry;
-  if(hint.hidden){hint.innerHTML='';return;}
+  if(hint.hidden){delete hint.dataset.rendered;hint.innerHTML='';return;}
   const hasConcession=concessionSource.getFeatures().length>0;
   const hasEstimate=concessionEstimateSource.getFeatures().length>0;
   const concessionState=!hasConcession&&officialConcessionLoadState==='error'
     ?' <span class="bgwf-concession-unavailable">официалният GIS за концесии е недостъпен</span>'
     :'';
+  const signature=[hasConcession,hasEstimate,concessionState].join('|');
+  if(hint.dataset.rendered===signature)return;
+  hint.dataset.rendered=signature;
   hint.innerHTML=
     '<strong>ТЕЦ/мини:</strong> <span class="bgwf-industry-fill-key"></span> разработена площ'
     +(hasConcession?' <span class="bgwf-industry-concession-key"></span> официална концесионна граница':'')
@@ -7685,7 +7917,8 @@ function activeLayerIndicators(){
 function updateCompactFilterSummary(){
   const items=activeLayerIndicators();
   if(filterSummary){
-    filterSummary.textContent=items.map(item=>item.label).join(' · ');
+    const labels=items.map(item=>item.label).join(' · ');
+    if(filterSummary.textContent!==labels)filterSummary.textContent=labels;
     filterSummary.title=items.map(item=>item.description).join(' / ');
   }
   const indicator=root.querySelector('[data-active-layers]');
@@ -7862,7 +8095,7 @@ function vectorSourceAreaSqKm(source,uniqueParcels=false){
     if(!g||g.getType()==='Point')return sum;
     const ref=uniqueParcels?sanitizeParcelRef(f.get('data')?.parcelRef):'';
     if(ref&&seen.has(ref))return sum;
-    try{const area=Math.abs(getGeodesicArea(g,{projection:'EPSG:3857'}))/1e6;if(ref)seen.add(ref);return sum+area;}catch{return sum;}
+    try{const area=Math.abs(cachedArea(g))/1e6;if(ref)seen.add(ref);return sum+area;}catch{return sum;}
   },0);
 }
 function formatTerritoryArea(value){
@@ -7906,7 +8139,7 @@ function scheduleTerritoryScaleBarsUpdate(){
   if(territoryScaleUpdateFrame)return;
   territoryScaleUpdateFrame=requestAnimationFrame(()=>{territoryScaleUpdateFrame=0;updateTerritoryScaleBars();});
 }
-[solarSource,projectSource,industryFootprintSource].forEach(source=>source.on('change',scheduleTerritoryScaleBarsUpdate));
+[solarSource,projectSource,industryFootprintSource].forEach(source=>source.on(['addfeature','removefeature','clear','changefeature'],scheduleTerritoryScaleBarsUpdate));
 territoryScaleBars?.querySelectorAll('[data-territory-scale]').forEach(button=>button.addEventListener('click',()=>{
   territoryScaleMode=button.dataset.territoryScale==='log'?'log':'linear';
   updateTerritoryScaleBars();
@@ -8215,7 +8448,7 @@ function duplicateValues(values){const seen=new Set(),dupes=new Set();for(const 
 function sourceExtentSane(source){const e=source.getExtent();return e.every(Number.isFinite)&&e[0]<e[2]&&e[1]<e[3];}
 function runSelfTests(){
   debugState.selfTests=[];
-  selfTest('place-labels-local-vector',()=>({ok:placeLabelsLayer.getSource()===placeLabelsSource&&((placeLabelsLoadState==='loading')||(placeLabelsLoadState==='ready'&&placeLabelsSource.getFeatures().length===PLACE_LABEL_EXPECTED_COUNT)),type:'static-local-vector',state:placeLabelsLoadState,places:placeLabelsSource.getFeatures().length,expected:PLACE_LABEL_EXPECTED_COUNT,minScale:PLACE_LABEL_MIN_SCALE}));
+  selfTest('place-labels-local-vector',()=>({ok:placeLabelsLayer.getSource()===placeLabelsSource&&((placeLabelsLoadState==='idle'&&!placeLabelsLayer.getVisible())||(placeLabelsLoadState==='loading')||(placeLabelsLoadState==='ready'&&placeLabelsSource.getFeatures().length===PLACE_LABEL_EXPECTED_COUNT)),type:'static-local-vector',state:placeLabelsLoadState,places:placeLabelsSource.getFeatures().length,expected:PLACE_LABEL_EXPECTED_COUNT,minScale:PLACE_LABEL_MIN_SCALE}));
   selfTest('vei-static-cache-url',()=>({ok:BUILT_VEI_STATIC_CACHE_URL==='./data/agkk-built-vei-cache.json',url:BUILT_VEI_STATIC_CACHE_URL}));
   selfTest('vei-source-layers',()=>({ok:!!solarSource&&!!projectSource,solar:!!solarSource,projects:!!projectSource}));
   selfTest('vei-registry-rows',()=>({ok:operatingSolarProjects.length>0&&cadastralProjects.length>0,solarProjects:operatingSolarProjects.length,plannedProjects:cadastralProjects.length}));
@@ -8352,13 +8585,16 @@ function reconcileRenewableCache(){
     if(keys.some(key=>(isPolygon?renderedPolygonKeys:knownKeys).has(key)))return false;
     if(geometry?.getType()==='Point'){
       const coordinate=geometry.getCoordinates();
-      if(polygons.some(poly=>poly.getGeometry().intersectsCoordinate(coordinate)))return false;
+      const covers=poly=>['Polygon','MultiPolygon'].includes(poly.getGeometry()?.getType())&&poly.getGeometry().intersectsCoordinate(coordinate);
+      const box=[...coordinate,...coordinate];
+      if(renewableCuratedPolygons.some(covers)||solarSource.getFeaturesInExtent(box).some(covers)||projectSource.getFeaturesInExtent(box).some(covers))return false;
     }
     return true;
   });
   const ids=new Set(wanted.map(f=>f.getId()));
   for(const f of renewableCacheSource.getFeatures())if(!ids.has(f.getId()))renewableCacheSource.removeFeature(f);
-  for(const f of wanted)if(!renewableCacheSource.getFeatureById(f.getId()))renewableCacheSource.addFeature(f);
+  const added=wanted.filter(f=>!renewableCacheSource.getFeatureById(f.getId()));
+  if(added.length)renewableCacheSource.addFeatures(added);
 }
 let renewableCacheReconcileTimer;
 function scheduleRenewableCacheReconcile(){
@@ -8366,7 +8602,7 @@ function scheduleRenewableCacheReconcile(){
   renewableCacheReconcileTimer=setTimeout(reconcileRenewableCache,0);
 }
 // Cadastral polygons may arrive after the cache. Remove their point duplicates then too.
-[solarSource,projectSource].forEach(source=>source.on('change',scheduleRenewableCacheReconcile));
+[solarSource,projectSource].forEach(source=>source.on(['addfeature','removefeature','clear'],scheduleRenewableCacheReconcile));
 async function loadRenewableCache(){
   try{
     const [response,health]=await Promise.all([fetch('./data/bg-renewables-cache-v1.geojson',{cache:'no-cache'}),window.bgwfRenewableFreshness.load(fetch)]);
@@ -8401,7 +8637,7 @@ ensureIndustrialPolygons=trackMapLoader('industry-polygons',['industry'],ensureI
 ensureOfficialConcessionPolygons=trackMapLoader('concessions',['industry'],ensureOfficialConcessionPolygons,()=>officialConcessionLoadState==='ready'&&!officialConcessionLoadError?'ready':'warning');
 loadStaticIndustrialFootprints=trackMapLoader('industry-cache',['industry'],loadStaticIndustrialFootprints,()=>debugState.network.industryStatic?.ok&&!debugState.network.industryStatic?.pending?'ready':'warning');
 showEffisPerimeter=trackMapLoader('effis',[],showEffisPerimeter,result=>result?'ready':'warning');
-// The cadastre starts on a short timer; count this queued request immediately.
+// Count the cadastre together with the other initial requests.
 setMapLoadTask('cadastre',['solar','projects'],'loading',0,true);
 if(layerVisibility.industry)setMapLoadTask('industry-cache',['industry'],'loading',0,true);
 setLayerLoadState('wind','ready');setLayerLoadState('future','ready');
@@ -8444,7 +8680,7 @@ if(layerVisibility.protected)void ensureProtectedAreas().catch(()=>{});
 if(layerVisibility.natura)void ensureNatura2000().catch(()=>{});
 void ensureForeignRenewableCache().catch(()=>{});
 if(layerVisibility.epm)void ensureEpmLines();
-setTimeout(()=>void loadProjectParcels(),100);
+void loadProjectParcels();
 setTimeout(()=>{
   try{runSelfTests();}catch(e){dbgWarn('self-tests-runtime',{error:e.message});}
   urlStateReady=true;

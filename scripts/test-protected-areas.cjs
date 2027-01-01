@@ -17,3 +17,17 @@ vm.runInContext(code,c);
  vm.runInContext("protectedLoadState='idle'",c);fail=true;await assert.rejects(c.ensureProtectedAreas(),/offline/);assert.equal(vm.runInContext('protectedLoadState',c),'error');fail=false;await c.ensureProtectedAreas();assert.equal(vm.runInContext('protectedLoadState',c),'ready');assert.equal(c.protectedSource.getFeatures().length,data.features.length);
  console.log('PASS: official snapshot, unique identities, register links, OpenLayers geometry parsing, concurrent loading, cached reuse, failure and retry.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+const packed=require('node:zlib').gunzipSync(fs.readFileSync(path.join(root,'map/data/protected-areas-bg-v1.bin')));
+const decoded=c.decodeProtected(packed.buffer.slice(packed.byteOffset,packed.byteOffset+packed.byteLength));
+const expected=c.readFeatures(data);
+assert.equal(decoded.length,expected.length);
+for(const [i,f] of decoded.entries()){
+  const source=expected[i];
+  assert.equal(f.getId(),source.getId());
+  assert.equal(f.getGeometry().getType(),source.getGeometry().getType());
+  for(const [key,value] of Object.entries(data.features[i].properties))
+    assert.equal(JSON.stringify(f.get(key)),JSON.stringify(value));
+  assert.equal(JSON.stringify(f.getGeometry().getCoordinates()),JSON.stringify(source.getGeometry().getCoordinates()),'ring mismatch: '+f.getId());
+}
+console.log('PASS packed protected areas: all projected coordinates, rings, properties and IDs match');

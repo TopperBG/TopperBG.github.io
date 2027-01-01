@@ -96,3 +96,37 @@ assert.equal(run('naturaRenewablesOverlapSource.getFeatures().length'),2);
 run("setSearchLayerVisible('solar')");
 assert.equal(timers.size,0);
 console.log('PASS Natura overlap: cached and final results, stable through intermediate redraws, no self-rescheduling, layer activation and cleanup');
+
+// A cancelled worker cannot restore hidden results. A failed worker must use
+// exactly the same main-thread fallback as a browser without Worker support.
+run(`
+  const GIS_CACHE_POLICY={monthKey:'2027-01'};
+  const debugState={network:{}};
+  const workers=[];
+  class Worker {
+    constructor(){workers.push(this);}
+    postMessage(data){this.job=data;}
+    terminate(){this.stopped=true;}
+  }
+  recomputeNaturaOverlaps();
+  layerVisibility.natura=false;
+  scheduleNaturaOverlapUpdate();
+`);
+flush();
+assert.equal(run('workers[0].stopped'),true);
+run('workers[0].onmessage({data:{rows:[]}})');
+assert.equal(run('naturaRenewablesOverlapSource.getFeatures().length'),0);
+run('layerVisibility.natura=true; recomputeNaturaOverlaps(); workers[1].onerror()');
+assert.equal(run('naturaRenewablesOverlapSource.getFeatures().length'),2);
+const worker=vm.createContext({self:{},importScripts(){},polygonClipping:run('polygonClipping')});
+vm.runInContext(fs.readFileSync('map/assets/natura-worker.js','utf8'),worker);
+const job=run('workers[1].job');
+const rows=worker.calculate(job.zones,job.assets);
+assert.equal(rows.length,4);
+assert(rows.every(row=>row.labels.includes('BG1')&&row.coordinates.length));
+const distant=[[[100,50],[101,50],[101,51],[100,51],[100,50]]];
+const outer=[[0,0],[4,0],[4,4],[0,4],[0,0]],hole=[[1,1],[1,3],[3,3],[3,1],[1,1]];
+const poly=[[outer,hole],distant];
+const insideHole=[[[[1.1,1.1],[2,1.1],[2,2],[1.1,2],[1.1,1.1]]]];
+assert.equal(worker.calculate([{polygon:poly,label:'hole'}],[{polygon:insideHole,candidates:[0]}])[0],null);
+console.log('PASS worker cancellation, fallback, clipping and polygon holes');
