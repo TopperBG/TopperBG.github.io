@@ -14,7 +14,7 @@ gdaldem color-relief "$out/mask.tif" "$out/colors.txt" "$out/rgba.tif" -alpha
 gdal2tiles.py --xyz --processes=2 -r near -z 5-10 -w none "$out/rgba.tif" "$out/overview"
 # Detailed field contours. Max tile size generously bounded at detail zoom; no feature cap expected.
 ogr2ogr -f MVT "$out/vector" "$out/fields.gpkg" -dsco MINZOOM=11 -dsco MAXZOOM=13 -dsco MAX_SIZE=5000000 -dsco SIMPLIFICATION=1 -dsco SIMPLIFICATION_MAX_ZOOM=0 -dsco EXTENT=8192 -dsco COMPRESS=NO -lco NAME=fields
-python3 - "$out" <<'PY'
+/usr/bin/python3 - "$out" <<'PY'
 import os,json,sys
 from osgeo import ogr
 p=sys.argv[1]
