@@ -1,0 +1,43 @@
+name: Build national DFZ agricultural tiles
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/land/build-national.sh'
+      - '.github/workflows/build-dfz-tiles.yml'
+permissions:
+  contents: write
+concurrency:
+  group: dfz-national-tiles-2025
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gdal-bin python3-gdal python3-numpy unzip
+      - run: |
+          mkdir -p "$RUNNER_TEMP/dfz"
+          curl -fL --retry 4 --max-time 1800 https://seu.dfz.bg/drupal/system/files/doc/ds_prc_2025_public_shp.zip -o "$RUNNER_TEMP/dfz.zip"
+          unzip -q "$RUNNER_TEMP/dfz.zip" -d "$RUNNER_TEMP/dfz"
+          bash scripts/land/build-national.sh "$RUNNER_TEMP/dfz" "$RUNNER_TEMP/tiles"
+      - name: Publish complete cache atomically
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/dfz-tiles-2025 >/dev/null; then
+            git fetch --depth 1 origin dfz-tiles-2025
+            git switch -c dfz-tiles-2025 FETCH_HEAD
+            git rm -rf .
+          else
+            git switch --orphan dfz-tiles-2025
+          fi
+          cp -a "$RUNNER_TEMP/tiles/." .
+          git add overview vector manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated national DFZ 2025 tiles"
+          git push origin HEAD:refs/heads/dfz-tiles-2025
