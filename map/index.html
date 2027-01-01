@@ -11,8 +11,8 @@
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/ol@10.10.0/dist/ol.js" as="script" crossorigin="anonymous">
 <link rel="preload" href="./data/bg-renewables-cache-v1.geojson" as="fetch" crossorigin>
 <link rel="preload" href="./data/agkk-renewable-parcels-v1.json" as="fetch" crossorigin>
-<meta name="bgwf-build" content="v0.96.136">
-<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.136</title>
+<meta name="bgwf-build" content="v0.96.137">
+<title>ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове · v0.96.137</title>
 <link rel="canonical" href="https://topperbg.github.io/map/">
 <meta name="description" content="Интерактивен атлас на енергията, територията и природните рискове в България.">
 <meta property="og:type" content="website">
@@ -1654,10 +1654,10 @@ if(['1','true','on'].includes(new URLSearchParams(location.search).get('natura')
 <link rel="icon" type="image/svg+xml" href="/energokarta-favicon.svg">
 <link rel="alternate icon" href="/energokarta-favicon.svg">
 <link rel="apple-touch-icon" href="/energokarta-favicon.svg">
-<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.136">
+<link rel="stylesheet" href="./assets/map-interface.css?v=0.96.137">
 <script src="./assets/renewable-freshness.js"></script>
 <script src="./assets/map-notes.js?v=3"></script>
-<script src="./assets/map-interface.js?v=0.96.136"></script>
+<script src="./assets/map-interface.js?v=0.96.137"></script>
 </head>
 <body>
 <div id="bg-wildfires-map" class="is-filter-collapsed" aria-label="ЕнергоКарта България — интерактивен атлас на енергията, територията и природните рискове">
@@ -1668,7 +1668,7 @@ if(['1','true','on'].includes(new URLSearchParams(location.search).get('natura')
   </header>
 <div class="card bgwf-floating-controls" aria-label="Плаващи филтри на картата">
     <div class="bgwf-mobile-filter-head">
-      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.136</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
+      <button type="button" class="bgwf-mobile-filter-toggle" data-mobile-filter-toggle aria-expanded="false"><span class="bgwf-filter-toggle-copy"><strong>ЕнергоКарта България</strong><span class="bgwf-filter-version">v0.96.137</span><span class="bgwf-filter-summary" data-filter-summary aria-live="polite"></span><span class="bgwf-filter-action"><span data-filter-action>Скрий филтрите</span><span class="bgwf-filter-chevron" aria-hidden="true">▲</span></span></span></button>
       <button type="button" class="bgwf-info-button bgwf-compact-info-button" data-compact-info title="Методика и източници" aria-label="Отвори Методика и източници">Info</button>
     </div>
     <span class="bgwf-filter-coach" data-filter-coach hidden></span>
@@ -4906,7 +4906,7 @@ const debugStatus = root.querySelector('[data-debug-status]');
 const debugJson = root.querySelector('[data-debug-json]');
 if (debugPanel) debugPanel.hidden = !DEBUG_ENABLED;
 const debugState = {
-  version:'0.96.136', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
+  version:'0.96.137', engine:'OpenLayers 10.10.0 legacy', startedAt:new Date().toISOString(),
   events:[], errors:[], warnings:[], timings:{}, network:{}, renderCount:0,
   layerCounts:{}, selfTests:[], selfTestSummary:null, homeResolution:null, currentScale:null,
   environment:{
@@ -4951,7 +4951,7 @@ function snapshotDebug() {
 window.bgwfDebugReport = snapshotDebug;
 window.bgwfDebugDownload = function() {
   const blob=new Blob([JSON.stringify(snapshotDebug(),null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.136-debug-report.json';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bgwf-v0.96.137-debug-report.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 root.querySelector('[data-debug-download]')?.addEventListener('click',()=>window.bgwfDebugDownload());
@@ -6400,7 +6400,7 @@ function setFieldsAvailability(enabled){
 }
 async function checkFieldsAvailability(){
   try{
-    const r=await fetch('./data/layer-availability.json',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    const r=await fetch('https://raw.githubusercontent.com/TopperBG/TopperBG.github.io/main/map/data/layer-availability.json',{cache:'no-store',signal:AbortSignal.timeout(5000)});
     if(!r.ok)throw Error(r.status);
     const d=await r.json();if(typeof d.fields!=='boolean')throw Error('Invalid settings');
     try{localStorage.setItem('atlas-fields-available',String(d.fields))}catch{}setFieldsAvailability(d.fields);
@@ -6441,7 +6441,7 @@ async function landHistory(point){
       if(solarLayer.getVisible())for(const cut of overlaps)line('Сечение с контур на ФЕЦ тук · '+fmt(cut.get('area')/1000)+' дка.');
       found=true;
     }
-    if(!found)line('Точката е извън анализираните видими ФЕЦ и избраните парцели на ДФЗ. Няма оценка за нея.');
+    if(!found)line('Няма предварително изчислена оценка WorldCover за тази позиция. По-долу е наличен NDVI при поискване.');
     const parcel=kkkrSource.getFeaturesAtCoordinate(xy)[0]?.get('parcelRef');
     if(parcel)line('ПИ '+parcel+' · границите му може да се различават от показаните контури.');
     const evidence=parcel&&data.deeds?.[parcel];
@@ -6457,7 +6457,7 @@ async function landHistory(point){
     if(detailed)line('ДФЗ 2025 · №'+detailed.get('FID')+' · '+detailed.get('CROP_NAME')+' (граници в плочката).');
     const parcelFeature=kkkrSource.getFeaturesAtCoordinate(xy)[0];
     const solarFeature=[...solarSource.getFeaturesAtCoordinate(xy),...renewableCacheSource.getFeaturesAtCoordinate(xy)].find(f=>f.getGeometry()?.getType().includes('Polygon')&&f.get('data')?.project?.technology!=='wind');
-    const targetGeometry=parcelFeature?.getGeometry()||solarFeature?.getGeometry();
+    const targetGeometry=parcelFeature?.getGeometry()||solarFeature?.getGeometry()||detailed?.getGeometry();
     const points=[point];
     if(targetGeometry?.intersectsCoordinate(xy)){
       const [x0,y0,x1,y1]=targetGeometry.getExtent();
@@ -6470,7 +6470,7 @@ async function landHistory(point){
     if(exactParcel)line('Кадастрален идентификатор за справка: '+exactParcel);
     const a=dialog.querySelector('a');
     if(exactParcel){const copy=document.createElement('button');copy.textContent='Копирай ПИ '+exactParcel;copy.onclick=()=>navigator.clipboard.writeText(exactParcel);a.before(copy);}
-    line('Sentinel-2 NDVI · април–септември · '+points.length+' пробни точки '+(points.length>1?'в избран контур':'около избраната позиция')+'. Изчислява се при поискване; растителност ≠ доказана сеитба.');
+    line('Sentinel-2 NDVI · април–септември · '+points.length+' пробни точки '+(points.length>1?(parcelFeature||solarFeature?'в избран контур':'във видимата част на парцела'):'около избраната позиция')+'. Изчислява се при поискване; растителност ≠ доказана сеитба.');
     const form=document.createElement('div'),select=document.createElement('select'),run=document.createElement('button'),result=document.createElement('div');
     for(let y=new Date().getFullYear()-1;y>=2017;y--){const o=document.createElement('option');o.value=y;o.textContent=y;select.append(o)}
     run.textContent='Изчисли годишен NDVI';form.append(select,run,result);body.append(form);
