@@ -1,0 +1,347 @@
+{
+  "schema": "bgwf-parcel-document-seeds-v1",
+  "events": [
+    {
+      "id": "apriltsi-municipal-sale",
+      "refs": [],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2023-02-01",
+      "authority": "КЕВР",
+      "title": "Решение Р-439, стр. 3",
+      "url": "https://www.dker.bg/uploads/reshenia/2023/res_r_439_23.pdf#page=3",
+      "summary": "Документът описва продажба на девет общински земеделски имота в местност Сакарджа, общо 1 942,773 дка. Датата на сделката е заличена; обхватът е за проекта, не за всяка точка.",
+      "confidence": "documented",
+      "scope": "project",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Продавач",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-municipal-sale-2",
+      "refs": [
+        "00571.1.4",
+        "00571.2.1"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2023-02-01",
+      "authority": "КЕВР",
+      "title": "Решение Р-439, стр. 3",
+      "url": "https://www.dker.bg/uploads/reshenia/2023/res_r_439_23.pdf#page=3",
+      "summary": "Старите номера 001004 и 002001 съвпадат с описаните в договора за продажба на общински имоти и с посочените в нотариалния акт съвременни ПИ. Датата на продажбата е заличена.",
+      "confidence": "indirect",
+      "scope": "parcel",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Предишен собственик / продавач",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-private-purchase",
+      "refs": [
+        "00571.1.1",
+        "65468.113.25",
+        "65468.113.34"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2023-02-01",
+      "authority": "КЕВР",
+      "title": "Решение Р-439, стр. 2–3",
+      "url": "https://www.dker.bg/uploads/reshenia/2023/res_r_439_23.pdf#page=2",
+      "summary": "Описан е нотариален акт за покупко-продажба на земеделски ниви. Продавачът и датата не са посочени в публичния документ.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-municipal-273",
+      "refs": [
+        "00571.2.2"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2022-11-24",
+      "authority": "Общински съвет Пазарджик",
+      "title": "Решение №273",
+      "url": "https://obspazardzhik.com/p/1040/reshenie-273-predvaritelno-saglasie-za-promyana-prednaznachenieto-na-imoti",
+      "summary": "Публична общинска земеделска земя, 11 116 m², категория 5; предварително съгласие за промяна на предназначението и право на строеж. Не е продажба.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Собственик към решението",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-municipal-74",
+      "refs": [
+        "00571.2.2"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "",
+      "authority": "Общински съвет Пазарджик",
+      "title": "Решение №74",
+      "url": "https://www.obspazardzhik.com/page.php?id=1896",
+      "summary": "Безсрочно възмездно право на строеж и сервитути за енергийни обекти; оценка на имота 52 280 лв., не продажна цена.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Учредител на вещно право",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-building-right",
+      "refs": [
+        "00571.2.2",
+        "00571.16.8",
+        "00571.16.2",
+        "00571.16.1",
+        "00571.12.1",
+        "00571.9.1",
+        "00571.8.3"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2025-07-14",
+      "authority": "КЕВР",
+      "title": "Протокол №37 от 11.02.2026 г., стр. 30–31",
+      "url": "https://www.dker.bg/uploads/protokoli/zz/2026/prot_zz_37_26.pdf#page=30",
+      "summary": "Вписан договор №405 за безсрочно възмездно право на строеж и сервитути. Не е прехвърляне на собственост върху земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Учредител на вещно право",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "chirpan-30819.47.592",
+      "refs": [
+        "30819.47.592"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2023-02-08",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=12",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №111 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-30819.47.593",
+      "refs": [
+        "30819.47.593"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=12",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №121 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-31070.60.187",
+      "refs": [
+        "31070.60.187"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=12",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №125 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-78330.67.40",
+      "refs": [
+        "78330.67.40"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=13",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №127 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-31070.1.231",
+      "refs": [
+        "31070.1.231"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=13",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №122 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-78330.63.15",
+      "refs": [
+        "78330.63.15"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=13",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №126 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-31070.19.304",
+      "refs": [
+        "31070.19.304"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=13",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №123 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-31070.24.309",
+      "refs": [
+        "31070.24.309"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=14",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №124 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-eo",
+      "refs": [
+        "78330.71.28"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2024-05-15",
+      "authority": "КЕВР / РИОСВ",
+      "title": "Решение Л-883, стр. 11",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=11",
+      "summary": "Екологичната процедура обхваща този ПИ за ПУП и ФЕЦ. Няма установена собственост в цитирания пасаж.",
+      "confidence": "documented",
+      "scope": "parcel"
+    },
+    {
+      "id": "vratsa-owner",
+      "refs": [
+        "12259.645.34"
+      ],
+      "projects": [],
+      "date": "2025-01-10",
+      "authority": "РИОСВ Враца",
+      "title": "Решение ВР-1-ПР/2025",
+      "url": "https://riosv.vracakarst.com/user_pic/files/%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%E2%84%96%20%D0%92%D0%90-1-%D0%9F%D0%A0_2025.pdf",
+      "summary": "Земеделска нива, категория 6, 77 597 m², собственост на възложителя към решението за проекта „Враца Солар“. Предишен продавач не е посочен.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "„Солар ВР 1“ ООД",
+      "ownerRole": "Собственик към решението"
+    },
+    {
+      "id": "vratsa-purpose",
+      "refs": [
+        "12259.645.34"
+      ],
+      "projects": [],
+      "date": "2023-06-28",
+      "authority": "РИОСВ Враца",
+      "title": "Уведомление ОВОС-ЕО-234",
+      "url": "https://riosv.vracakarst.com/bg/saobshteniya-za-osiguren-obshtestven-dostap-do-uvedomlenieto-za-investitsionno-predlozhenie1/",
+      "summary": "Уведомление за промяна предназначението на земеделска земя за ФЕЦ; не удостоверява продажба.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "beneficiary": "„Солар ВР 1“ ООД"
+    },
+    {
+      "id": "montanesium-buildrights",
+      "refs": [
+        "39503.11.360",
+        "39503.11.361"
+      ],
+      "projects": [
+        "RES-012"
+      ],
+      "date": "2024-06-21",
+      "authority": "КЕВР",
+      "title": "Решение Р-697/2026, стр. 4",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-r-697-2026.pdf#page=4",
+      "summary": "Представен нотариален акт за право на строеж от 2023 г. и анекс от 21.06.2024 г. между „СИС ЕКСПРЕС“ ООД и „МОНТАНЕЗИУМ СОЛАР“ ЕООД. Не установява предишния продавач.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "beneficiary": "„МОНТАНЕЗИУМ СОЛАР“ ЕООД"
+    }
+  ]
+}

@@ -1,0 +1,897 @@
+{
+  "schema": "bgwf-parcel-document-index-v1",
+  "events": [
+    {
+      "id": "apriltsi-municipal-sale",
+      "refs": [],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2023-02-01",
+      "authority": "КЕВР",
+      "title": "Решение Р-439, стр. 3",
+      "url": "https://www.dker.bg/uploads/reshenia/2023/res_r_439_23.pdf#page=3",
+      "summary": "Документът описва продажба на девет общински земеделски имота в местност Сакарджа, общо 1 942,773 дка. Датата на сделката е заличена; обхватът е за проекта, не за всяка точка.",
+      "confidence": "documented",
+      "scope": "project",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Продавач",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-municipal-sale-2",
+      "refs": [
+        "00571.1.4",
+        "00571.2.1"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2023-02-01",
+      "authority": "КЕВР",
+      "title": "Решение Р-439, стр. 3",
+      "url": "https://www.dker.bg/uploads/reshenia/2023/res_r_439_23.pdf#page=3",
+      "summary": "Старите номера 001004 и 002001 съвпадат с описаните в договора за продажба на общински имоти и с посочените в нотариалния акт съвременни ПИ. Датата на продажбата е заличена.",
+      "confidence": "indirect",
+      "scope": "parcel",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Предишен собственик / продавач",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-private-purchase",
+      "refs": [
+        "00571.1.1",
+        "65468.113.25",
+        "65468.113.34"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2023-02-01",
+      "authority": "КЕВР",
+      "title": "Решение Р-439, стр. 2–3",
+      "url": "https://www.dker.bg/uploads/reshenia/2023/res_r_439_23.pdf#page=2",
+      "summary": "Описан е нотариален акт за покупко-продажба на земеделски ниви. Продавачът и датата не са посочени в публичния документ.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-municipal-273",
+      "refs": [
+        "00571.2.2"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2022-11-24",
+      "authority": "Общински съвет Пазарджик",
+      "title": "Решение №273",
+      "url": "https://obspazardzhik.com/p/1040/reshenie-273-predvaritelno-saglasie-za-promyana-prednaznachenieto-na-imoti",
+      "summary": "Публична общинска земеделска земя, 11 116 m², категория 5; предварително съгласие за промяна на предназначението и право на строеж. Не е продажба.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Собственик към решението",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-municipal-74",
+      "refs": [
+        "00571.2.2"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "",
+      "authority": "Общински съвет Пазарджик",
+      "title": "Решение №74",
+      "url": "https://www.obspazardzhik.com/page.php?id=1896",
+      "summary": "Безсрочно възмездно право на строеж и сервитути за енергийни обекти; оценка на имота 52 280 лв., не продажна цена.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Учредител на вещно право",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "apriltsi-building-right",
+      "refs": [
+        "00571.2.2",
+        "00571.16.8",
+        "00571.16.2",
+        "00571.16.1",
+        "00571.12.1",
+        "00571.9.1",
+        "00571.8.3"
+      ],
+      "projects": [
+        "SOL-2024-APRILTSI",
+        "OSM-BG-W195652883"
+      ],
+      "date": "2025-07-14",
+      "authority": "КЕВР",
+      "title": "Протокол №37 от 11.02.2026 г., стр. 30–31",
+      "url": "https://www.dker.bg/uploads/protokoli/zz/2026/prot_zz_37_26.pdf#page=30",
+      "summary": "Вписан договор №405 за безсрочно възмездно право на строеж и сервитути. Не е прехвърляне на собственост върху земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Пазарджик",
+      "ownerRole": "Учредител на вещно право",
+      "beneficiary": "„Риал Стейтс“ ЕООД"
+    },
+    {
+      "id": "chirpan-30819.47.592",
+      "refs": [
+        "30819.47.592"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2023-02-08",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=12",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №111 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-30819.47.593",
+      "refs": [
+        "30819.47.593"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=12",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №121 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-31070.60.187",
+      "refs": [
+        "31070.60.187"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=12",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №125 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-78330.67.40",
+      "refs": [
+        "78330.67.40"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=13",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №127 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-31070.1.231",
+      "refs": [
+        "31070.1.231"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=13",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №122 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-78330.63.15",
+      "refs": [
+        "78330.63.15"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=13",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №126 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-31070.19.304",
+      "refs": [
+        "31070.19.304"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=13",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №123 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-31070.24.309",
+      "refs": [
+        "31070.24.309"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2022-10-31",
+      "authority": "КЕВР",
+      "title": "Решение Л-883 от 11.02.2026 г., стр. 12–14",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=14",
+      "summary": "Собственост по КРНИ: община Чирпан; право на строеж по договор №124 за ФЕЦ. Не е продажба на земята.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "Община Чирпан",
+      "ownerRole": "Собственик според КРНИ",
+      "beneficiary": "„Чирпан Солар Плант“ ЕООД"
+    },
+    {
+      "id": "chirpan-eo",
+      "refs": [
+        "78330.71.28"
+      ],
+      "projects": [
+        "RES-013"
+      ],
+      "date": "2024-05-15",
+      "authority": "КЕВР / РИОСВ",
+      "title": "Решение Л-883, стр. 11",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf#page=11",
+      "summary": "Екологичната процедура обхваща този ПИ за ПУП и ФЕЦ. Няма установена собственост в цитирания пасаж.",
+      "confidence": "documented",
+      "scope": "parcel"
+    },
+    {
+      "id": "vratsa-owner",
+      "refs": [
+        "12259.645.34"
+      ],
+      "projects": [],
+      "date": "2025-01-10",
+      "authority": "РИОСВ Враца",
+      "title": "Решение ВР-1-ПР/2025",
+      "url": "https://riosv.vracakarst.com/user_pic/files/%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%E2%84%96%20%D0%92%D0%90-1-%D0%9F%D0%A0_2025.pdf",
+      "summary": "Земеделска нива, категория 6, 77 597 m², собственост на възложителя към решението за проекта „Враца Солар“. Предишен продавач не е посочен.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "owner": "„Солар ВР 1“ ООД",
+      "ownerRole": "Собственик към решението"
+    },
+    {
+      "id": "vratsa-purpose",
+      "refs": [
+        "12259.645.34"
+      ],
+      "projects": [],
+      "date": "2023-06-28",
+      "authority": "РИОСВ Враца",
+      "title": "Уведомление ОВОС-ЕО-234",
+      "url": "https://riosv.vracakarst.com/bg/saobshteniya-za-osiguren-obshtestven-dostap-do-uvedomlenieto-za-investitsionno-predlozhenie1/",
+      "summary": "Уведомление за промяна предназначението на земеделска земя за ФЕЦ; не удостоверява продажба.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "beneficiary": "„Солар ВР 1“ ООД"
+    },
+    {
+      "id": "montanesium-buildrights",
+      "refs": [
+        "39503.11.360",
+        "39503.11.361"
+      ],
+      "projects": [
+        "RES-012"
+      ],
+      "date": "2024-06-21",
+      "authority": "КЕВР",
+      "title": "Решение Р-697/2026, стр. 4",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-r-697-2026.pdf#page=4",
+      "summary": "Представен нотариален акт за право на строеж от 2023 г. и анекс от 21.06.2024 г. между „СИС ЕКСПРЕС“ ООД и „МОНТАНЕЗИУМ СОЛАР“ ЕООД. Не установява предишния продавач.",
+      "confidence": "documented",
+      "scope": "parcel",
+      "beneficiary": "„МОНТАНЕЗИУМ СОЛАР“ ЕООД"
+    },
+    {
+      "id": "auto-d7ede1ab4b514690204f",
+      "refs": [
+        "12245.20.16"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-881-2026.pdf#page=12",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-54142c090bf1d24ccadd",
+      "refs": [
+        "12245.18.53"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res-l-881-2026.pdf#page=13",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-eff90541729bedf8b65d",
+      "refs": [
+        "52009.120.1"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/reshenia/2026/res_l_917_26.pdf#page=10",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-aab712c80e1065856883",
+      "refs": [
+        "72624.603.283"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/files/DOWNLOAD/res_r-173_12.pdf#page=10",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-0d0572c748932182977a",
+      "refs": [
+        "43952.502.1103"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2023/dokl-lic-pv-lovech-26jun2023.pdf#page=9",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-e0023001d81bd14201d2",
+      "refs": [
+        "43952.502.1102"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2023/dokl-lic-pv-lovech-26jun2023.pdf#page=9",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-83b13d0354a6a032c015",
+      "refs": [
+        "67338.75.15"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2024/dokl-park-ramanusha-feb2024.pdf#page=11",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-428c96a73c4b38778ace",
+      "refs": [
+        "67338.75.47"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2024/dokl-park-ramanusha-feb2024.pdf#page=11",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-03dca41bd545d4416495",
+      "refs": [
+        "67338.76.14"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2024/dokl-park-ramanusha-feb2024.pdf#page=12",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-d6b98194d057f94de495",
+      "refs": [
+        "67338.76.15"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2024/dokl-park-ramanusha-feb2024.pdf#page=12",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-864117cfae9c8fb341c1",
+      "refs": [
+        "12245.20.16"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/dokl-lic-bio-pd-solar-jan2026.pdf#page=12",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-4ed00f8d2a133d45aa2f",
+      "refs": [
+        "12245.18.53"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/dokl-lic-bio-pd-solar-jan2026.pdf#page=13",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-d242d54ff6a0bde9cf3d",
+      "refs": [
+        "39387.70.2"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Adasek_29072026.pdf#page=13",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-38747035e822f78a057a",
+      "refs": [
+        "39387.70.1"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Adasek_29072026.pdf#page=13",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-4c84207bc92c6d2003d0",
+      "refs": [
+        "39387.70.3"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Adasek_29072026.pdf#page=13",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-3af9b85125d9c8f06e88",
+      "refs": [
+        "39387.70.112"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Adasek_29072026.pdf#page=13",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-0c6c9f1b4cdc57457098",
+      "refs": [
+        "39387.70.998"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Adasek_29072026.pdf#page=13",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-6797c0915f7b66175f18",
+      "refs": [
+        "62829.37.43"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Vineli_29072026.pdf#page=5",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-0bd3a98279cfec10122e",
+      "refs": [
+        "81219.54.1"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Vineli_29072026.pdf#page=6",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-c2735d4bca64c19915b1",
+      "refs": [
+        "30819.47.592"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf#page=12",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-b8fbf1b6b546dd346367",
+      "refs": [
+        "30819.47.593"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf#page=12",
+      "summary": "ПИ е посочен в официалния документ за проекта; собствеността не е установена.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": false
+    },
+    {
+      "id": "auto-5a71ae9201d087625cff",
+      "refs": [
+        "31070.60.187"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf#page=13",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-b29eeef268b553ed89f7",
+      "refs": [
+        "78330.67.40"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf#page=13",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-f4fc59f4f8bf03686be5",
+      "refs": [
+        "31070.1.231"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf#page=13",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-633d39247b9a0a045560",
+      "refs": [
+        "78330.63.15"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf#page=13",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-ce04f73aac903f6ebbe5",
+      "refs": [
+        "31070.19.304"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf#page=14",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    },
+    {
+      "id": "auto-ec7d468b8a28f8c01e39",
+      "refs": [
+        "31070.24.309"
+      ],
+      "projects": [],
+      "date": "",
+      "authority": "www.dker.bg",
+      "title": "Официален документ · автоматично съвпадение",
+      "url": "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf#page=14",
+      "summary": "В описанието на този ПИ има сведения за документи за собственост или вещни права. Изисква проверка.",
+      "confidence": "candidate",
+      "scope": "parcel",
+      "rightsMention": true
+    }
+  ],
+  "sources": {
+    "https://www.dker.bg/uploads/protokoli/zz/2026/prot_zz_37_26.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.115397+00:00",
+      "status": "ok",
+      "sha256": "7c613b4aed22b595d2ff6823937e0740130634c7c2002e6eb386e73ff4a9bcd0",
+      "refsHash": "c64a0914d05782ffa1089ab43da34d40bfe799397ff899feefb8220d62e9bf68"
+    },
+    "https://www.dker.bg/uploads/reshenia/2023/res_r_439_23.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.115397+00:00",
+      "status": "ok",
+      "sha256": "dbbeedaf44f174d23227295334d3ddca7e88ec75b89baabfebe1098fe438f953",
+      "refsHash": "b8c56e7c7d036bdb45addea369fc932afba5b260a0d2792c0edce0df62779deb"
+    },
+    "https://www.dker.bg/uploads/reshenia/2026/res-l-881-2026.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.115397+00:00",
+      "status": "ok",
+      "sha256": "87ea55f6f88f7c20c340b3af0f58ebb36074436b9f70b8fa654c3944cad0d407",
+      "refsHash": "26f048dfac2d5ae28422855ada9dbd3f20827320dd86bf40f96f8541616b3039"
+    },
+    "https://www.dker.bg/uploads/reshenia/2026/res-l-883-2026.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.115397+00:00",
+      "status": "ok",
+      "sha256": "97ce952e428150afb520b632766a451e84a7bb3c3c8b162f8e7f0cb621229e3a",
+      "refsHash": "7356783db1977d7470f83659e2e68645bdf2cb73b0ddd16a04a0a6adc4cb4b05"
+    },
+    "https://www.dker.bg/uploads/reshenia/2026/res-r-697-2026.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.115397+00:00",
+      "status": "ok",
+      "sha256": "4c3a03c70608a2389f732004dd8cc6620a32ea4b2e7ce99fd640c0230b2a92b7",
+      "refsHash": "802618c8bcfb1201b7b4e29d5059e24773a5250d0cc2abd387698e5bf34e3d51"
+    },
+    "https://www.dker.bg/uploads/reshenia/2026/res_l_917_26.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.115397+00:00",
+      "status": "ok",
+      "sha256": "2fb1512b72d9cb5853558f53144eac6d6fb74a3dba1129fbcb1dd284402c483b",
+      "refsHash": "a6cc0271ccac1f4fb95821538a309decf950e051d3f5e28772ba35c89fd27354"
+    },
+    "https://www.moew.government.bg/static/media/ups/articles/attachments/%D1%83%D0%B2%D0%B5%D0%B4%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%20%D0%98%D0%9F%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B5%D1%86%20%D0%BF%D0%BE%20%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%205f2f7809e366dffa3f98108c346fde987.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.115397+00:00",
+      "status": "unavailable",
+      "error": "[Errno 36] File name too long: 'localdocs/%D1%83%D0%B2%D0%B5%D0%B4%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%20%D0%98%D0%9F%20%D0%BE%D0%B1%D1%80%"
+    },
+    "https://obspazardzhik.com/p/1040/reshenie-273-predvaritelno-saglasie-za-promyana-prednaznachenieto-na-imoti": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "35d0130d94bb3444b746fa10d6c819b4891043921fd648138084812cfc1b33d1",
+      "refsHash": "97de08d2c28e9e56930b29aa1794063d803c419a1510537073ab16923ac8a73c"
+    },
+    "https://plovdiv.riew.gov.bg/files/_documents/6978c23ae94829.74247566.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "e9acd5228fc0b78f0125d350f8822a681b4796cf0d5a82b6f2b1980a0ab3d9fa",
+      "refsHash": "cae82b81fce3bfbf83c0f120dbaf355815a58858d0e2abd79ea3ebffdeddb008"
+    },
+    "https://plovdiv.riew.gov.bg/files/_documents/6978c23b161670.84413094.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "03aaa91e31e977e63ff0527506698c68628c48f389962469fd9a389acbf806fc",
+      "refsHash": "52fa215dae882da01fa0cb31eb19211a815b5eaac597d969e615dbe24e17f8d6"
+    },
+    "https://radomir.bg/info/ustroystvo-na-teritoriyata/obyavlenia-po-zut/": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "19d41c7cf4c80371425347e9ab687d959ab0951b44864e7014cabf8114dd3466",
+      "refsHash": "0824539872d7dc742da069a33457f63d906ae9cd69eebfca4c295f9249ad5956"
+    },
+    "https://riosv.vracakarst.com/bg/saobshteniya-za-osiguren-obshtestven-dostap-do-uvedomlenieto-za-investitsionno-predlozhenie1/": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "f5edafd5c6099a85cabd4ac867f59943d75562f7e36f7edd4229841272287c91",
+      "refsHash": "a1bd39537db7c36430156007df4dc7886aa4798448ef323b87355eb6bac8a52e"
+    },
+    "https://riosv.vracakarst.com/user_pic/files/%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%E2%84%96%20%D0%92%D0%90-1-%D0%9F%D0%A0_2025.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "https://stz.riew.gov.bg/Publikuvano_na_03_10_2025_g_-p3279": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "4de9498ad500ac513ce93a2305eb169c11d67678f0526949521a8c0db547ffce",
+      "refsHash": "96ad9ec06887d59a6b9fd3c3b62b1fa6239e0059de5bd4bbd5c628bfc118e855"
+    },
+    "https://www.dker.bg/bg/resheniya/resheniya-za-2026-g.html": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "aa91cdc50532836f3913d563a85b618563fc830d463cb68f0b0a4ef4e00060c9",
+      "refsHash": "00eae65d97eebddd4f9b95b77fdee52c6a4095fda25abe212b06b970c3268e01"
+    },
+    "https://www.dker.bg/files/DOWNLOAD/res_r-173_12.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "22b31d1a74038c161d2ab728f8e44e4d7a102ef8c712290fc1ba1a63ea884081",
+      "refsHash": "74ccd2c430a9045d84f7ee077deff3caaee1dfe07e81827aeca64ae163c93647"
+    },
+    "https://www.dker.bg/uploads/_CGCalendar/2023/dokl-lic-pv-lovech-26jun2023.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "440373dc32d77117ec12968ba2a1ca5a9268aa05ba1c8d22a03fee3b1d9a6043",
+      "refsHash": "a1afb28d7add2ce26a32c7e4d30410efcecfe83d2ed82c96d26f4745d3b3a816"
+    },
+    "https://www.dker.bg/uploads/_CGCalendar/2024/dokl-park-ramanusha-feb2024.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "bbdff688292efad804ee19a5e739c6668b5bc5e70c582212ac1401a0f458a5d2",
+      "refsHash": "55d78fcfe498bca789142d086bf73d78356841feeb76c818423f013790ee594d"
+    },
+    "https://www.dker.bg/uploads/_CGCalendar/2026/dokl-lic-bio-pd-solar-jan2026.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "1f84c819518fc050c234be6eaa63390032f1c7b3ba681e7bc22e972f8aacab9c",
+      "refsHash": "26f048dfac2d5ae28422855ada9dbd3f20827320dd86bf40f96f8541616b3039"
+    },
+    "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Adasek_29072026.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "87f27aa99c2604de5265e6508f5c4e2fdbc217837bf5444e4de3ce3871cde78f",
+      "refsHash": "ab2263941a020a22c65b3046621da920a2549208c02fcb1600ee249ccefd1d38"
+    },
+    "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_Vineli_29072026.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "cd6c5b0b2bc5043b5f952a540d82e5813198d979d5f4685027e8996ec2fcfb06",
+      "refsHash": "1dd9ce513c5d2171df3a616f5c20db77ae8783c4c7dc049f2beff9b3f1221e1f"
+    },
+    "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_chirpan_solar_plant_29012026.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "e56cc9c33b5ce96693ce9e3c979193137c5f2ecad8a738995f48fabdbec9071e",
+      "refsHash": "7356783db1977d7470f83659e2e68645bdf2cb73b0ddd16a04a0a6adc4cb4b05"
+    },
+    "https://www.dker.bg/uploads/_CGCalendar/2026/rep_lic_solaris_energy_01042026.pdf": {
+      "checkedAt": "2027-01-02T12:16:49.645588+00:00",
+      "status": "ok",
+      "sha256": "e83db5ee706df4ea7156edd071e508612bfbd70292ef2c2c7fd73747dcbb945f",
+      "refsHash": "9c71cc3ba7a7da9d6b6cf0ea6ed9d37735184afe3792951a89e2be0439614489"
+    }
+  },
+  "coverage": {
+    "reviewedEvents": 18,
+    "automaticEvents": 27,
+    "parcels": 41,
+    "sourceCandidates": 87,
+    "checkedSources": 23
+  }
+}
